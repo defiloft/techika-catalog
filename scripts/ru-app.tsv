@@ -155,10 +155,8 @@ aria-label="Прибрати ${esc(x.n)}"	aria-label="Убрать ${esc(x.n)}"
 `Кошик: ${goods(cartLive	`Корзина: ${goods(cartLive
 'Список скопійовано — вставте його у Viber'	'Список скопирован — вставьте его в Viber'
 'Прибрано з кошика'	'Убрано из корзины'
-Товар оновлено ${t.toLocaleString('uk-UA'	Товары обновлены ${t.toLocaleString('ru-RU'
 Розділи каталогу	Разделы каталога
 href="katalog/${SLUG[id]}/"	href="ru/katalog/${SLUG[id]}/"
-<p class="flang"><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">На русском</a></p>	<p class="flang"><a href="./" hreflang="uk" lang="uk" data-lang="uk">Українською</a></p>
 ALL = (d.products || []).map(parse).filter(	ALL = (d.products || []).map(parse).map(p => p && Object.assign(p, {chips: p.chips.map(TRL), warrantyText: TRL(p.warrantyText)})).filter(
 var H='uk',P='ru/'	var H='ru',P='../'
 <a class="langbtn" href="ru/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия сайта">RU</a>	<a class="langbtn" href="./" hreflang="uk" lang="uk" data-lang="uk" aria-label="Українська версія сайту">UA</a>
@@ -168,8 +166,6 @@ aria-label="До кінця акції"	aria-label="До конца акции"
 } зі знижкою</b>	} со скидкой</b>
 <span class="up">Найбільша знижка</span>	<span class="up">Самая большая скидка</span>
 <small>Лише до ${until}</small>	<small>Только до ${until}</small>
-<p>З усіх питань пишіть:</p>	<p>По всем вопросам пишите:</p>
-<b>Розділи:</b>	<b>Разделы:</b>
 title: 'Викупимо або вивеземо вашу стару техніку'	title: 'Выкупим или вывезем вашу старую технику'
 short: 'Купуємо робочу й несправну. Вивіз безкоштовно по Києву та області.'	short: 'Покупаем рабочую и неисправную. Вывоз бесплатно по Киеву и области.'
 'Купуємо робочу й несправну побутову техніку: пральні машини, холодильники, морозильні камери, мікрохвильовки, газові та електроплити.'	'Покупаем рабочую и неисправную бытовую технику: стиральные машины, холодильники, морозильные камеры, микроволновки, газовые и электроплиты.'
@@ -204,3 +200,10 @@ c.textContent = 'Скопіювати код'	c.textContent = 'Скопиров�
 <span class="up">Код знижки з сайту</span><b>${kcode()} — ще −${SHOP.codeOff} грн</b><small>Назвіть код у Telegram, Viber або в магазині. Крім розпродажу.</small>	<span class="up">Код скидки с сайта</span><b>${kcode()} — ещё −${SHOP.codeOff} грн</b><small>Назовите код в Telegram, Viber или в магазине. Кроме распродажи.</small>
 <span class="up">Розпродаж</span>	<span class="up">Распродажа</span>
 codeSlide()], 'Акції');	codeSlide()], 'Акции');
+Наявність оновлено ${t.toLocaleString('uk-UA'	Наличие обновлено ${t.toLocaleString('ru-RU'
+<b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a>	<a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b>
+aria-label="Мова сайту"	aria-label="Язык сайта"
+Доставка по всій Україні	Доставка по всей Украине
+Вартість і терміни — уточнюйте в месенджері	Стоимость и сроки — уточняйте в мессенджере
+Питання про товар, наявність чи доставку?<b>Пишіть — підкажемо</b>	Вопрос о товаре, наличии или доставке?<b>Пишите — подскажем</b>
+Усі розділи каталогу (	Все разделы каталога (
