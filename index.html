@@ -58,6 +58,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 
 /* «Про нас» і «Доставка»: шторка з інформацією про магазин */
 .cats{align-items:center}.chip.ichip{color:var(--floor)}.chip.ichip svg{color:var(--marker)}
+@media(max-width:479px){.cats .chip.ichip{padding:0 11px}.cats .chip.ichip svg{display:none}}
 .isec{padding:4px var(--gutter) 8px;scroll-margin-top:8px}.isec h3{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:17px}.isec h3 svg{width:22px;height:22px;color:var(--marker)}
 .isec p{margin:6px 0;font-size:15px;line-height:1.45;color:var(--floor)}
 .irow{display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:1.4;border-bottom:1px solid var(--line)}.irow:last-child{border-bottom:0}.irow svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--concrete)}.irow small{display:block;color:var(--concrete);font-size:13px}.irow a{color:var(--marker);font-weight:600}
@@ -1368,6 +1369,8 @@ const IC = {
   delivery: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>',
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  card: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h4"/></svg>',
   clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 };
 function infoOpen(sec) {
@@ -1376,11 +1379,13 @@ function infoOpen(sec) {
       <div class="irow">${IC.pin}<span>м. ${SHOP.city}, ${SHOP.address}<small>${SHOP.addressHint} · <a href="${SHOP.mapUrl}" target="_blank" rel="noopener">Маршрут</a></small></span></div>
       <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div>
       <div class="irow">${IC.shield}<span>Гарантія 3 місяці</span></div></section>
-    <section class="isec" id="i-delivery"><h3>${IC.delivery}Доставка</h3>
-      <p>Доставляємо по Києву та по всій Україні. Можна забрати самостійно з магазину.</p>
-      <p>Вартість і терміни залежать від міста й розміру техніки — напишіть модель і місто, ми підкажемо.</p></section>
+    <section class="isec" id="i-delivery"><h3>${IC.delivery}Доставка і оплата</h3>
+      <div class="irow">${IC.delivery}<span>Доставка по Києву та по всій Україні<small>Вартість і терміни підкажемо — напишіть модель і місто</small></span></div>
+      <div class="irow">${IC.card}<span>Відправка по Україні — після повної оплати<small>Оплата на рахунок ФОП, реквізити надішлемо в месенджері</small></span></div>
+      <div class="irow">${IC.doc}<span>Працюємо офіційно як ФОП</span></div>
+      <div class="irow">${IC.pin}<span>Самовивіз із магазину в Києві<small>Оплата на місці, при отриманні</small></span></div></section>
     <p class="blead">Телефон / Viber: <a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a></p>`;
-  $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink('Добрий день! Питання щодо доставки: ')}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
+  $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink('Добрий день! Питання щодо доставки й оплати: ')}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
   sheetOpen($('#isheet'));
   const t = sec && $('#i-' + sec);
   requestAnimationFrame(() => { $('#ibody').scrollTop = t && sec !== 'about' ? t.offsetTop - 8 : 0; });
@@ -1388,7 +1393,7 @@ function infoOpen(sec) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) infoOpen(b.dataset.info); });
 $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
 // Кнопки «Про нас» і «Доставка» в рядку з «Категорії» — відкривають шторку «Про магазин».
-const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка</button>`;
+const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка і оплата</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
 // Слайд у банері на головній і купон у товарі.
