@@ -147,8 +147,8 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .fcats summary svg{transition:transform .15s}.fcats[open] summary svg{transform:rotate(180deg)}
 .fcats nav{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}
 .fcats nav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#ffffffb3;color:var(--floor);font-size:12.5px;text-decoration:none}.fcats nav a:hover{border-color:var(--marker);color:var(--marker)}
-.fcopy{margin:10px 2px 0;font-size:12.5px;color:var(--concrete)}
-.fbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:10px 2px 0;padding-top:12px;border-top:1px solid #24272b14;font-size:12.5px}
+.fmeta{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.flang{flex:none}.fcopy{margin:0 0 0 15px;font-size:12px;color:var(--concrete);opacity:.85}
+.fbot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:10px 2px 0;padding-top:12px;border-top:1px solid #24272b14;font-size:12.5px}
 .fupd{display:inline-flex;align-items:center;gap:7px;margin:0}.fupd i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #1f8a4c26}
 .flang{display:inline-flex;padding:3px;border-radius:999px;background:#24272b0f;font-weight:600}
 .flang>*{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:32px;border-radius:999px;color:var(--concrete);text-decoration:none}
@@ -1542,9 +1542,8 @@ function footer() {
   </div>
   <details class="fcats"><summary>Усі розділи каталогу (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
   <nav aria-label="Розділи каталогу">${cats.map(id => `<a href="katalog/${SLUG[id]}/">${esc(CAT[id].name)}</a>`).join('')}</nav></details>
-  <div class="fbot">${t && !isNaN(t) ? `<p class="fupd"><i></i>Наявність оновлено ${t.toLocaleString('uk-UA', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</p>` : '<span></span>'}
-  <p class="flang" role="group" aria-label="Мова сайту"><b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></p></div>
-  <p class="fcopy">© ${new Date().getFullYear()} ${esc(SHOP.name)} · ${esc(SHOP.city)}</p>`;
+  <div class="fbot"><div class="fmeta">${t && !isNaN(t) ? `<p class="fupd"><i></i>Наявність оновлено ${t.toLocaleString('uk-UA', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</p>` : ''}<p class="fcopy">© ${new Date().getFullYear()} ${esc(SHOP.name)} · ${esc(SHOP.city)}</p></div>
+  <p class="flang" role="group" aria-label="Мова сайту"><b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></p></div>`;
   $('#footer').onclick = e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); };
 }
 const webP = fetch('specs-web.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
