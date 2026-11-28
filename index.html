@@ -60,6 +60,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .cats{align-items:center}.chip.ichip{color:var(--floor)}.chip.ichip svg{color:var(--marker)}
 @media(max-width:479px){.cats .chip.ichip{padding:0 11px}.cats .chip.ichip svg{display:none}}
 .isec{padding:4px var(--gutter) 8px;scroll-margin-top:8px}.isec h3{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:17px}.isec h3 svg{width:22px;height:22px;color:var(--marker)}
+.istats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px var(--gutter) 4px}.istats>div{padding:12px 6px;border-radius:12px;background:var(--soft);text-align:center}.istats b{display:block;font-size:18px;white-space:nowrap;line-height:1.15;color:var(--marker)}.istats small{display:block;margin-top:3px;font-size:12.5px;color:var(--concrete)}
 .isec p{margin:6px 0;font-size:15px;line-height:1.45;color:var(--floor)}
 .irow{display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:1.4;border-bottom:1px solid var(--line)}.irow:last-child{border-bottom:0}.irow svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--concrete)}.irow small{display:block;color:var(--concrete);font-size:13px}.irow a{color:var(--marker);font-weight:600}
 
@@ -513,9 +514,9 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 </div>
 <div class="sheet" id="isheet" hidden>
   <div class="backdrop" data-close></div>
-  <div class="panel" role="dialog" aria-modal="true" aria-label="Про магазин і доставку" tabindex="-1">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Про нас" tabindex="-1">
     <div class="handle" aria-hidden="true"></div>
-    <header class="shead"><h2>Про магазин</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <header class="shead"><h2 id="ititle">Про нас</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
     <div class="sbody" id="ibody"></div>
     <div class="sfoot" id="ifoot"></div>
   </div>
@@ -1374,25 +1375,28 @@ const IC = {
   clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 };
 function infoOpen(sec) {
-  $('#ibody').innerHTML = `<section class="isec" id="i-about"><h3>${IC.about}Про нас</h3>
-      <p>Продаємо вживану побутову техніку з Німеччини та Європи. Кожну перевіряємо перед продажем, даємо гарантію. Приходьте в магазин — подивитеся техніку наживо.</p>
+  const about = sec === 'about';
+  $('#ititle').textContent = about ? 'Про нас' : 'Доставка і оплата';
+  $('#isheet .panel').setAttribute('aria-label', $('#ititle').textContent);
+  $('#ibody').innerHTML = about ? `<div class="istats"><div><b>15 років</b><small>на ринку</small></div><div><b>до 1000</b><small>одиниць техніки</small></div><div><b>до 3 років</b><small>гарантії</small></div></div>
+    <section class="isec"><p>«Техніка з Європи» — магазин вживаної побутової техніки з Німеччини та Європи в Києві. Уже 15 років допомагаємо купити якісну європейську техніку дешевше, ніж нову.</p>
+      <p>Кожну одиницю перевіряємо перед продажем. Приходьте в магазин: порівняєте моделі наживо, а ми підкажемо, що підійде саме вам.</p>
       <div class="irow">${IC.pin}<span>м. ${SHOP.city}, ${SHOP.address}<small>${SHOP.addressHint} · <a href="${SHOP.mapUrl}" target="_blank" rel="noopener">Маршрут</a></small></span></div>
-      <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div>
-      <div class="irow">${IC.shield}<span>Гарантія від 3 місяців до 3 років</span></div></section>
-    <section class="isec" id="i-delivery"><h3>${IC.delivery}Доставка і оплата</h3>
+      <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div></section>`
+    : `<section class="isec">
       <div class="irow">${IC.delivery}<span>Доставка по Києву та по всій Україні<small>Вартість і терміни підкажемо — напишіть модель і місто</small></span></div>
       <div class="irow">${IC.card}<span>Відправка по Україні — після повної оплати<small>Оплата на рахунок ФОП, реквізити надішлемо в месенджері</small></span></div>
       <div class="irow">${IC.doc}<span>Працюємо офіційно як ФОП</span></div>
-      <div class="irow">${IC.pin}<span>Самовивіз із магазину в Києві<small>Оплата на місці, при отриманні</small></span></div></section>
-    <p class="blead">Телефон / Viber: <a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a></p>`;
-  $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink('Добрий день! Питання щодо доставки й оплати: ')}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
+      <div class="irow">${IC.pin}<span>Самовивіз із магазину в Києві<small>Оплата на місці, при отриманні</small></span></div></section>`;
+  $('#ibody').insertAdjacentHTML('beforeend', `<p class="blead">Телефон / Viber: <a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a></p>`);
+  const ask = about ? 'Добрий день! ' : 'Добрий день! Питання щодо доставки й оплати: ';
+  $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink(ask)}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
   sheetOpen($('#isheet'));
-  const t = sec && $('#i-' + sec);
-  requestAnimationFrame(() => { $('#ibody').scrollTop = t && sec !== 'about' ? t.offsetTop - 8 : 0; });
+  $('#ibody').scrollTop = 0;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) infoOpen(b.dataset.info); });
 $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
-// Кнопки «Про нас» і «Доставка» в рядку з «Категорії» — відкривають шторку «Про магазин».
+// Кнопки «Про нас» і «Доставка і оплата» в рядку з «Категорії» — кожна відкриває свою шторку.
 const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка і оплата</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
