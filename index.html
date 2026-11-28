@@ -57,10 +57,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .block{flex:1}
 
 /* «Про нас» і «Доставка»: шторка з інформацією про магазин */
-.perks{display:flex;gap:4px;overflow-x:auto;padding:2px var(--gutter) 2px;scrollbar-width:none}.perks::-webkit-scrollbar{display:none}
-.perk{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 8px 0 7px;border:0;border-radius:999px;background:#ffffffb3;color:var(--floor);font-size:12.5px;font-weight:600;white-space:nowrap}
-.perk svg{width:16px;height:16px;color:var(--ok)}.perk:hover{background:#fff}
-@media(min-width:960px){.perks{justify-content:flex-start;gap:8px}.perk{font-size:14px;min-height:38px;padding:0 14px 0 12px}}
+.cats{align-items:center}.chip.ichip{color:var(--floor)}.chip.ichip svg{color:var(--marker)}
 .isec{padding:4px var(--gutter) 8px;scroll-margin-top:8px}.isec h3{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:17px}.isec h3 svg{width:22px;height:22px;color:var(--marker)}
 .isec p{margin:6px 0;font-size:15px;line-height:1.45;color:var(--floor)}
 .irow{display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:1.4;border-bottom:1px solid var(--line)}.irow:last-child{border-bottom:0}.irow svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--concrete)}.irow small{display:block;color:var(--concrete);font-size:13px}.irow a{color:var(--marker);font-weight:600}
@@ -963,7 +960,7 @@ function render() {
   // Вітрина: головна без пошуку, категорії й фільтрів. На ній «Розпродаж» — плитка, тож кнопку над товарами ховаємо.
   const home = !SHOWALL && !S.q.trim() && !S.cat && !nFilters(S) && !S.sort;
   $('#cats').innerHTML = (SALES && !home ? `<button type="button" class="chip sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}Розпродаж<span class="cnt">${sale}</span></button>` : '') +
-    `<button type="button" class="chip more${pick ? ' on' : ''}" id="catmore" aria-expanded="${CATMENU}" aria-controls="catmenu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>${esc(pick || 'Категорії')}</span>${car}</button>`;
+    `<button type="button" class="chip more${pick ? ' on' : ''}" id="catmore" aria-expanded="${CATMENU}" aria-controls="catmenu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>${esc(pick || 'Категорії')}</span>${car}</button>` + infoChips();
   $('#catmenu').innerHTML = (SALES ? `<div class="cgroup"><h3>Акції</h3><button type="button" class="citem sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}<span class="nm">Розпродаж</span><span class="cnt">${sale}</span></button></div>` : '') + GROUPS.map(([g, ids]) => { const cs = ids.filter(id => CNT.get(id)); return cs.length ? `<div class="cgroup"><h3>${g}</h3>${cs.map(id => { const sm = subsMenu(id), it = `<button type="button" class="citem${cc.get(id) ? '' : ' zero'}" data-cat="${id}" aria-pressed="${S.cat === id && !S.sub}">${icon(id)}<span class="nm">${esc(CAT[id].name)}</span><span class="cnt">${cc.get(id) || 0}</span></button>`; return sm ? `<div class="cblock">${it}${sm}</div>` : it; }).join('')}</div>` : ''; }).join('');
   $('#catmenu').hidden = !CATMENU;
   const nf = nFilters(S);
@@ -1390,8 +1387,8 @@ function infoOpen(sec) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) infoOpen(b.dataset.info); });
 $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
-// Смужка під назвою: доставка, гарантія, «Про нас» — кожна відкриває шторку «Про магазин».
-$('.header').insertAdjacentHTML('afterend', `<nav class="perks" aria-label="Про магазин"><button type="button" class="perk" data-info="delivery">${IC.delivery}Доставка по Україні</button><button type="button" class="perk" data-info="about">${IC.shield}Гарантія 3 міс</button><button type="button" class="perk" data-info="about">${IC.about}Про нас</button></nav>`);
+// Кнопки «Про нас» і «Доставка» в рядку з «Категорії» — відкривають шторку «Про магазин».
+const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
 // Слайд у банері на головній і купон у товарі.
