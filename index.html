@@ -1432,7 +1432,7 @@ function infoMore(sec) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) infoOpen(b.dataset.info); });
 $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
 // Кнопки «Про нас», «Доставка і оплата», «Гарантія», «Контакти» в рядку з «Категорії» — кожна відкриває свою шторку.
-const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка і оплата</button>` + `<button type="button" class="chip ichip" data-info="warranty">${IC.shield}Гарантія</button><button type="button" class="chip ichip" data-info="contacts">${IC.phone}Контакти</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Викуп техніки</button>` : '');
+const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка і оплата</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Викуп техніки</button>` : '') + `<button type="button" class="chip ichip" data-info="warranty">${IC.shield}Гарантія</button><button type="button" class="chip ichip" data-info="contacts">${IC.phone}Контакти</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
 // Слайд у банері на головній і купон у товарі.
