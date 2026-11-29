@@ -14,7 +14,7 @@ address: 'вул. Вадима Гетьмана, 1', city: 'Київ', addressHi
 ['heatpump', 'Теплові'	['heatpump', 'Тепловые'
 ['heater', 'Тенові'	['heater', 'ТЭНовые'
 'Газові'	'Газовые'
-['induction', 'Індукція'	['induction', 'Индукция'
+['induction', 'Індукційні'	['induction', 'Индукционные'
 'Електричні'	'Электрические'
 'Повнорозмірні, 60 см'	'Полноразмерные, 60 см'
 'Вузькі, 45 см'	'Узкие, 45 см'
@@ -45,7 +45,6 @@ title="Поділитися"	title="Поделиться"
 <span class="isnew">Нова</span>	<span class="isnew">Новая</span>
 aria-label="Знижка 	aria-label="Скидка 
 }Розпродаж<span	}Распродажа<span
-'Категорії'	'Категории'
 <h3>Акції</h3>	<h3>Акции</h3>
 "nm">Розпродаж</span>	"nm">Распродажа</span>
 `Фільтри${nf	`Фильтры${nf
@@ -155,10 +154,8 @@ aria-label="Прибрати ${esc(x.n)}"	aria-label="Убрать ${esc(x.n)}"
 `Кошик: ${goods(cartLive	`Корзина: ${goods(cartLive
 'Список скопійовано — вставте його у Viber'	'Список скопирован — вставьте его в Viber'
 'Прибрано з кошика'	'Убрано из корзины'
-Товар оновлено ${t.toLocaleString('uk-UA'	Товары обновлены ${t.toLocaleString('ru-RU'
 Розділи каталогу	Разделы каталога
 href="katalog/${SLUG[id]}/"	href="ru/katalog/${SLUG[id]}/"
-<p class="flang"><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">На русском</a></p>	<p class="flang"><a href="./" hreflang="uk" lang="uk" data-lang="uk">Українською</a></p>
 ALL = (d.products || []).map(parse).filter(	ALL = (d.products || []).map(parse).map(p => p && Object.assign(p, {chips: p.chips.map(TRL), warrantyText: TRL(p.warrantyText)})).filter(
 var H='uk',P='ru/'	var H='ru',P='../'
 <a class="langbtn" href="ru/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия сайта">RU</a>	<a class="langbtn" href="./" hreflang="uk" lang="uk" data-lang="uk" aria-label="Українська версія сайту">UA</a>
@@ -168,8 +165,6 @@ aria-label="До кінця акції"	aria-label="До конца акции"
 } зі знижкою</b>	} со скидкой</b>
 <span class="up">Найбільша знижка</span>	<span class="up">Самая большая скидка</span>
 <small>Лише до ${until}</small>	<small>Только до ${until}</small>
-<p>З усіх питань пишіть:</p>	<p>По всем вопросам пишите:</p>
-<b>Розділи:</b>	<b>Разделы:</b>
 title: 'Викупимо або вивеземо вашу стару техніку'	title: 'Выкупим или вывезем вашу старую технику'
 short: 'Купуємо робочу й несправну. Вивіз безкоштовно по Києву та області.'	short: 'Покупаем рабочую и неисправную. Вывоз бесплатно по Киеву и области.'
 'Купуємо робочу й несправну побутову техніку: пральні машини, холодильники, морозильні камери, мікрохвильовки, газові та електроплити.'	'Покупаем рабочую и неисправную бытовую технику: стиральные машины, холодильники, морозильные камеры, микроволновки, газовые и электроплиты.'
@@ -184,11 +179,11 @@ ask: 'Добрий день! Хочу продати / здати стару т�
 aria-label="Викуп техніки"	aria-label="Выкуп техники"
 <small>Зверніть увагу</small>	<small>Обратите внимание</small>
 /(старшу за 15 років|бойлери)/g	/(старше 15 лет|бойлеры)/g
-за код із сайту"	за код с сайта"
-<h2>Знижка за код із сайту</h2>	<h2>Скидка за код с сайта</h2>
+за код із сайту"	по коду с сайта"
+<h2>Знижка за код із сайту</h2>	<h2>Скидка по коду с сайта</h2>
 `\nКод знижки з сайту: ${SHOP.code}	`\nКод скидки с сайта: ${SHOP.code}
 <b>Ваш код: ${kcode()}</b><small>Назвіть його в чаті або покажіть цей екран у магазині</small>	<b>Ваш код: ${kcode()}</b><small>Назовите его в чате или покажите этот экран в магазине</small>
-<span>Знижка за код ${kcode()}</span>	<span>Скидка за код ${kcode()}</span>
+<span>Знижка за код ${kcode()}</span>	<span>Скидка по коду ${kcode()}</span>
 <span>Разом з кодом</span>	<span>Итого с кодом</span>
 <small>Код знижки з сайту</small>	<small>Код скидки с сайта</small>
 >Скопіювати код</button>	>Скопировать код</button>
@@ -204,3 +199,36 @@ c.textContent = 'Скопіювати код'	c.textContent = 'Скопиров�
 <span class="up">Код знижки з сайту</span><b>${kcode()} — ще −${SHOP.codeOff} грн</b><small>Назвіть код у Telegram, Viber або в магазині. Крім розпродажу.</small>	<span class="up">Код скидки с сайта</span><b>${kcode()} — ещё −${SHOP.codeOff} грн</b><small>Назовите код в Telegram, Viber или в магазине. Кроме распродажи.</small>
 <span class="up">Розпродаж</span>	<span class="up">Распродажа</span>
 codeSlide()], 'Акції');	codeSlide()], 'Акции');
+Наявність оновлено ${t.toLocaleString('uk-UA'	Наличие обновлено ${t.toLocaleString('ru-RU'
+<b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a>	<a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b>
+aria-label="Мова сайту"	aria-label="Язык сайта"
+Усі розділи каталогу (	Все разделы каталога (
+<span>м. ${SHOP.city}, ${SHOP.address}	<span>г. ${SHOP.city}, ${SHOP.address}
+${IC.about}Про нас</button><button type="button" class="chip ichip"	${IC.about}О нас</button><button type="button" class="chip ichip"
+<span>Доставка по Києву та по всій Україні<small>Вартість і терміни підкажемо — напишіть модель і місто</small>	<span>Доставка по Киеву и по всей Украине<small>Стоимость и сроки подскажем — напишите модель и город</small>
+<span>Відправка по Україні — після повної оплати<small>Оплата на рахунок ФОП, реквізити надішлемо в месенджері</small>	<span>Отправка по Украине — после полной оплаты<small>Оплата на счёт ФЛП, реквизиты пришлём в мессенджере</small>
+<span>Працюємо офіційно як ФОП</span>	<span>Работаем официально как ФЛП</span>
+<span>Самовивіз із магазину в Києві<small>Оплата на місці, при отриманні</small>	<span>Самовывоз из магазина в Киеве<small>Оплата на месте, при получении</small>
+data-info="delivery">${IC.delivery}Доставка і оплата</button>	data-info="delivery">${IC.delivery}Доставка и оплата</button>
+$('#ititle').textContent = about ? 'Про нас' : 'Доставка і оплата';	$('#ititle').textContent = about ? 'О нас' : 'Доставка и оплата';
+<header class="shead"><h2 id="ititle">Про нас</h2>	<header class="shead"><h2 id="ititle">О нас</h2>
+aria-label="Про нас" tabindex	aria-label="О нас" tabindex
+<div><b>15 років</b><small>на ринку</small></div><div><b>до 1000</b><small>одиниць техніки</small></div><div><b>до 3 років</b><small>гарантії</small></div>	<div><b>15 лет</b><small>на рынке</small></div><div><b>до 1000</b><small>единиц техники</small></div><div><b>до 3 лет</b><small>гарантии</small></div>
+<p>«Техніка з Європи» — магазин вживаної побутової техніки з Німеччини та Європи в Києві. Уже 15 років допомагаємо купити якісну європейську техніку дешевше, ніж нову.</p>	<p>«Техника из Европы» — магазин б/у бытовой техники из Германии и Европы в Киеве. Уже 15 лет помогаем купить качественную европейскую технику дешевле, чем новую.</p>
+<p>Кожну одиницю перевіряємо перед продажем. Приходьте в магазин: порівняєте моделі наживо, а ми підкажемо, що підійде саме вам.</p>	<p>Каждую единицу проверяем перед продажей. Приходите в магазин: сравните модели вживую, а мы подскажем, что подойдёт именно вам.</p>
+const ask = about ? 'Добрий день! ' : 'Добрий день! Питання щодо доставки й оплати: ';	const ask = about ? 'Добрый день! ' : 'Добрый день! Вопрос по доставке и оплате: ';
+<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Викуп техніки</button>	<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Выкуп техники</button>
+aria-label="Категории" title="Категорії"	aria-label="Категории" title="Категории"
+${IC.shield}Гарантія</button>	${IC.shield}Гарантия</button>
+${IC.phone}Контакти</button>	${IC.phone}Контакты</button>
+'Гарантія' : 'Контакти'	'Гарантия' : 'Контакты'
+Гарантія від 3 місяців до 3 років<small>Термін залежить від товару — підкажемо для конкретної моделі</small>	Гарантия от 3 месяцев до 3 лет<small>Срок зависит от товара — подскажем для конкретной модели</small>
+Перевіряємо техніку перед продажем<small>Можна подивитися наживо в магазині</small>	Проверяем технику перед продажей<small>Можно посмотреть вживую в магазине</small>
+Якщо щось не так — напишіть нам<small>Telegram, Viber або телефон — допоможемо розібратися</small>	Если что-то не так — напишите нам<small>Telegram, Viber или телефон — поможем разобраться</small>
+<small>Телефон і Viber</small>	<small>Телефон и Viber</small>
+'Добрий день! Питання щодо гарантії: '	'Добрый день! Вопрос по гарантии: '
+<p class="blead">м. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>	<p class="blead">г. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>
+shelf('Ви переглядали'	shelf('Вы смотрели'
+data-seenclr>Очистити</button>	data-seenclr>Очистить</button>
+aria-label="Коротко">	aria-label="Кратко">
+Гарантія ${esc(p.warrantyText)}</li>	Гарантия ${esc(p.warrantyText)}</li>
