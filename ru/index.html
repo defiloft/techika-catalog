@@ -276,18 +276,6 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .pkey li{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-size:13px}
 .pkey svg{width:14px;height:14px;color:var(--ok)}
 /* Плаваюча кнопка «Написати» (Telegram / Viber). Ховаємо, коли відкрита шторка, кошик або видно футер з тими ж кнопками. */
-.fab{position:fixed;right:var(--gutter);bottom:calc(16px + var(--safe-b));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .2s,transform .2s}
-.fab.off,.no-scroll .fab,.has-cart .fab{opacity:0;transform:translateY(12px);pointer-events:none}
-.fab .fmain{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--tg,#229ED9);color:#fff;font:inherit;font-weight:600;font-size:15px;box-shadow:0 6px 20px #14285047;cursor:pointer}
-.fab .fmain svg{width:22px;height:22px}
-.fab[data-open] .fmain{background:var(--floor)}
-.fab .fopts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.fab .fopts[hidden]{display:none}
-.fab .nw{white-space:nowrap}
-.fab .fhint{max-width:230px;margin:0;padding:10px 12px;border-radius:14px;background:var(--body);color:var(--concrete);font-size:13px;line-height:1.35;box-shadow:0 4px 14px #1428502e}
-.fab .fopt{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--body);color:var(--floor);font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 4px 14px #1428502e}
-.fab .fopt svg{width:20px;height:20px}
-.fab .fopt.t svg{color:#229ED9}.fab .fopt.v svg{color:#7360F2}
 
 
 /* sheet */
@@ -560,7 +548,6 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
   </div>
 </div>
 <button type="button" class="cartbar" id="cartbar" hidden></button>
-<div class="fab" id="fab"></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1643,22 +1630,6 @@ function footer() {
   <p class="flang" role="group" aria-label="Язык сайта"><a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b></p></div>`;
   $('#footer').onclick = e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); };
 }
-/* ---------- плаваюча кнопка «Написати» ---------- */
-function fab() {
-  const el = $('#fab'), CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  el.innerHTML = `<div class="fopts" id="fabopts" hidden><p class="fhint">Вопрос о товаре, наличии или доставке? Отвечаем <span class="nw">${esc(SHOP.hours.split(',')[0])}</span></p>
-    <a class="fopt v" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>
-    <a class="fopt t" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a></div>
-    <button type="button" class="fmain" aria-expanded="false" aria-controls="fabopts"></button>`;
-  const btn = el.querySelector('.fmain'), opts = el.querySelector('.fopts');
-  const set = on => { opts.hidden = !on; btn.setAttribute('aria-expanded', on); el.toggleAttribute('data-open', on); btn.innerHTML = on ? CLOSE + 'Закрыть' : TGICON + 'Написать'; };
-  set(false);
-  btn.onclick = () => set(opts.hidden);
-  el.onclick = e => { const a = e.target.closest('[data-track]'); if (a) { track(a.dataset.track); set(false); } };
-  document.addEventListener('click', e => { if (!el.contains(e.target) && !opts.hidden) set(false); });
-  // Коли на екрані футер (там ті самі кнопки) — ховаємо.
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => { el.classList.toggle('off', x.isIntersecting); if (x.isIntersecting) set(false); })).observe($('.fask') || $('#footer'));
-}
 const webP = fetch('specs-web.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
 fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({products: []})).then(d => webP.then(() => d)).then(d => {
   const seen = new Set();
@@ -1668,7 +1639,7 @@ fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({pr
   PMAX = Math.ceil(Math.max(1000, ...ALL.map(p => p.price || 0)) / 1000) * 1000;
   CNT = new Map(); for (const p of ALL) CNT.set(p.cat, (CNT.get(p.cat) || 0) + 1);
   SALES = ALL.filter(p => p.oldPrice).length; SUBN = new Map(Object.entries(SUBS).flatMap(([c, xs]) => xs.map(([id, , f]) => [c + '/' + id, ALL.filter(p => inCat(p, c) && f(p)).length])));
-  buildIndex(ALL); S = fromURL(); render(); footer(); fab(); updCart();
+  buildIndex(ALL); S = fromURL(); render(); footer(); updCart();
   const p = new URLSearchParams(location.search).get('p'); if (p && BY.has(p)) showProduct(p);
 });
 </script>

@@ -230,7 +230,5 @@ ${IC.phone}Контакти</button>	${IC.phone}Контакты</button>
 <p class="blead">м. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>	<p class="blead">г. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>
 shelf('Ви переглядали'	shelf('Вы смотрели'
 data-seenclr>Очистити</button>	data-seenclr>Очистить</button>
-Питання про товар, наявність чи доставку? Відповідаємо <span	Вопрос о товаре, наличии или доставке? Отвечаем <span
-CLOSE + 'Закрити' : TGICON + 'Написати'	CLOSE + 'Закрыть' : TGICON + 'Написать'
 aria-label="Коротко">	aria-label="Кратко">
 Гарантія ${esc(p.warrantyText)}</li>	Гарантия ${esc(p.warrantyText)}</li>
