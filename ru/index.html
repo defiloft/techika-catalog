@@ -1390,9 +1390,12 @@ const IC = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
   card: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
   doc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h4"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.3 20 4 13.7 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
   clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 };
 function infoOpen(sec) {
+  if (sec === 'warranty' || sec === 'contacts') return infoMore(sec);
   const about = sec === 'about';
   $('#ititle').textContent = about ? 'О нас' : 'Доставка и оплата';
   $('#isheet .panel').setAttribute('aria-label', $('#ititle').textContent);
@@ -1412,10 +1415,29 @@ function infoOpen(sec) {
   sheetOpen($('#isheet'));
   $('#ibody').scrollTop = 0;
 }
+// Шторки «Гарантія» і «Контакти».
+function infoMore(sec) {
+  const w = sec === 'warranty';
+  $('#ititle').textContent = w ? 'Гарантия' : 'Контакты';
+  $('#isheet .panel').setAttribute('aria-label', $('#ititle').textContent);
+  $('#ibody').innerHTML = w ? `<section class="isec">
+      <div class="irow">${IC.shield}<span>Гарантия от 3 месяцев до 3 лет<small>Срок зависит от товара — подскажем для конкретной модели</small></span></div>
+      <div class="irow">${IC.doc}<span>Проверяем технику перед продажей<small>Можно посмотреть вживую в магазине</small></span></div>
+      <div class="irow">${IC.chat}<span>Если что-то не так — напишите нам<small>Telegram, Viber или телефон — поможем разобраться</small></span></div></section>`
+    : `<section class="isec">
+      <div class="irow">${IC.phone}<span><a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a><small>Телефон и Viber</small></span></div>
+      <div class="irow">${IC.chat}<span><a href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">@${SHOP.tg}</a><small>Telegram</small></span></div>
+      <div class="irow">${IC.pin}<span>г. ${SHOP.city}, ${SHOP.address}<small>${SHOP.addressHint} · <a href="${SHOP.mapUrl}" target="_blank" rel="noopener">Маршрут</a></small></span></div>
+      <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div></section>`;
+  const ask = w ? 'Добрый день! Вопрос по гарантии: ' : 'Добрий день! ';
+  $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink(ask)}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
+  sheetOpen($('#isheet'));
+  $('#ibody').scrollTop = 0;
+}
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) infoOpen(b.dataset.info); });
 $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
-// Кнопки «Про нас» і «Доставка і оплата» в рядку з «Категорії» — кожна відкриває свою шторку.
-const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}О нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка и оплата</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Выкуп техники</button>` : '');
+// Кнопки «Про нас», «Доставка і оплата», «Гарантія», «Контакти» в рядку з «Категорії» — кожна відкриває свою шторку.
+const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}О нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка и оплата</button>` + `<button type="button" class="chip ichip" data-info="warranty">${IC.shield}Гарантия</button><button type="button" class="chip ichip" data-info="contacts">${IC.phone}Контакты</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Выкуп техники</button>` : '');
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
 // Слайд у банері на головній і купон у товарі.
