@@ -204,7 +204,6 @@ codeSlide()], 'Акції');	codeSlide()], 'Акции');
 aria-label="Мова сайту"	aria-label="Язык сайта"
 Доставка по всій Україні	Доставка по всей Украине
 Вартість і терміни — уточнюйте в месенджері	Стоимость и сроки — уточняйте в мессенджере
-Питання про товар, наявність чи доставку?<b>Пишіть — підкажемо</b>	Вопрос о товаре, наличии или доставке?<b>Пишите — подскажем</b>
 Усі розділи каталогу (	Все разделы каталога (
 <span>м. ${SHOP.city}, ${SHOP.address}	<span>г. ${SHOP.city}, ${SHOP.address}
 ${IC.about}Про нас</button><button type="button" class="chip ichip"	${IC.about}О нас</button><button type="button" class="chip ichip"
