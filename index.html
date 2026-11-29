@@ -593,7 +593,7 @@ const SUBS = {
     ['low', 'Низькі, до 1 м', p => p.height < 100], ['sbs', 'Side-by-side', p => p.width >= 80]],
   freezers: [['tall', 'Високі', p => p.height >= 100], ['low', 'Низькі, до 1 м', p => p.height < 100], ['nofrost', 'No Frost', p => p.cooling === 'No Frost']],
   dryers: [['heatpump', 'Теплові', p => p.dry === 'heatpump'], ['heater', 'Тенові', p => p.dry === 'heater']],
-  hobs: [['gas', 'Газові', p => p.gas], ['induction', 'Індукція', p => !p.gas && /індукц/i.test(p.text)], ['electric', 'Електричні', p => !p.gas && !/індукц/i.test(p.text)]],
+  hobs: [['gas', 'Газові', p => p.gas], ['induction', 'Індукційні', p => !p.gas && /індукц/i.test(p.text)], ['electric', 'Електричні', p => !p.gas && !/індукц/i.test(p.text)]],
   dishwashers: [['w60', 'Повнорозмірні, 60 см', p => p.width >= 55], ['w45', 'Вузькі, 45 см', p => p.width < 55]],
   stoves: [['gas', 'Газові', p => p.stove === 'gas'], ['combi', 'Комбіновані', p => p.stove === 'combi'], ['electric', 'Електричні', p => p.stove === 'electric']],
 };
@@ -754,8 +754,16 @@ function featsOf(t, low, cat) {
   if (made) { const f = made[1], code = /^[\u{1F1E6}-\u{1F1FF}]/u.test(f) ? [...f].map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 65)).join('') : ''; F.push(['Виробництво', code ? COUNTRY[code] || code : f]); }
   return F;
 }
+// Описки з дописів: виправляємо текст, який показуємо на картці й на сторінках товарів (розбір нижче розуміє обидва варіанти).
+const TYPOS = {глиьина: 'глибина', шириша: 'ширина', виста: 'висота', крпальна: 'крапельна', крапелна: 'крапельна', капельна: 'крапельна',
+  хохолодження: 'охолодження', електроманітний: 'електромагнітний', електромагнійти: 'електромагнітний', манітний: 'магнітний', авопідпал: 'автопідпал',
+  комфорки: 'конфорки', турбокомфорка: 'турбоконфорка', чугунні: 'чавунні', конвенція: 'конвекція', капучінатор: 'капучинатор', цеігетьмана: 'Гетьмана'};
+const tidy = t => t
+  .replace(/(?<=[а-яіїєґ])i/gi, c => c === 'i' ? 'і' : 'І')                 // «місяцi» з латинською i
+  .replace(/(\d\s*)ф?[cс]м(?![a-zа-яіїєґ])/gi, '$1см')                    // «53 cм» (латинська c), «52 фсм»
+  .replace(/[а-яіїєґ]+/gi, w => { const r = TYPOS[w.toLowerCase()]; return !r ? w : w[0] === w[0].toLowerCase() && r[0] === r[0].toLowerCase() ? r : r[0].toUpperCase() + r.slice(1); });
 function parse(p) {
-  const t = p.text || '', low = t.toLowerCase();
+  const t = tidy(p.text || ''), low = t.toLowerCase();
   if (!/\bID[:\s#]*\d{4,}/i.test(t) && !p.price) return null;          // реклама, «як нас знайти»
   if (/продано|sold out/i.test(t)) return null;
   let brand = p.brand || '', model = p.model || '';
