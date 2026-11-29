@@ -101,6 +101,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .sort svg{position:absolute;right:12px;pointer-events:none}
 /* категорії: один компактний рядок + розгорнутий список за групами */
 .cats{padding-bottom:6px}
+@media(max-width:959px){.cats.nothome .chip.ichip{display:none}}
 .cats .chip{min-height:38px;padding:0 12px;gap:5px;font-size:13.5px}
 .cats .chip svg{width:18px;height:18px}
 .csubs{display:flex;flex-wrap:wrap;gap:2px 4px;margin:0 0 6px 18px;padding:0 4px 0 12px;border-left:2px solid var(--line)}
@@ -167,6 +168,16 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .tile b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
 .tile .cnt{font-size:12px}
 .tile.sale{background:var(--sale-bg);border-color:#f3c4bd}.tile.sale svg{color:var(--sale)}
+/* На телефоні й планшеті плитки — один рядок із прокруткою, щоб товари було видно вже на першому екрані. */
+@media(max-width:959px){
+  .tiles{display:flex;overflow-x:auto;gap:8px;scroll-padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tiles::-webkit-scrollbar{display:none}
+  .tiles li{flex:0 0 112px}
+  .tile{min-height:0;gap:6px;padding:10px 11px;border-radius:12px}
+  .tile svg{width:24px;height:24px}
+  .tile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+}
+.shead2 .clr{color:var(--concrete);font-size:13px}
 .shelf{margin:22px 0 0}
 .shead2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 var(--gutter);margin-bottom:6px}
 .shead2 h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
@@ -256,6 +267,28 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .pills{display:flex;flex-wrap:wrap;gap:4px;margin:8px 8px 0;padding:0;list-style:none}
 .pills li{padding:2px 8px;border-radius:999px;background:var(--soft);font-size:12px;line-height:1.3;white-space:nowrap}
 .compact .ctitle{font-size:14px}
+/* Характеристики в картці списку — одним сірим рядком через «·», картки однакові на висоту. */
+.card .pills{display:block;margin:6px 8px 0;color:var(--concrete);font-size:12.5px;line-height:1.4}
+.card .pills li{display:inline;padding:0;background:none;font-size:inherit;white-space:normal}
+.card .pills li+li:before{content:" · "}
+/* Ключове про товар одразу під назвою. */
+.pkey{margin:10px 0 0}
+.pkey li{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-size:13px}
+.pkey svg{width:14px;height:14px;color:var(--ok)}
+/* Плаваюча кнопка «Написати» (Telegram / Viber). Ховаємо, коли відкрита шторка, кошик або видно футер з тими ж кнопками. */
+.fab{position:fixed;right:var(--gutter);bottom:calc(16px + var(--safe-b));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .2s,transform .2s}
+.fab.off,.no-scroll .fab,.has-cart .fab{opacity:0;transform:translateY(12px);pointer-events:none}
+.fab .fmain{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--tg,#229ED9);color:#fff;font:inherit;font-weight:600;font-size:15px;box-shadow:0 6px 20px #14285047;cursor:pointer}
+.fab .fmain svg{width:22px;height:22px}
+.fab[data-open] .fmain{background:var(--floor)}
+.fab .fopts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fab .fopts[hidden]{display:none}
+.fab .nw{white-space:nowrap}
+.fab .fhint{max-width:230px;margin:0;padding:10px 12px;border-radius:14px;background:var(--body);color:var(--concrete);font-size:13px;line-height:1.35;box-shadow:0 4px 14px #1428502e}
+.fab .fopt{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--body);color:var(--floor);font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 4px 14px #1428502e}
+.fab .fopt svg{width:20px;height:20px}
+.fab .fopt.t svg{color:#229ED9}.fab .fopt.v svg{color:#7360F2}
+
 
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
@@ -527,6 +560,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
   </div>
 </div>
 <button type="button" class="cartbar" id="cartbar" hidden></button>
+<div class="fab" id="fab"></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -988,6 +1022,7 @@ function render() {
   const home = !SHOWALL && !S.q.trim() && !S.cat && !nFilters(S) && !S.sort;
   $('#cats').innerHTML = (SALES && !home ? `<button type="button" class="chip sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}Распродажа<span class="cnt">${sale}</span></button>` : '') +
     infoChips();
+  $('#cats').classList.toggle('nothome', !home);
   $('#catmenu').innerHTML = (SALES ? `<div class="cgroup"><h3>Акции</h3><button type="button" class="citem sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}<span class="nm">Распродажа</span><span class="cnt">${sale}</span></button></div>` : '') + GROUPS.map(([g, ids]) => { const cs = ids.filter(id => CNT.get(id)); return cs.length ? `<div class="cgroup"><h3>${g}</h3>${cs.map(id => { const sm = subsMenu(id), it = `<button type="button" class="citem${cc.get(id) ? '' : ' zero'}" data-cat="${id}" aria-pressed="${S.cat === id && !S.sub}">${icon(id)}<span class="nm">${esc(CAT[id].name)}</span><span class="cnt">${cc.get(id) || 0}</span></button>`; return sm ? `<div class="cblock">${it}${sm}</div>` : it; }).join('')}</div>` : ''; }).join('');
   $('#catmenu').hidden = !CATMENU;
   $('#catmore').classList.toggle('on', !!pick); $('#catmore').setAttribute('aria-expanded', CATMENU);
@@ -1015,6 +1050,7 @@ function homeA(list) {
   const sale = list.filter(p => p.oldPrice && p.price).sort((a, b) => pct(b) - pct(a));
   return promo() + `<ul class="tiles">${SALES ? tile('sale', 'Распродажа', SALES, 'sale', SALEICON) : ''}${cats.map(id => tile(id, CAT[id].short, CNT.get(id))).join('')}</ul>`
     // Картку «Викуп» прибрали з головної — тепер це кнопка поруч із «Доставка і оплата».
+    + shelf('Вы смотрели', SEEN.map(id => BY.get(id)).filter(Boolean), '<button type="button" class="clr" data-seenclr>Очистить</button>')
     + shelf('Самые большие скидки', sale, `<button type="button" data-cat="sale">Все ${SALES} →</button>`)
     + shelf('Новые поступления', list, `<button type="button" data-showall>Все →</button>`)
     + `<button type="button" class="btn primary allbtn" data-showall>Смотреть все ${goods(list.length)}</button>`;
@@ -1275,6 +1311,7 @@ function renderProduct(p) {
       ${p.price ? `<div class="prow">${sticker(p.price, 'l')}</div>${deal(p, 1)}` : ''}
       <h2 class="ptitle">${kindOf(p) ? esc(kindOf(p)) + ' ' : ''}<span class="brand">${esc(p.brand)}</span> ${esc(p.model)}</h2>
       ${kindOf(p) ? '' : `<p class="pcat">${esc(CAT[p.cat]?.name || '')}</p>`}
+      ${p.chips.length || p.warrantyText ? `<ul class="pills pkey" aria-label="Кратко">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}${p.warrantyText ? `<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Гарантия ${esc(p.warrantyText)}</li>` : ''}</ul>` : ''}
       <div class="idrow"><b>ID ${esc(p.id)}</b><button type="button" class="copy" data-copy aria-live="polite">Скопировать</button>
         ${p.reserved ? '<span class="holdtag">Бронь</span>' : '<span class="oktag">В наличии</span>'}</div>
       ${codeInProduct(p)}
@@ -1324,8 +1361,11 @@ $('#pfoot').addEventListener('click', e => {
 function showProduct(id, mode) {
   const p = BY.get(id); if (!p) return;
   if (mode === 'push') history.pushState({sheet: 1}, '', toURL(S, id)); else if (mode === 'replace') history.replaceState(history.state, '', toURL(S, id));
-  openId = id; renderProduct(p); sheetOpen($('#psheet'));
+  openId = id; renderProduct(p); sheetOpen($('#psheet')); markSeen(id);
 }
+// «Ви переглядали»: останні 12 відкритих товарів (лише в цьому браузері).
+let SEEN = []; try { SEEN = JSON.parse(localStorage.getItem('seen') || '[]').filter(x => typeof x === 'string'); } catch {}
+function markSeen(id) { SEEN = [id, ...SEEN.filter(x => x !== id)].slice(0, 12); try { localStorage.setItem('seen', JSON.stringify(SEEN)); } catch {} }
 function closeProduct() {
   if (history.state?.sheet) history.back();
   else { openId = null; history.replaceState(null, '', toURL(S, null)); sheetClose($('#psheet')); }
@@ -1360,7 +1400,8 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[data-open]');
   if (a && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) { e.preventDefault(); showProduct(a.dataset.open, openId ? 'replace' : 'push'); }
 });
-$('#list').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); });
+$('#list').addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track);
+  if (e.target.closest('[data-seenclr]')) { SEEN = []; try { localStorage.removeItem('seen'); } catch {} render(); } });
 document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && i.dataset.cat) i.parentNode.innerHTML = illustration(i.dataset.cat, 'Фото недоступно'); }, true);
 
 /* ---------- банер, «Повідомити, коли з'явиться» ---------- */
@@ -1603,6 +1644,22 @@ function footer() {
   <p class="flang" role="group" aria-label="Язык сайта"><a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b></p></div>`;
   $('#footer').onclick = e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); };
 }
+/* ---------- плаваюча кнопка «Написати» ---------- */
+function fab() {
+  const el = $('#fab'), CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  el.innerHTML = `<div class="fopts" id="fabopts" hidden><p class="fhint">Вопрос о товаре, наличии или доставке? Отвечаем <span class="nw">${esc(SHOP.hours.split(',')[0])}</span></p>
+    <a class="fopt v" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>
+    <a class="fopt t" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a></div>
+    <button type="button" class="fmain" aria-expanded="false" aria-controls="fabopts"></button>`;
+  const btn = el.querySelector('.fmain'), opts = el.querySelector('.fopts');
+  const set = on => { opts.hidden = !on; btn.setAttribute('aria-expanded', on); el.toggleAttribute('data-open', on); btn.innerHTML = on ? CLOSE + 'Закрыть' : TGICON + 'Написать'; };
+  set(false);
+  btn.onclick = () => set(opts.hidden);
+  el.onclick = e => { const a = e.target.closest('[data-track]'); if (a) { track(a.dataset.track); set(false); } };
+  document.addEventListener('click', e => { if (!el.contains(e.target) && !opts.hidden) set(false); });
+  // Коли на екрані футер (там ті самі кнопки) — ховаємо.
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => { el.classList.toggle('off', x.isIntersecting); if (x.isIntersecting) set(false); })).observe($('.fask') || $('#footer'));
+}
 const webP = fetch('specs-web.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
 fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({products: []})).then(d => webP.then(() => d)).then(d => {
   const seen = new Set();
@@ -1612,7 +1669,7 @@ fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({pr
   PMAX = Math.ceil(Math.max(1000, ...ALL.map(p => p.price || 0)) / 1000) * 1000;
   CNT = new Map(); for (const p of ALL) CNT.set(p.cat, (CNT.get(p.cat) || 0) + 1);
   SALES = ALL.filter(p => p.oldPrice).length; SUBN = new Map(Object.entries(SUBS).flatMap(([c, xs]) => xs.map(([id, , f]) => [c + '/' + id, ALL.filter(p => inCat(p, c) && f(p)).length])));
-  buildIndex(ALL); S = fromURL(); render(); footer(); updCart();
+  buildIndex(ALL); S = fromURL(); render(); footer(); fab(); updCart();
   const p = new URLSearchParams(location.search).get('p'); if (p && BY.has(p)) showProduct(p);
 });
 </script>
