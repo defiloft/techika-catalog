@@ -203,13 +203,16 @@ ${t.text ? `<p>${esc(t.text)}</p>` : ''}
   }
 }
 
+// Однакові товари (кілька штук однієї моделі) — інакше в Google однакові заголовки; таким додаємо ID.
+const twin = new Map();
+for (const p of ALL) { const k = `${p.cat}|${name(p)}|${p.isNew}|${p.price}`; twin.set(k, (twin.get(k) || 0) + 1); }
 for (const p of ALL) {
-  const c = CAT[p.cat], nm = name(p), key = 'p:' + file(p);
+  const c = CAT[p.cat], nm = name(p), key = 'p:' + file(p), dup = twin.get(`${p.cat}|${nm}|${p.isNew}|${p.price}`) > 1;
   urls.push([key, day(p.date)]);
   for (const L of LANGS) {
     const up = L.base ? '../../' : '../', canon = urlOf(L, key), one = L.one[p.cat], cname = L.catName(c);
     const head = `${one} ${nm || 'ID ' + p.id}`;
-    const title = `${head} ${state(L, p)}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
+    const title = `${head} ${state(L, p)}${dup && nm ? `, ID ${p.id}` : ''}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
     const warr = L.tr(p.warrantyText);
     const facts = [L.tr(p.chips.join(', ')), warr && `${L.warranty} ${warr}`].filter(Boolean).join('; ');
     const desc = `${head} ${state(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
