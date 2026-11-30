@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#DDE5EF">
 <title>Побутова техніка з Європи бу — Київ, доставка по Україні | Техніка з Європи</title>
-<!-- Заголовок і опис для Google: тут під запити «б/у техніка Київ», «вживана техніка з Європи», «доставка по Україні». Тексти розділів — у scripts/seo-text.mjs. -->
+<!-- Заголовок і опис для Google: тут під запити «бу техніка Київ», «вживана техніка з Європи», «доставка по Україні». Тексти розділів — у scripts/seo-text.mjs. -->
 <meta name="description" content="Вживана побутова техніка з Німеччини та Європи: пральні й сушильні машини, холодильники, посудомийки, плити, духовки, кавомашини, телевізори, тренажери. Перевірена, гарантія від 3 місяців до 3 років. Київ, вул. Вадима Гетьмана, 1 (м. Шулявська), щодня 10:00–19:00. Доставка по Україні.">
 <link rel="canonical" href="https://techika.com.ua/">
 <link rel="alternate" hreflang="uk" href="https://techika.com.ua/">
@@ -1049,7 +1049,7 @@ function activeChips(s) {
   const sub = subOf(s.cat, s.sub); sub && add(sub[1], x => ({...x, sub: null}));  // вибрана підкатегорія (з меню або «Фільтрів»)
   if (s.pmin != null || s.pmax != null) { const pr = PRESETS.find(r => r.min === s.pmin && r.max === s.pmax); add(pr ? pr.label : range(s.pmin, s.pmax, ' грн'), x => ({...x, pmin: undefined, pmax: undefined})); }
   s.brands.forEach(b => add(b, x => ({...x, brands: x.brands.filter(y => y !== b)})));
-  s.cond.forEach(c => add(c === 'new' ? 'нова' : 'б/в', x => ({...x, cond: x.cond.filter(y => y !== c)})));
+  s.cond.forEach(c => add(c === 'new' ? 'нова' : 'бу', x => ({...x, cond: x.cond.filter(y => y !== c)})));
   if (s.cat === 'washers') {
     s.load.forEach(l => add(l === 'front' ? 'Фронтальне' : 'Вертикальне', x => ({...x, load: x.load.filter(y => y !== l)})));
     s.kg && add(`від ${s.kg} кг`, x => ({...x, kg: undefined}));
@@ -1131,7 +1131,7 @@ function renderFilters() {
         <input type="range" min="0" max="${PMAX}" step="${LI}" value="${Math.max(hi, 0)}" data-r="hi" aria-label="Ціна, до" aria-valuetext="${money(hi)} грн"></div>
       <div class="row">${PRESETS.map(r => chip(f.pmin === r.min && f.pmax === r.max, r.label, `data-fp="${r.id}"`)).join('')}</div></fieldset>
     <fieldset class="fsec"><legend>Бренд</legend><div class="row">${BRANDS.map(b => { const n = bc.get(b) || 0, on = f.brands.includes(b); return !on && !n ? '' : chip(on, b, `data-fb="${esc(b)}"`, n); }).join('')}</div></fieldset>
-    <fieldset class="fsec"><legend>Стан</legend><div class="row">${chip(f.cond.includes('used'), 'б/в', 'data-fc="used"')}${chip(f.cond.includes('new'), 'нова', 'data-fc="new"')}</div></fieldset>
+    <fieldset class="fsec"><legend>Стан</legend><div class="row">${chip(f.cond.includes('used'), 'бу', 'data-fc="used"')}${chip(f.cond.includes('new'), 'нова', 'data-fc="new"')}</div></fieldset>
     ${f.cat === 'washers' ? `<fieldset class="fsec"><legend>Для пральних машин</legend>
       <p class="sub">Завантаження</p><div class="row">${[0, 5, 6, 7, 8].map(k => chip((f.kg || 0) === k, k ? `від ${k} кг` : 'Будь-яке', `data-fk="${k}"`)).join('')}</div>
       <label class="switch"><input type="checkbox" data-fn ${f.narrow ? 'checked' : ''}><span>Вузькі, до ${NARROW} см</span></label></fieldset>` : ''}
@@ -1191,7 +1191,7 @@ const msg = p => `Добрий день! Цікавить ID ${p.id}, ${nameOf(p
 const onSale = p => !!(p.oldPrice && p.price);
 const codeMsg = (ok = true) => !SHOP.code ? '' : ok ? `\nКод знижки з сайту: ${SHOP.code} (−${SHOP.codeOff} грн)` : `\nКод з сайту: ${SHOP.code}`;
 function specsOf(p) {
-  return [['Стан', p.isNew ? 'Нова' : 'Б/в'], [p.dkg ? 'Завантаження прання' : 'Завантаження', p.kg && `${p.kg} кг`], ['Завантаження сушіння', p.dkg && `${p.dkg} кг`], ['Віджим', p.rpm && `${p.rpm} об/хв`],
+  return [['Стан', p.isNew ? 'Нова' : 'Бу'], [p.dkg ? 'Завантаження прання' : 'Завантаження', p.kg && `${p.kg} кг`], ['Завантаження сушіння', p.dkg && `${p.dkg} кг`], ['Віджим', p.rpm && `${p.rpm} об/хв`],
     ['Тип завантаження', p.load && (p.load === 'front' ? 'Фронтальне' : 'Вертикальне')], ['Система охолодження', p.cooling],
     ['Місткість', p.sets && `до ${p.sets} комплектів`], ['Діагональ', p.diag && `${p.diag}″`],
     ['Тип плити', {gas:'Газова', electric:'Електрична', combi:'Комбінована'}[p.stove]],
@@ -1271,7 +1271,7 @@ function specsHtml(p) {
   const own = specsOf(p), web = webSpecs(p, own);
   return own.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + (web ? `<div class="mfh">${RUV ? 'По данным производителя' : 'За даними виробника'}</div>`
     + web.rows.map(([k, v]) => `<div class="mf"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')
-    + `<div class="src">${RUV ? 'Справочно, для новой модели' : 'Довідково, для нової моделі'} (${RUV ? 'источник' : 'джерело'}: <a href="${esc(web.src)}" target="_blank" rel="noopener nofollow">${esc(web.site)}</a>). ${p.isNew ? '' : RUV ? 'Конкретный б/у экземпляр может отличаться — уточняйте в Telegram или Viber.' : 'Конкретний б/в екземпляр може відрізнятися — уточнюйте в Telegram чи Viber.'}</div>` : '');
+    + `<div class="src">${RUV ? 'Справочно, для новой модели' : 'Довідково, для нової моделі'} (${RUV ? 'источник' : 'джерело'}: <a href="${esc(web.src)}" target="_blank" rel="noopener nofollow">${esc(web.site)}</a>). ${p.isNew ? '' : RUV ? 'Конкретный бу экземпляр может отличаться — уточняйте в Telegram или Viber.' : 'Конкретний бу екземпляр може відрізнятися — уточнюйте в Telegram чи Viber.'}</div>` : '');
 }
 function renderProduct(p) {
   const n = Math.max(p.photos.length, 1);
