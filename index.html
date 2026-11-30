@@ -1291,9 +1291,7 @@ function renderProduct(p) {
       ${p.price ? `<div class="prow">${sticker(p.price, 'l')}</div>${deal(p, 1)}` : ''}
       <h2 class="ptitle">${kindOf(p) ? esc(kindOf(p)) + ' ' : ''}<span class="brand">${esc(p.brand)}</span> ${esc(p.model)}</h2>
       ${kindOf(p) ? '' : `<p class="pcat">${esc(CAT[p.cat]?.name || '')}</p>`}
-      ${p.warrantyText ? `<ul class="pills pkey" aria-label="Коротко">${p.warrantyText ? `<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Гарантія ${esc(p.warrantyText)}</li>` : ''}</ul>` : ''}
-      <div class="idrow"><b>ID ${esc(p.id)}</b><button type="button" class="copy" data-copy aria-live="polite">Скопіювати</button>
-        ${p.reserved ? '<span class="holdtag">Бронь</span>' : '<span class="oktag">В наявності</span>'}</div>
+      <div class="idrow">${p.reserved ? '<span class="holdtag">Бронь</span>' : '<span class="oktag">В наявності</span>'}</div>
       ${codeInProduct(p)}
       ${p.reserved ? `<p class="notice">Товар заброньований. Можемо написати вам, якщо бронь зніметься.<br><a class="link" href="${tgLink(`Добрий день! ID ${p.id}, ${nameOf(p)} зараз у броні. Напишіть, будь ласка, якщо звільниться. ${linkOf(p)}`)}" target="_blank" rel="noopener" data-track="click-telegram">Повідомити, коли звільниться →</a></p>` : ''}
       <section class="pblock"><h3 class="h3">Характеристики</h3><dl class="specs">${specsHtml(p)}</dl></section>
