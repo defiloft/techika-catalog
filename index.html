@@ -462,6 +462,12 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 <script>/* Google Ads: конверсія «людина натиснула Telegram або Viber» (кнопки з data-track="click-telegram|click-viber" і замовлення з кошика).
    Впишіть ADS = 'AW-…/мітка' з Google Ads → Цілі → Конверсії → тег події. Порожньо — Google Ads на сайт нічого не вантажить. */
 (function(){var ADS='';if(!ADS)return;var id=ADS.split('/')[0];window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-track="click-telegram"],[data-track="click-viber"],[data-csend]');if(a&&a.getAttribute('aria-disabled')!=='true')gtag('event','conversion',{send_to:ADS});},true);})();</script>
+<script>/* Telegram на комп’ютері: кнопки t.me відкривають застосунок Telegram напряму (tg://resolve), бо t.me у деяких мережах не відкривається.
+   На телефоні лишаємо t.me — там його відкриває сам застосунок. */
+(function(){var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);if(mob)return;
+window.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(!a)return;
+var u;try{u=new URL(a.href)}catch(_){return}var d=u.pathname.split('/')[1];if(!/^[A-Za-z0-9_]{4,}$/.test(d))return;
+var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?domain='+d+(t?'&text='+encodeURIComponent(t):'');});})();</script>
 </head>
 <body>
 <div class="page">

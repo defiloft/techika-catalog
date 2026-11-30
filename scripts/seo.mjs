@@ -104,6 +104,9 @@ if (!LANGJS) throw new Error('index.html: не знайшов скрипт ви�
 // Тег Google Ads (конверсії Telegram/Viber) — той самий, що в index.html, щоб ID вписувати в одному місці.
 const ADSJS = (html.match(/<script>\/\* Google Ads:[\s\S]*?<\/script>/) || [''])[0];
 if (!ADSJS) throw new Error('index.html: не знайшов тег Google Ads');
+// Telegram на комп’ютері через tg:// — той самий скрипт, що в index.html.
+const TGJS = (html.match(/<script>\/\* Telegram на комп’ютері:[\s\S]*?<\/script>/) || [''])[0];
+if (!TGJS) throw new Error('index.html: не знайшов скрипт Telegram на комп’ютері');
 const langjs = (here, to) => LANGJS.replace(/var H='uk',P='[^']*'/, `var H='${here}',P='${to}'`);
 const alternates = key => LANGS.map(L => `<link rel="alternate" hreflang="${L.code}" href="${urlOf(L, key)}">`).join('\n') +
   `\n<link rel="alternate" hreflang="x-default" href="${urlOf(UK, key)}">`;
@@ -142,6 +145,7 @@ ${json.map(ld).join('\n')}
 <script>window.goatcounter = {path: () => '/'};</script>
 <script data-goatcounter="https://techika-catalog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${ADSJS}
+${TGJS}
 </head>
 <body>
 <div class="page">
