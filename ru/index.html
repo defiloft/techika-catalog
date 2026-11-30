@@ -255,9 +255,6 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .card>a:hover .model{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .photo{position:relative}
 .flags{position:absolute;top:8px;left:8px;display:flex;gap:4px}
-.nph{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#000000a6;color:#fff;font-size:12px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;backdrop-filter:blur(4px)}
-.off~.nph{top:40px}
-.nph svg{width:13px;height:13px}
 .flags span{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3}
 .hold{background:var(--hold);color:var(--floor)}
 .isnew{background:var(--floor);color:#fff}
@@ -997,7 +994,7 @@ const frame = (p, i = 0, eager) => p.photos[i]
 function card(p, hit, compact, eager) {
   const flags = (p.reserved ? '<span class="hold">Бронь</span>' : '') + (p.isNew ? '<span class="isnew">Новая</span>' : '');
   return `<article class="card${compact ? ' compact' : ''}"><a href="${esc(toURL(S, p.id))}" data-open="${esc(p.id)}">
-    <div class="photo">${frame(p, 0, eager)}${flags ? `<span class="flags">${flags}</span>` : ''}${p.oldPrice && p.price ? `<span class="off" aria-label="Скидка ${pct(p)}%">−${pct(p)}%</span>` : ''}${p.photos.length > 1 ? `<span class="nph" aria-label="${p.photos.length} фото"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${p.photos.length}</span>` : ''}</div>
+    <div class="photo">${frame(p, 0, eager)}${flags ? `<span class="flags">${flags}</span>` : ''}${p.oldPrice && p.price ? `<span class="off" aria-label="Скидка ${pct(p)}%">−${pct(p)}%</span>` : ''}</div>
     ${p.price ? `<div class="prow">${sticker(p.price)}</div>` : ''}${compact ? '' : deal(p)}
     <h3 class="ctitle">${kindOf(p) ? `<span class="model">${esc(kindOf(p))}</span> ` : ''}<span class="brand">${hl(p.brand, hit?.brand)}</span> <span class="model">${hl(p.model, hit?.model)}</span></h3>
     ${!compact && p.chips.length ? `<ul class="pills" aria-label="Характеристики">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</a>${cartBtn(p)}</article>`;
@@ -1039,7 +1036,7 @@ function render() {
 /* ---------- вітрина ---------- */
 function homeA(list) {
   const cats = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id)).sort((a, b) => CNT.get(b) - CNT.get(a)).slice(0, 8);
-  const tile = (id, nm, n, cls = '', ic = icon(id, 30)) => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${ic}<span><b>${esc(nm)}</b><span class="cnt">${n}</span></span></button></li>`;
+  const tile = (id, nm, n, cls = '', ic = icon(id, 30)) => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${ic}<span><b>${esc(nm)}</b></span></button></li>`;
   const shelf = (title, items, btn) => items.length ? `<section class="shelf"><div class="shead2"><h2>${title}</h2>${btn}</div><ul class="hrow">${items.slice(0, 10).map(p => `<li>${card(p, null, true)}</li>`).join('')}</ul></section>` : '';
   const sale = list.filter(p => p.oldPrice && p.price).sort((a, b) => pct(b) - pct(a));
   return promo() + `<ul class="tiles">${SALES ? tile('sale', 'Распродажа', SALES, 'sale', SALEICON) : ''}${cats.map(id => tile(id, CAT[id].short, CNT.get(id))).join('')}</ul>`
