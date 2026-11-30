@@ -214,6 +214,8 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .kpon .kt{flex:1;min-width:0;font-size:14px;line-height:1.35}.kpon .kt b{display:block;font-size:15.5px}.kpon .kt small{display:block;color:var(--concrete);font-size:13px}
 .kpon.no{border-color:var(--line);background:var(--soft)}.kpon.no .go{color:var(--concrete)}
 .cnote{padding:10px var(--gutter) 0;color:var(--concrete);font-size:13.5px}
+.ktiers{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.ktiers i{font-style:normal;font-size:12.5px;padding:3px 8px;border-radius:999px;background:#ffffffb3;color:#3d3200;white-space:nowrap}.bfs .ktiers b{display:inline;font-size:inherit;color:#1d1d1d}
+.bfs .big small{display:block;margin:0 0 2px;font-size:.42em;color:inherit;line-height:1}
 .kpon .go{flex:none;color:#b45309;font-weight:700;font-size:14px}
 .crow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px var(--gutter) 0;font-size:15px;color:#16703c;font-weight:600}
 .ctotal s{font-size:15px;color:var(--concrete);font-weight:500;margin-right:6px}
@@ -1205,7 +1207,7 @@ const msg = p => `Добрый день! Интересует ID ${p.id}, ${name
 // Рядок із кодом у кожному готовому повідомленні: менеджер бачить, що клієнт із сайту.
 // На товари з розпродажу (є стара ціна) знижка за код не діє, але сам код лишаємо: він показує, що клієнт із сайту.
 const onSale = p => !!(p.oldPrice && p.price);
-const codeMsg = (ok = true) => !SHOP.code ? '' : ok ? `\nКод скидки с сайта: ${SHOP.code} (−${SHOP.codeOff} грн)` : `\nКод с сайта: ${SHOP.code}`;
+const codeMsg = (ok = true) => !SHOP.code ? '' : ok ? `\nКод скидки с сайта: ${SHOP.code} (${codeLabel()})` : `\nКод с сайта: ${SHOP.code}`;
 function specsOf(p) {
   return [['Состояние', p.isNew ? 'Новая' : 'Б/у'], [p.dkg ? 'Загрузка стирки' : 'Загрузка', p.kg && `${p.kg} кг`], ['Загрузка сушки', p.dkg && `${p.dkg} кг`], ['Отжим', p.rpm && `${p.rpm} об/мин`],
     ['Тип загрузки', p.load && (p.load === 'front' ? 'Фронтальная' : 'Вертикальная')], ['Система охлаждения', p.cooling],
@@ -1482,22 +1484,42 @@ $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-
 const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}О нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка и оплата</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Выкуп техники</button>` : '') + `<button type="button" class="chip ichip" data-info="warranty">${IC.shield}Гарантия</button><button type="button" class="chip ichip" data-info="contacts">${IC.phone}Контакты</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
+// Прев’ю знижки у відсотках: ?pct=a — −5% на все; ?pct=b — за ціною товару; ?pct=c — за кількістю товарів.
+const PCT = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('pct')) ? new URLSearchParams(location.search).get('pct') : '';
+if (PCT && SHOP.code) SHOP.code = PCT === 'a' ? 'САЙТ5' : 'САЙТ';
+const CODE_TIERS = [[10000, 5], [20000, 10], [Infinity, 15]], CODE_COUNT = [5, 10, 15];
+const pctOf = p => PCT === 'b' ? CODE_TIERS.find(([m]) => (p.price || 0) < m)[1] : 5;
+const offOf = (p, k) => Math.round((p.price || 0) * k / 100);
+const codeLabel = () => !PCT ? `−${SHOP.codeOff} грн` : PCT === 'a' ? '−5%' : '−5…15%';
+const codeTiersHTML = () => PCT === 'b' ? `<span class="ktiers"><i>до 10 000 грн <b>−5%</b></i><i>до 20 000 грн <b>−10%</b></i><i>дороже <b>−15%</b></i></span>`
+  : `<span class="ktiers"><i>1 товар <b>−5%</b></i><i>2 товара <b>−10%</b></i><i>3 и больше <b>−15%</b></i></span>`;
 // Слайд у банері на головній і купон у товарі.
-const codeSlide = () => SHOP.code ? `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true">−${SHOP.codeOff}</span><span><span class="up">Код скидки с сайта</span><b>${kcode()} — ещё −${SHOP.codeOff} грн</b><small>Назовите код в Telegram, Viber или в магазине. Кроме распродажи.</small></span></button>` : '';
-const codeInProduct = p => !SHOP.code ? '' : onSale(p) ? `<button type="button" class="kpon no" data-kopen><span class="kt"><b>Скидка по коду ${kcode()} не действует на товары с распродажи</b><small>Цена этого товара уже снижена.</small></span><span class="go">›</span></button>` : `<button type="button" class="kpon" data-kopen><span class="kv">−${SHOP.codeOff}<small style="font-size:.55em"> грн</small></span><span class="kt"><b>Ваш код: ${kcode()}</b><small>Назовите его в чате или покажите этот экран в магазине</small></span><span class="go">›</span></button>`;
+const codeSlide = () => !SHOP.code ? '' : !PCT ? `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true">−${SHOP.codeOff}</span><span><span class="up">Код скидки с сайта</span><b>${kcode()} — ещё −${SHOP.codeOff} грн</b><small>Назовите код в Telegram, Viber или в магазине. Кроме распродажи.</small></span></button>`
+  : PCT === 'a' ? `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true">−5%</span><span><span class="up">Код скидки с сайта</span><b>${kcode()} — ещё −5% на всё</b><small>Назовите код в Telegram, Viber или в магазине. Кроме распродажи.</small></span></button>`
+  : `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true"><small>до</small>−15%</span><span><span class="up">Код скидки с сайта</span><b>${kcode()} — ${PCT === 'b' ? 'дороже техника — больше скидка' : 'больше техники — больше скидка'}</b>${codeTiersHTML()}</span></button>`;
+const codeInProduct = p => {
+  if (!SHOP.code) return '';
+  if (onSale(p)) return `<button type="button" class="kpon no" data-kopen><span class="kt"><b>Скидка по коду ${kcode()} не действует на товары с распродажи</b><small>Цена этого товара уже снижена.</small></span><span class="go">›</span></button>`;
+  if (!PCT) return `<button type="button" class="kpon" data-kopen><span class="kv">−${SHOP.codeOff}<small style="font-size:.55em"> грн</small></span><span class="kt"><b>Ваш код: ${kcode()}</b><small>Назовите его в чате или покажите этот экран в магазине</small></span><span class="go">›</span></button>`;
+  const k = pctOf(p), off = offOf(p, k);
+  return `<button type="button" class="kpon" data-kopen><span class="kv">−${k}%</span><span class="kt"><b>С кодом ${kcode()}: ${money((p.price || 0) - off)} грн</b><small>${PCT === 'c' ? `Вы экономите ${money(off)} грн. За 2 товара — −10%, за 3 и больше — −15%.` : `Вы экономите ${money(off)} грн. Назовите код в чате или покажите этот экран в магазине.`}</small></span><span class="go">›</span></button>`;
+};
 // Кошик: рядок зі знижкою й сума з кодом (знижка на замовлення, але не на товари з розпродажу).
 function codeTotal(sum, live) {
-  const base = live.filter(p => !onSale(p)).reduce((a, p) => a + (p.price || 0), 0), off = Math.min(SHOP.codeOff, base);
+  const xs = live.filter(p => !onSale(p)), base = xs.reduce((a, p) => a + (p.price || 0), 0);
+  const kc = CODE_COUNT[Math.min(xs.length, 3) - 1];
+  const off = !PCT ? Math.min(SHOP.codeOff, base) : xs.reduce((a, p) => a + offOf(p, PCT === 'c' ? kc : pctOf(p)), 0);
+  const tag = PCT === 'a' ? ' (−5%)' : PCT === 'c' && kc ? ` (−${kc}%)` : '';
   const note = SHOP.code && live.some(onSale) ? `<p class="cnote">Скидка по коду не действует на товары с распродажи.</p>` : '';
   if (!SHOP.code || !off) return `<div class="ctotal"><span>Итого</span><b>${money(sum)} грн</b></div>` + note;
-  return note + `<div class="crow"><span>Скидка по коду ${kcode()}</span><span>−${money(off)} грн</span></div><div class="ctotal"><span>Итого с кодом</span><span><s>${money(sum)}</s><b>${money(Math.max(sum - off, 0))} грн</b></span></div>`;
+  return note + `<div class="crow"><span>Скидка по коду ${kcode()}${tag}</span><span>−${money(off)} грн</span></div><div class="ctotal"><span>Итого с кодом</span><span><s>${money(sum)}</s><b>${money(Math.max(sum - off, 0))} грн</b></span></div>`;
 }
 function codeOpen() {
   track('code-open');
-  $('#kbody').innerHTML = `<div class="kticket"><small>Код скидки с сайта</small>${kcode()}<span class="kv">−${SHOP.codeOff} грн</span><button type="button" class="kcopy" data-kcopy>Скопировать код</button></div>
+  $('#kbody').innerHTML = `<div class="kticket"><small>Код скидки с сайта</small>${kcode()}<span class="kv">${codeLabel()}</span><button type="button" class="kcopy" data-kcopy>Скопировать код</button></div>
     <ol class="ksteps"><li><span>Пишете нам в <b>Telegram или Viber</b> с сайта — код уже есть в готовом сообщении.</span></li>
     <li><span>Приходите <b>в магазин</b> — покажите этот экран продавцу или просто назовите код.</span></li>
-    <li><span>Скидку ${SHOP.codeOff} грн вычтем из цены покупки.</span></li></ol>
+    <li><span>${!PCT ? `Скидку ${SHOP.codeOff} грн вычтем из цены покупки.` : PCT === 'a' ? 'Скидку 5% вычтем из цены покупки.' : PCT === 'b' ? 'Скидка зависит от цены товара: до 10 000 грн — 5%, до 20 000 грн — 10%, дороже — 15%.' : 'Скидка зависит от количества товаров в покупке: 1 товар — 5%, 2 — 10%, 3 и больше — 15%.'}</span></li></ol>
     <p class="bno"><small>Обратите внимание</small>Код <b>не действует на товары с распродажи</b> (с перечёркнутой старой ценой).</p>
     <p class="blead">г. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>`;
   $('#kfoot').innerHTML = `<a class="btn tgb block" href="${tgLink('Добрий день!' + codeMsg())}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb block" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber" data-kviber>${VBICON}Viber</a>`;
