@@ -202,7 +202,7 @@ codeSlide()], 'Акції');	codeSlide()], 'Акции');
 Наявність оновлено ${t.toLocaleString('uk-UA'	Наличие обновлено ${t.toLocaleString('ru-RU'
 <b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a>	<a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b>
 aria-label="Мова сайту"	aria-label="Язык сайта"
-Усі розділи каталогу (	Все разделы каталога (
+Усі розділи сайту (	Все разделы сайта (
 <span>м. ${SHOP.city}, ${SHOP.address}	<span>г. ${SHOP.city}, ${SHOP.address}
 ${IC.about}Про нас</button><button type="button" class="chip ichip"	${IC.about}О нас</button><button type="button" class="chip ichip"
 <span>Доставка по Києву та по всій Україні<small>Вартість і терміни підкажемо — напишіть модель і місто</small>	<span>Доставка по Киеву и по всей Украине<small>Стоимость и сроки подскажем — напишите модель и город</small>
@@ -226,9 +226,12 @@ ${IC.phone}Контакти</button>	${IC.phone}Контакты</button>
 Перевіряємо техніку перед продажем<small>Можна подивитися наживо в магазині</small>	Проверяем технику перед продажей<small>Можно посмотреть вживую в магазине</small>
 Якщо щось не так — напишіть нам<small>Telegram, Viber або телефон — допоможемо розібратися</small>	Если что-то не так — напишите нам<small>Telegram, Viber или телефон — поможем разобраться</small>
 <small>Телефон і Viber</small>	<small>Телефон и Viber</small>
-'Добрий день! Питання щодо гарантії: '	'Добрый день! Вопрос по гарантии: '
 <p class="blead">м. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>	<p class="blead">г. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>
 shelf('Ви переглядали'	shelf('Вы смотрели'
 data-seenclr>Очистити</button>	data-seenclr>Очистить</button>
-aria-label="Коротко">	aria-label="Кратко">
-Гарантія ${esc(p.warrantyText)}</li>	Гарантия ${esc(p.warrantyText)}</li>
+? 'Добрий день! Питання щодо гарантії: ' : 'Добрий день! ';	? 'Добрый день! Вопрос по гарантии: ' : 'Добрый день! ';
+'Добрий день!' + codeMsg()	'Добрый день!' + codeMsg()
+>Скинути фільтри<	>Сбросить фильтры<
+data-home aria-label="На головну">	data-home aria-label="На главную">
+"description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією."	"description":"Б/у и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией."
+"streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ"	"streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев"

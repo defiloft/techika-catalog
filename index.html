@@ -254,9 +254,6 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .card>a:hover .model{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .photo{position:relative}
 .flags{position:absolute;top:8px;left:8px;display:flex;gap:4px}
-.nph{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#000000a6;color:#fff;font-size:12px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;backdrop-filter:blur(4px)}
-.off~.nph{top:40px}
-.nph svg{width:13px;height:13px}
 .flags span{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3}
 .hold{background:var(--hold);color:var(--floor)}
 .isnew{background:var(--floor);color:#fff}
@@ -349,13 +346,14 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .notice{margin-top:12px;padding:10px 12px;border-radius:var(--r-field);background:#c98a121f;font-size:14px}
 .pblock{margin-top:22px}
 .h3{font-size:16px;font-weight:650}
-.specs{margin:10px 0 0;border-top:1px solid var(--line)}
-.specs div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs{margin:10px 0 0}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;border-radius:8px;font-size:15px}
+.specs div:nth-child(odd):not(.mfh):not(.src){background:var(--soft)}
 .specs dt{color:var(--concrete)}
 .specs dd{margin:0;text-align:right;font-weight:500}
-.specs .mfh{display:block;padding:16px 0 6px;font-size:13px;font-weight:600;color:var(--concrete);text-transform:uppercase;letter-spacing:.04em}
+.specs .mfh{display:block;padding:16px 12px 6px;font-size:13px;font-weight:600;color:var(--concrete);text-transform:uppercase;letter-spacing:.04em}
 .specs .mf dd{font-weight:400}
-.specs .src{display:block;border:0;padding:8px 0 0;font-size:12.5px;color:var(--concrete);line-height:1.45}
+.specs .src{display:block;border:0;padding:8px 12px 0;font-size:12.5px;color:var(--concrete);line-height:1.45}
 .specs .src a{color:inherit}
 .info{display:flex;gap:12px;padding:14px;border-radius:12px;background:var(--soft)}
 .info p{margin-top:4px;font-size:14px}
@@ -983,7 +981,7 @@ const frame = (p, i = 0, eager) => p.photos[i]
 function card(p, hit, compact, eager) {
   const flags = (p.reserved ? '<span class="hold">Бронь</span>' : '') + (p.isNew ? '<span class="isnew">Нова</span>' : '');
   return `<article class="card${compact ? ' compact' : ''}"><a href="${esc(toURL(S, p.id))}" data-open="${esc(p.id)}">
-    <div class="photo">${frame(p, 0, eager)}${flags ? `<span class="flags">${flags}</span>` : ''}${p.oldPrice && p.price ? `<span class="off" aria-label="Знижка ${pct(p)}%">−${pct(p)}%</span>` : ''}${p.photos.length > 1 ? `<span class="nph" aria-label="${p.photos.length} фото"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${p.photos.length}</span>` : ''}</div>
+    <div class="photo">${frame(p, 0, eager)}${flags ? `<span class="flags">${flags}</span>` : ''}${p.oldPrice && p.price ? `<span class="off" aria-label="Знижка ${pct(p)}%">−${pct(p)}%</span>` : ''}</div>
     ${p.price ? `<div class="prow">${sticker(p.price)}</div>` : ''}${compact ? '' : deal(p)}
     <h3 class="ctitle">${kindOf(p) ? `<span class="model">${esc(kindOf(p))}</span> ` : ''}<span class="brand">${hl(p.brand, hit?.brand)}</span> <span class="model">${hl(p.model, hit?.model)}</span></h3>
     ${!compact && p.chips.length ? `<ul class="pills" aria-label="Характеристики">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</a>${cartBtn(p)}</article>`;
@@ -1025,7 +1023,7 @@ function render() {
 /* ---------- вітрина ---------- */
 function homeA(list) {
   const cats = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id)).sort((a, b) => CNT.get(b) - CNT.get(a)).slice(0, 8);
-  const tile = (id, nm, n, cls = '', ic = icon(id, 30)) => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${ic}<span><b>${esc(nm)}</b><span class="cnt">${n}</span></span></button></li>`;
+  const tile = (id, nm, n, cls = '', ic = icon(id, 30)) => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${ic}<span><b>${esc(nm)}</b></span></button></li>`;
   const shelf = (title, items, btn) => items.length ? `<section class="shelf"><div class="shead2"><h2>${title}</h2>${btn}</div><ul class="hrow">${items.slice(0, 10).map(p => `<li>${card(p, null, true)}</li>`).join('')}</ul></section>` : '';
   const sale = list.filter(p => p.oldPrice && p.price).sort((a, b) => pct(b) - pct(a));
   return promo() + `<ul class="tiles">${SALES ? tile('sale', 'Розпродаж', SALES, 'sale', SALEICON) : ''}${cats.map(id => tile(id, CAT[id].short, CNT.get(id))).join('')}</ul>`
@@ -1291,7 +1289,6 @@ function renderProduct(p) {
       ${p.price ? `<div class="prow">${sticker(p.price, 'l')}</div>${deal(p, 1)}` : ''}
       <h2 class="ptitle">${kindOf(p) ? esc(kindOf(p)) + ' ' : ''}<span class="brand">${esc(p.brand)}</span> ${esc(p.model)}</h2>
       ${kindOf(p) ? '' : `<p class="pcat">${esc(CAT[p.cat]?.name || '')}</p>`}
-      ${p.chips.length || p.warrantyText ? `<ul class="pills pkey" aria-label="Коротко">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}${p.warrantyText ? `<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Гарантія ${esc(p.warrantyText)}</li>` : ''}</ul>` : ''}
       <div class="idrow"><b>ID ${esc(p.id)}</b><button type="button" class="copy" data-copy aria-live="polite">Скопіювати</button>
         ${p.reserved ? '<span class="holdtag">Бронь</span>' : '<span class="oktag">В наявності</span>'}</div>
       ${codeInProduct(p)}
@@ -1617,7 +1614,7 @@ function footer() {
     </div>
     <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph">Viber: ${ph}</small></div>
   </div>
-  <details class="fcats"><summary>Усі розділи каталогу (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+  <details class="fcats"><summary>Усі розділи сайту (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
   <nav aria-label="Розділи каталогу">${cats.map(id => `<a href="katalog/${SLUG[id]}/">${esc(CAT[id].name)}</a>`).join('')}</nav></details>
   <div class="fbot"><div class="fmeta">${t && !isNaN(t) ? `<p class="fupd"><i></i>Наявність оновлено ${t.toLocaleString('uk-UA', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</p>` : ''}<p class="fcopy">© ${new Date().getFullYear()} ${esc(SHOP.name)} · ${esc(SHOP.city)}</p></div>
   <p class="flang" role="group" aria-label="Мова сайту"><b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></p></div>`;
