@@ -45,6 +45,8 @@ const UK = {
   // Рід: «б/в» однаково, а «нова/новий» — ні.
   fem: new Set(['washers', 'dryers', 'freezers', 'dishwashers', 'hobs', 'stoves', 'ovens', 'micro', 'hoods', 'coffee', 'treadmills']),
   used: 'б/в', newF: 'нова', newM: 'новий', catName: c => c.name,
+  // У заголовку товару — «бу» (так шукають найчастіше), в описі — ще «б/в» і «вживана/вживаний» (рід — як у fem).
+  usedTitle: 'бу', usedDesc: fem => `бу (б/в, ${fem ? 'вживана' : 'вживаний'})`,
   shop: SHOP.name, logo: `Техніка з Європи <span>Вигідно!</span>`, home: 'Головна', toHome: 'На головну', sections: 'Розділи каталогу', sectionsShort: 'Розділи:',
   addr: `м. ${SHOP.city}, ${SHOP.address}`, hint: SHOP.addressHint, hours: SHOP.hours, map: 'На карті',
   about: 'вживана та нова побутова техніка з Європи в Києві.',
@@ -59,7 +61,7 @@ const UK = {
       h2: 'Розпродаж вживаної техніки', text: 'Тут уся техніка зі зниженою ціною: пральні машини, холодильники, посудомийки, плити та інше. Знижки оновлюються щодня — що бачите на сторінці, те й в наявності.'};
     const t = this.txt[c.id] || {acc: c.name.toLowerCase(), text: ''};
     return {h1: `${c.name} бу з Європи — Київ${this.ua}`, title: `${c.name} бу з Європи — купити в Києві${this.ua} | ${this.shop}`,
-      desc: `Купити ${t.acc} (бу) з Європи: ${n} в наявності${from}${br}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr} (${this.hint})${this.orUa}.`,
+      desc: `Купити ${t.acc} (бу, б/в) з Європи: ${n} в наявності${from}${br}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr} (${this.hint})${this.orUa}.`,
       h2: `Купити ${t.acc} ${this.inKyiv}`, text: t.text};
   },
   facts: (n, min, brands, addr, hint, hours) => `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
@@ -71,6 +73,7 @@ const UK = {
 const RUL = {
   ...UK, code: 'ru', locale: 'ru_UA', base: 'ru/', slug: RU.SLUG, tr: RU.tr, one: RU.ONE, fem: RU.FEM,
   used: 'б/у', newF: 'новая', newM: 'новый', catName: c => RU.NAME[c.id] || c.name,
+  usedTitle: 'бу', usedDesc: fem => `бу (б/у, ${fem ? 'подержанная' : 'подержанный'})`,
   shop: 'Техника из Европы', logo: `Техника из Европы <span>Выгодно!</span>`, home: 'Главная', toHome: 'На главную', sections: 'Разделы каталога', sectionsShort: 'Разделы:',
   addr: `г. Киев, ${RU.tr(SHOP.address)}`, hint: SHOP.addressHint.replace('Шулявська', 'Шулявская'), hours: SHOP.hours.replace('без вихідних', 'без выходных'), map: 'На карте',
   about: 'б/у и новая бытовая техника из Европы в Киеве.',
@@ -83,7 +86,7 @@ const RUL = {
       h2: 'Распродажа б/у техники', text: 'Здесь вся техника со сниженной ценой: стиральные машины, холодильники, посудомойки, плиты и другое. Скидки обновляются ежедневно — что видите на странице, то и в наличии.'};
     const nm = this.catName(c), t = this.txt[c.id] || {acc: nm.toLowerCase(), text: ''};
     return {h1: `${nm} бу из Европы — Киев${this.ua}`, title: `${nm} бу из Европы — купить в Киеве${this.ua} | ${this.shop}`,
-      desc: `Купить ${t.acc} (бу) из Европы: ${n} в наличии${from}${br}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
+      desc: `Купить ${t.acc} бу (б/у) из Европы: ${n} в наличии${from}${br}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
       h2: `Купить ${t.acc} ${this.inKyiv}`, text: t.text};
   },
   facts: (n, min, brands, addr, hint, hours) => `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
@@ -167,6 +170,9 @@ ${body}
 }
 
 const state = (L, p) => p.isNew ? (L.fem.has(p.cat) ? L.newF : L.newM) : L.used;
+// Для title і description товару: «бу» замість «б/в» (див. usedTitle/usedDesc).
+const stateTitle = (L, p) => p.isNew ? state(L, p) : L.usedTitle;
+const stateDesc = (L, p) => p.isNew ? state(L, p) : L.usedDesc(L.fem.has(p.cat));
 const card = (L, p, up) => `<li><a class="card" href="${up}${L.base}tovar/${file(p)}">
   <span class="ph">${p.photos[0] ? `<img src="${esc(src(p.photos[0], up))}" alt="${esc(name(p) || L.one[p.cat])}" loading="lazy" decoding="async">` : ''}${p.oldPrice && p.price ? `<span class="off">−${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ''}</span>
   ${p.price ? `<span class="price">${money(p.price)} <small>грн</small></span>` : ''}
@@ -212,10 +218,10 @@ for (const p of ALL) {
   for (const L of LANGS) {
     const up = L.base ? '../../' : '../', canon = urlOf(L, key), one = L.one[p.cat], cname = L.catName(c);
     const head = `${one} ${nm || 'ID ' + p.id}`;
-    const title = `${head} ${state(L, p)}${dup && nm ? `, ID ${p.id}` : ''}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
+    const title = `${head} ${stateTitle(L, p)}${dup && nm ? `, ID ${p.id}` : ''}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
     const warr = L.tr(p.warrantyText);
     const facts = [L.tr(p.chips.join(', ')), warr && `${L.warranty} ${warr}`].filter(Boolean).join('; ');
-    const desc = `${head} ${state(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
+    const desc = `${head} ${stateDesc(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
     const text = L.tr(p.text).split('\n').map(l => l.trim()).filter(Boolean).map(esc).join('<br>');
     const ask = `${L.ask} ID ${p.id}, ${nm}${p.price ? `, ${money(p.price)} грн` : ''}`;
     const body = `<main class="product">
