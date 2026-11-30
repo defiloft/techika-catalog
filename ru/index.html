@@ -1627,7 +1627,7 @@ function footer() {
     </div>
     <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph">Viber: ${ph}</small></div>
   </div>
-  <details class="fcats"><summary>Все разделы каталога (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+  <details class="fcats"><summary>Все разделы сайта (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
   <nav aria-label="Разделы каталога">${cats.map(id => `<a href="ru/katalog/${SLUG[id]}/">${esc(CAT[id].name)}</a>`).join('')}</nav></details>
   <div class="fbot"><div class="fmeta">${t && !isNaN(t) ? `<p class="fupd"><i></i>Наличие обновлено ${t.toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</p>` : ''}<p class="fcopy">© ${new Date().getFullYear()} ${esc(SHOP.name)} · ${esc(SHOP.city)}</p></div>
   <p class="flang" role="group" aria-label="Язык сайта"><a href="./" hreflang="uk" lang="uk" data-lang="uk">UA</a><b aria-current="true">RU</b></p></div>`;
