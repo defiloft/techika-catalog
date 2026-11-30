@@ -42,9 +42,11 @@ const UK = {
   one: {washers: 'Пральна машина', dryers: 'Сушильна машина', fridges: 'Холодильник', freezers: 'Морозильна камера',
     dishwashers: 'Посудомийна машина', hobs: 'Варильна поверхня', stoves: 'Плита', ovens: 'Духова шафа', micro: 'Мікрохвильова піч',
     hoods: 'Витяжка', coffee: 'Кавомашина', tvs: 'Телевізор', treadmills: 'Бігова доріжка', bikes: 'Велотренажер', orbitreks: 'Орбітрек', other: 'Техніка'},
-  // Рід: «б/в» однаково, а «нова/новий» — ні.
+  // Рід: «бу» однаково, а «нова/новий» — ні. Скрізь «бу», не «б/в»: так люди шукають і так хоче власник.
   fem: new Set(['washers', 'dryers', 'freezers', 'dishwashers', 'hobs', 'stoves', 'ovens', 'micro', 'hoods', 'coffee', 'treadmills']),
-  used: 'б/в', newF: 'нова', newM: 'новий', catName: c => c.name,
+  used: 'бу', newF: 'нова', newM: 'новий', catName: c => c.name,
+  // В описі товару — ще «вживана/вживаний» (рід — як у fem).
+  usedTitle: 'бу', usedDesc: fem => `бу (${fem ? 'вживана' : 'вживаний'})`,
   shop: SHOP.name, logo: `Техніка з Європи <span>Вигідно!</span>`, home: 'Головна', toHome: 'На головну', sections: 'Розділи каталогу', sectionsShort: 'Розділи:',
   addr: `м. ${SHOP.city}, ${SHOP.address}`, hint: SHOP.addressHint, hours: SHOP.hours, map: 'На карті',
   about: 'вживана та нова побутова техніка з Європи в Києві.',
@@ -65,31 +67,32 @@ const UK = {
   facts: (n, min, brands, addr, hint, hours) => `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
   lead: (n, addr, hours) => `${UK.goods(n)} в наявності. Уся техніка — з Європи, перевірена перед продажем, з гарантією. Подивитися наживо: ${addr}, щодня ${hours}.`,
   filters: 'Відкрити з фільтрами', fromEU: 'з Європи', forPrice: 'за', warranty: 'гарантія', Warranty: 'Гарантія', look: 'Подивитися',
-  ask: 'Добрий день! Цікавить', photo: 'фото', isNew: 'Нова', isUsed: 'Б/в', reserved: 'Заброньовано', inStock: 'В наявності',
+  ask: 'Добрий день! Цікавить', photo: 'фото', isNew: 'Нова', isUsed: 'Бу', reserved: 'Заброньовано', inStock: 'В наявності',
   write: 'Написати в Telegram', askAll: 'З усіх питань пишіть:', open: 'Відкрити в каталозі', switchTo: 'ru', switchLabel: 'На русском',
 };
 const RUL = {
   ...UK, code: 'ru', locale: 'ru_UA', base: 'ru/', slug: RU.SLUG, tr: RU.tr, one: RU.ONE, fem: RU.FEM,
-  used: 'б/у', newF: 'новая', newM: 'новый', catName: c => RU.NAME[c.id] || c.name,
+  used: 'бу', newF: 'новая', newM: 'новый', catName: c => RU.NAME[c.id] || c.name,
+  usedTitle: 'бу', usedDesc: fem => `бу (${fem ? 'подержанная' : 'подержанный'})`,
   shop: 'Техника из Европы', logo: `Техника из Европы <span>Выгодно!</span>`, home: 'Главная', toHome: 'На главную', sections: 'Разделы каталога', sectionsShort: 'Разделы:',
   addr: `г. Киев, ${RU.tr(SHOP.address)}`, hint: SHOP.addressHint.replace('Шулявська', 'Шулявская'), hours: SHOP.hours.replace('без вихідних', 'без выходных'), map: 'На карте',
-  about: 'б/у и новая бытовая техника из Европы в Киеве.',
+  about: 'бу и новая бытовая техника из Европы в Киеве.',
   goods: n => `${n} ${plural(n, 'товар', 'товара', 'товаров')}`,
   txt: TXT.RU, kyiv: 'Киев', inKyiv: 'в Киеве', ua: TXT.DELIVERY ? ', доставка по Украине' : '', orUa: TXT.DELIVERY ? ' или доставка по Украине' : '',
   catText(c, n, min, brands) {
     const from = min ? `, от ${money(min)} грн` : '', br = brands.length ? `. ${brands.slice(0, 4).join(', ')} и другие` : '';
     if (c.id === 'sale') return {h1: 'Уцененная техника из Европы — распродажа в Киеве', title: `Уцененная бу техника из Европы — скидки, Киев${this.ua} | ${this.shop}`,
-      desc: `Уценка и скидки на б/у бытовую технику из Европы: ${this.goods(n)} по сниженной цене${from}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr}${this.orUa}.`,
-      h2: 'Распродажа б/у техники', text: 'Здесь вся техника со сниженной ценой: стиральные машины, холодильники, посудомойки, плиты и другое. Скидки обновляются ежедневно — что видите на странице, то и в наличии.'};
+      desc: `Уценка и скидки на бу бытовую технику из Европы: ${this.goods(n)} по сниженной цене${from}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr}${this.orUa}.`,
+      h2: 'Распродажа бу техники', text: 'Здесь вся техника со сниженной ценой: стиральные машины, холодильники, посудомойки, плиты и другое. Скидки обновляются ежедневно — что видите на странице, то и в наличии.'};
     const nm = this.catName(c), t = this.txt[c.id] || {acc: nm.toLowerCase(), text: ''};
     return {h1: `${nm} бу из Европы — Киев${this.ua}`, title: `${nm} бу из Европы — купить в Киеве${this.ua} | ${this.shop}`,
-      desc: `Купить ${t.acc} (бу) из Европы: ${n} в наличии${from}${br}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
+      desc: `Купить ${t.acc} бу из Европы: ${n} в наличии${from}${br}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
       h2: `Купить ${t.acc} ${this.inKyiv}`, text: t.text};
   },
   facts: (n, min, brands, addr, hint, hours) => `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
   lead: (n, addr, hours) => `${RUL.goods(n)} в наличии. Вся техника — из Европы, проверена перед продажей, с гарантией. Посмотреть вживую: ${addr}, ежедневно ${hours}.`,
   filters: 'Открыть с фильтрами', fromEU: 'из Европы', forPrice: 'за', warranty: 'гарантия', Warranty: 'Гарантия', look: 'Посмотреть',
-  ask: 'Добрый день! Интересует', photo: 'фото', isNew: 'Новая', isUsed: 'Б/у', reserved: 'Забронировано', inStock: 'В наличии',
+  ask: 'Добрый день! Интересует', photo: 'фото', isNew: 'Новая', isUsed: 'Бу', reserved: 'Забронировано', inStock: 'В наличии',
   write: 'Написать в Telegram', askAll: 'По всем вопросам пишите:', open: 'Открыть в каталоге', switchTo: 'uk', switchLabel: 'Українською',
 };
 const LANGS = [UK, RUL];
@@ -167,6 +170,9 @@ ${body}
 }
 
 const state = (L, p) => p.isNew ? (L.fem.has(p.cat) ? L.newF : L.newM) : L.used;
+// Для title і description товару (див. usedTitle/usedDesc).
+const stateTitle = (L, p) => p.isNew ? state(L, p) : L.usedTitle;
+const stateDesc = (L, p) => p.isNew ? state(L, p) : L.usedDesc(L.fem.has(p.cat));
 const card = (L, p, up) => `<li><a class="card" href="${up}${L.base}tovar/${file(p)}">
   <span class="ph">${p.photos[0] ? `<img src="${esc(src(p.photos[0], up))}" alt="${esc(name(p) || L.one[p.cat])}" loading="lazy" decoding="async">` : ''}${p.oldPrice && p.price ? `<span class="off">−${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ''}</span>
   ${p.price ? `<span class="price">${money(p.price)} <small>грн</small></span>` : ''}
@@ -178,7 +184,7 @@ const urls = [];        // [ключ сторінки, дата]
 
 for (const c of CATLIST) {
   const items = ALL.filter(p => inCat(p, c.id)), key = 'cat:' + c.id, prices = items.filter(p => p.price).map(p => p.price), min = prices.length ? Math.min(...prices) : 0;
-  // Бренди, яких у розділі найбільше (люди часто шукають «Bosch б/у», «Miele з Німеччини»).
+  // Бренди, яких у розділі найбільше (люди часто шукають «Bosch бу», «Miele з Німеччини»).
   const bc = {};
   for (const p of items) if (p.brand && !/^\d/.test(p.brand)) bc[p.brand] = (bc[p.brand] || 0) + 1;
   const brands = Object.entries(bc).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
@@ -203,16 +209,19 @@ ${t.text ? `<p>${esc(t.text)}</p>` : ''}
   }
 }
 
+// Однакові товари (кілька штук однієї моделі) — інакше в Google однакові заголовки; таким додаємо ID.
+const twin = new Map();
+for (const p of ALL) { const k = `${p.cat}|${name(p)}|${p.isNew}|${p.price}`; twin.set(k, (twin.get(k) || 0) + 1); }
 for (const p of ALL) {
-  const c = CAT[p.cat], nm = name(p), key = 'p:' + file(p);
+  const c = CAT[p.cat], nm = name(p), key = 'p:' + file(p), dup = twin.get(`${p.cat}|${nm}|${p.isNew}|${p.price}`) > 1;
   urls.push([key, day(p.date)]);
   for (const L of LANGS) {
     const up = L.base ? '../../' : '../', canon = urlOf(L, key), one = L.one[p.cat], cname = L.catName(c);
     const head = `${one} ${nm || 'ID ' + p.id}`;
-    const title = `${head} ${state(L, p)}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
+    const title = `${head} ${stateTitle(L, p)}${dup && nm ? `, ID ${p.id}` : ''}${p.price ? ` — ${money(p.price)} грн` : ''}, ${L.kyiv} | ${L.shop}`;
     const warr = L.tr(p.warrantyText);
     const facts = [L.tr(p.chips.join(', ')), warr && `${L.warranty} ${warr}`].filter(Boolean).join('; ');
-    const desc = `${head} ${state(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
+    const desc = `${head} ${stateDesc(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
     const text = L.tr(p.text).split('\n').map(l => l.trim()).filter(Boolean).map(esc).join('<br>');
     const ask = `${L.ask} ID ${p.id}, ${nm}${p.price ? `, ${money(p.price)} грн` : ''}`;
     const body = `<main class="product">
@@ -264,7 +273,7 @@ const TRL = ${RU.tr.toString().replace('WORDS[', 'RU_WORDS[')};
   const at = head.indexOf('/* ---------- іконки');
   head = head.slice(0, at) + boot + head.slice(at);
   const TITLE = `Бытовая техника из Европы бу — Киев${RUL.ua} | ${RUL.shop}`;
-  const DESC = `Б/у бытовая техника из Германии и Европы: стиральные и сушильные машины, холодильники, посудомойки, плиты, духовки, кофемашины, телевизоры, тренажеры. Проверенная, гарантия от 3 месяцев до 3 лет. ${RUL.addr} (${RUL.hint}), ежедневно 10:00–19:00.${TXT.DELIVERY ? ' Доставка по Украине.' : ''}`;
+  const DESC = `Бу бытовая техника из Германии и Европы: стиральные и сушильные машины, холодильники, посудомойки, плиты, духовки, кофемашины, телевизоры, тренажеры. Проверенная, гарантия от 3 месяцев до 3 лет. ${RUL.addr} (${RUL.hint}), ежедневно 10:00–19:00.${TXT.DELIVERY ? ' Доставка по Украине.' : ''}`;
   head = head.replace('<html lang="uk">', '<html lang="ru">')
     .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">')
     .replace('<a class="logolink" href="./" data-home', '<a class="logolink" href="ru/" data-home')  // з <base href="../"> «./» вело б на українську головну
