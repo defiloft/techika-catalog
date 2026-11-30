@@ -21,11 +21,7 @@
 <meta property="og:description" content="Бу бытовая техника из Германии и Европы: стиральные и сушильные машины, холодильники, посудомойки, плиты, духовки, кофемашины, телевизоры, тренажеры. Проверенная, гарантия от 3 месяцев до 3 лет. г. Киев, ул. Вадима Гетьмана, 1 (метро Шулявская), ежедневно 10:00–19:00. Доставка по Украине.">
 <meta property="og:url" content="https://techika.com.ua/ru/">
 <meta property="og:image" content="https://techika.com.ua/img/emblem.png">
-<<<<<<< HEAD
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380509759605","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
-=======
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Бу и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380681015291","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
->>>>>>> origin/main
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Бу и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380509759605","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='5' width='32' height='38' rx='4' fill='%23fff' stroke='%2324272B' stroke-width='3'/%3E%3Ccircle cx='24' cy='27' r='9' fill='none' stroke='%232F45C9' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1622,7 +1618,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cart
 function footer() {
   const t = UPDATED ? new Date(UPDATED) : null;
   // Низ сторінки: адреса з картою, години, доставка, кнопки месенджерів; розділи — згорнутим списком (посилання лишаються в коді для Google).
-  const ph = SHOP.viber.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 $2 $3 $4 $5');
+  const ph = SHOP.viber.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
   const cats = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id) && SLUG[id]);
   $('#footer').innerHTML = `<div class="fcard">
     <div class="finfo">
