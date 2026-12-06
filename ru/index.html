@@ -566,7 +566,7 @@ var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?
 /* ---------- налаштування магазину ---------- */
 const SHOP = {
   name: 'Техника из Европы', tagline: 'Выгодно', currency: 'грн',
-  tg: 'domforttop', viber: '380509759605',
+  tg: 'domforttop', phone: '380509759605', viber: '380681015291', // phone — для дзвінків, viber — номер у Viber
   address: 'ул. Вадима Гетьмана, 1', city: 'Киев', addressHint: 'метро Шулявская', hours: '10:00–19:00, без выходных',
   // Банер на головній. Порожньо — банер сам пише про розпродаж («Знижки до −N%»). Можна вписати свій текст, напр. 'Чорна п’ятниця: −10% на все'.
   promo: '', promoNote: '',
@@ -1416,14 +1416,15 @@ const BUY = {
   ask: 'Добрый день! Хочу продать / сдать старую технику: ',
 };
 const buyBtns = () => `<a class="btn tgb" href="${tgLink(BUY.ask)}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
-const buyPhone = () => SHOP.viber.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
+const fmtPhone = n => n.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
+const buyPhone = () => fmtPhone(SHOP.phone);
 // Картка на головній під плитками категорій; натиск відкриває шторку з умовами (умови — з оголошень на OLX).
 const buyCard = () => SHOP.buyback ? `<button type="button" class="buy" data-buy><span class="bico">${BUYICON}</span><span><b>${BUY.title}</b><small>${BUY.short}</small></span><span class="go">Подробнее</span></button>` : '';
 // Що не беремо — жовта плашка, щоб не пропустили.
 const buyNo = () => `<p class="bno"><small>Обратите внимание</small>${BUY.no.replace(/(старше 15 лет|бойлеры)/g, '<b>$1</b>')}</p>`;
 function buyOpen() {
   $('#bbody').innerHTML = `<p class="blead">Не знаете, куда деть старую стиральную машину или холодильник? Напишите нам.</p><ul class="blist">${BUY.items.map(t => `<li>${t}</li>`).join('')}</ul>${buyNo()}
-    <p class="blead">Или звоните: <a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a></p>`;
+    <p class="blead">Или звоните: <a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a></p>`;
   $('#bfoot').innerHTML = buyBtns().replace(/class="btn /g, 'class="btn block ');
   sheetOpen($('#bsheet'));
 }
@@ -1456,7 +1457,7 @@ function infoOpen(sec) {
       <div class="irow">${IC.card}<span>Отправка по Украине — после полной оплаты<small>Оплата на счёт ФЛП, реквизиты пришлём в мессенджере</small></span></div>
       <div class="irow">${IC.doc}<span>Работаем официально как ФЛП</span></div>
       <div class="irow">${IC.pin}<span>Самовывоз из магазина в Киеве<small>Оплата на месте, при получении</small></span></div></section>`;
-  $('#ibody').insertAdjacentHTML('beforeend', `<p class="blead">Телефон / Viber: <a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a></p>`);
+  $('#ibody').insertAdjacentHTML('beforeend', `<p class="blead">Телефон: <a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a> · Viber: ${fmtPhone(SHOP.viber)}</p>`);
   const ask = about ? 'Добрый день! ' : 'Добрый день! Вопрос по доставке и оплате: ';
   $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink(ask)}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
   sheetOpen($('#isheet'));
@@ -1472,7 +1473,8 @@ function infoMore(sec) {
       <div class="irow">${IC.doc}<span>Проверяем технику перед продажей<small>Можно посмотреть вживую в магазине</small></span></div>
       <div class="irow">${IC.chat}<span>Если что-то не так — напишите нам<small>Telegram, Viber или телефон — поможем разобраться</small></span></div></section>`
     : `<section class="isec">
-      <div class="irow">${IC.phone}<span><a class="btel" href="tel:+${SHOP.viber}">${buyPhone()}</a><small>Телефон и Viber</small></span></div>
+      <div class="irow">${IC.phone}<span><a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a><small>Телефон</small></span></div>
+      <div class="irow">${IC.chat}<span><a href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${fmtPhone(SHOP.viber)}</a><small>Viber</small></span></div>
       <div class="irow">${IC.chat}<span><a href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">@${SHOP.tg}</a><small>Telegram</small></span></div>
       <div class="irow">${IC.pin}<span>г. ${SHOP.city}, ${SHOP.address}<small>${SHOP.addressHint} · <a href="${SHOP.mapUrl}" target="_blank" rel="noopener">Маршрут</a></small></span></div>
       <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div></section>`;

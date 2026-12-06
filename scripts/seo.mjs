@@ -29,7 +29,7 @@ const name = p => [p.brand, p.model].filter(Boolean).join(' ');
 const day = d => (d || '').slice(0, 10);
 const plural = (n, a, b, c) => { const d = Math.abs(n) % 100, f = d % 10; return d > 10 && d < 20 ? c : f > 1 && f < 5 ? b : f === 1 ? a : c; };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const STORE = {'@type': 'Store', '@id': SITE + '#shop', name: SHOP.name, url: SITE, image: SITE + 'img/emblem.png', telephone: '+' + SHOP.viber,
+const STORE = {'@type': 'Store', '@id': SITE + '#shop', name: SHOP.name, url: SITE, image: SITE + 'img/emblem.png', telephone: '+' + SHOP.phone,
   address: {'@type': 'PostalAddress', streetAddress: SHOP.address, addressLocality: SHOP.city, addressCountry: 'UA'},
   openingHoursSpecification: {'@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '10:00', closes: '19:00'},
   sameAs: ['https://t.me/' + SHOP.tg]};
