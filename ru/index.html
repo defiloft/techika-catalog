@@ -460,6 +460,28 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 
 #toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);background:var(--floor);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:calc(100% - 32px)}
 #toast.on{opacity:1}
+/* Новорічне оформлення (SHOP.newYear): гірлянда, сніг, шапка на лого, новорічний слайд банера */
+.garland{position:absolute;top:0;left:0;right:0;height:30px;overflow:hidden;pointer-events:none;display:flex;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='30'%3E%3Cpath d='M0 3Q28 21 56 3' fill='none' stroke='%232b3a2f' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/56px 30px repeat-x;z-index:2}
+.garland i{flex:none;width:56px;position:relative}
+.garland i:before{content:"";position:absolute;left:24px;top:10px;width:8px;height:5px;border-radius:2px;background:#3a3f45}
+.garland i:after{content:"";position:absolute;left:22px;top:14px;width:12px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:nyblink 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.garland i:nth-child(4n+1){--c:#ff3b30;--d:0s}.garland i:nth-child(4n+2){--c:#ffc400;--d:-.6s}.garland i:nth-child(4n+3){--c:#2ec66b;--d:-1.2s}.garland i:nth-child(4n){--c:#3d8bff;--d:-1.8s}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+.ny .header{padding-top:34px}
+.ny .logolink{position:relative}
+.nyhat{position:absolute;left:-9px;top:-15px;width:30px;height:26px;transform:rotate(-20deg);pointer-events:none}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+.snow i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);line-height:1;color:#fff;text-shadow:0 0 3px #6f8fbf,0 0 1px #6f8fbf;opacity:.9;animation:nyfall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes nyfall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--w),calc(100vh + 40px),0) rotate(240deg)}}
+.bfs.nys{position:relative;overflow:hidden;background:#0d4a2e;background-image:radial-gradient(110% 140% at 0% 0%,#1b7a4b 0,#0d4a2e 55%,#082f1d 100%)}
+.bfs.nys .big{color:#ffd34d}.bfs.nys .up{color:#ffd34d}.bfs.nys small{color:#d5eadb}
+.bfs.nys>span{position:relative;z-index:1}
+.bfs.nys .timer b{background:#ffffff1f}.bfs.nys .timer b small{color:#bcd9c6}.bfs.nys .timer{color:#d5eadb}
+.bfs.nys .nytree{position:absolute;right:-6px;bottom:-4px;width:118px;height:132px;opacity:.95;z-index:0}
+.bfs.nys:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff59 0 1.4px,transparent 1.6px) 0 0/34px 30px,radial-gradient(circle,#ffffff33 0 1px,transparent 1.2px) 17px 15px/34px 30px}
+@media(max-width:519px){.bfs.nys .nytree{display:none}.bfs.nys .timer{flex-wrap:wrap}.bfs.nys .timer i{flex-basis:100%;margin-bottom:2px}}
+@media(min-width:960px){.ny .header{padding-top:40px}.nyhat{left:-10px;top:-17px;width:36px;height:31px}.bfs.nys .nytree{right:30px;width:140px;height:156px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.garland i:after{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
@@ -572,6 +594,9 @@ const SHOP = {
   promo: '', promoNote: '',
   // Black Friday: до цієї дати (включно, за київським часом) банер чорний з написом «Black Friday», після — знову звичайний «Розпродаж техніки».
   blackFridayUntil: '2026-11-30',
+  // Новорічне оформлення: гірлянда вгорі, легкий сніг, шапка Діда Мороза на лого, новорічний слайд банера.
+  // Діє з from до until включно (за київським часом). Перевірити будь-коли: ?ny=1, вимкнути: ?ny=0. Вимкнути зовсім: newYear: null.
+  newYear: {from: '2026-12-06', until: '2027-01-14'},
   // Картка «Викупимо або вивеземо вашу стару техніку» на головній. false — сховати.
   buyback: true,
   // Знижка за код із сайту: клієнт називає код у Telegram/Viber або на касі — так видно, що продаж прийшов із сайту.
@@ -1524,7 +1549,7 @@ function promo() {
   const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Kyiv'}).format(new Date());
   if (!SHOP.promo && top && SHOP.blackFridayUntil && today <= SHOP.blackFridayUntil) {
     const [, m, d] = SHOP.blackFridayUntil.split('-'), until = `${+d} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][m - 1]}`;
-    const timer = `<span class="timer" data-left aria-label="До конца акции">${leftHTML()}</span>`;
+    const timer = `<span class="timer" data-left aria-label="До конца акции">${leftHTML(BF_END)}</span>`;
     const best = [...sale].sort((a, b) => pct(b) - pct(a));
     const pic = p => p.photos[0] ? `<span class="fr"><img src="${esc(p.photos[0])}" alt="" loading="lazy" decoding="async" draggable="false" data-cat="${p.cat}"></span>` : illustration(p.cat, '');
     const byCat = new Map(); for (const p of sale) { const c = byCat.get(p.cat) || []; c.push(p); byCat.set(p.cat, c); }
@@ -1535,18 +1560,45 @@ function promo() {
         ...cats.map(([c, xs], i) => `<button type="button" class="bfs${i ? '' : ' blue'}" data-cat="sale"><span class="big" aria-hidden="true">−${Math.max(...xs.map(pct))}%</span><span><span class="up">${esc(CAT[c].name)}</span><b>${goods(xs.length)} со скидкой</b><small>Только до ${until}</small></span></button>`)].filter(Boolean);
     return slidesHTML(slides, 'Black Friday');
   }
+  // Новорічний час: зелений слайд із ялинкою і відліком до Нового року + найбільша знижка + код.
+  if (NY && top) {
+    const best = [...sale].sort((a, b) => pct(b) - pct(a))[0], pic = p => p.photos[0] ? `<span class="fr"><img src="${esc(p.photos[0])}" alt="" loading="lazy" decoding="async" draggable="false" data-cat="${p.cat}"></span>` : illustration(p.cat, '');
+    const before = Date.now() < new Date(NY_END());
+    const note = before ? `<span class="timer" data-left="ny" aria-label="До Нового года">${leftHTML(NY_END, NY_LEFT)}</span>` : `<small>Скидки до −${top}%. Количество ограничено</small>`;
+    return slidesHTML([`<button type="button" class="bfs nys" data-cat="sale">${NYTREE}<span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">${before ? 'Новогодняя распродажа' : 'Рождественские скидки'}</span><b>${goods(sale.length)} со скидкой</b>${note}</span></button>`,
+      `<a class="bfs red" href="${esc(toURL(S, best.id))}" data-open="${esc(best.id)}"><span class="pimg">${pic(best)}<span class="dpct">−${pct(best)}%</span></span><span><span class="up">Самая большая скидка</span><b>${esc(nameOf(best))}</b><small><strong>${money(best.price)} ${SHOP.currency}</strong><s>${money(best.oldPrice)} ${SHOP.currency}</s></small></span></a>`,
+      codeSlide()].filter(Boolean), 'Новогодние скидки');
+  }
   // Після Black Friday: банер розпродажу + слайд із кодом (якщо код увімкнено).
   if (SHOP.code) return slidesHTML([`<button type="button" class="bfs red" data-cat="sale"><span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">Распродажа</span><b>${esc(SHOP.promo || 'Распродажа техники')}</b><small>${esc(SHOP.promoNote || `${goods(sale.length)} со скидкой до −${top}%. Количество ограничено`)}</small></span></button>`, codeSlide()], 'Акции');
   return `<button type="button" class="promo" data-cat="sale"><span class="big" aria-hidden="true">${esc(big)}</span><span><b>${esc(SHOP.promo || 'Распродажа техники')}</b><small>${esc(SHOP.promoNote || `${goods(sale.length)} со скидкой до −${top}%. Количество ограничено`)}</small></span><span class="go">Смотреть →</span></button>`;
 }
+// Новорічне оформлення: чи діє зараз (або ?ny=1 / ?ny=0), гірлянда, сніг, шапка на лого.
+const NY_LEFT = 'До Нового года';
+const NY = (() => {
+  const q = new URLSearchParams(location.search).get('ny'); if (q) return q === '1';
+  const t = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Kyiv'}).format(new Date());
+  return !!SHOP.newYear && t >= SHOP.newYear.from && t <= SHOP.newYear.until;
+})();
+const NYTREE = `<svg class="nytree" viewBox="0 0 120 134" aria-hidden="true"><path d="M60 6 L84 44 H72 L96 78 H82 L110 116 H10 L38 78 H24 L48 44 H36 Z" fill="#1f9a5a" stroke="#0b3a23" stroke-width="2" stroke-linejoin="round"/><rect x="52" y="116" width="16" height="14" rx="2" fill="#7a4a22"/><path d="M60 0l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6z" fill="#ffd34d"/><circle cx="52" cy="40" r="4" fill="#ff3b30"/><circle cx="70" cy="62" r="4.5" fill="#ffd34d"/><circle cx="44" cy="72" r="4.5" fill="#3d8bff"/><circle cx="80" cy="96" r="5" fill="#ff3b30"/><circle cx="36" cy="104" r="5" fill="#ffd34d"/><circle cx="60" cy="92" r="4.5" fill="#fff"/></svg>`;
+if (NY) {
+  document.documentElement.classList.add('ny');
+  const g = document.createElement('div'); g.className = 'garland'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>'.repeat(48); document.body.prepend(g);
+  document.querySelector('.header .logolink')?.insertAdjacentHTML('beforeend', '<svg class="nyhat" viewBox="0 0 36 31" aria-hidden="true"><path d="M5 24 C7 12 15 3 26 4 C31 5 33 10 32 15 C29 11 25 10 22 13 C26 17 28 21 29 24 Z" fill="#e0261b"/><rect x="2" y="21" width="29" height="8" rx="4" fill="#fff" stroke="#e3e6ea"/><circle cx="32" cy="16" r="4" fill="#fff" stroke="#e3e6ea"/></svg>');
+  const n = matchMedia('(min-width:960px)').matches ? 36 : 20, r = (a, b) => a + Math.random() * (b - a);
+  const sn = document.createElement('div'); sn.className = 'snow'; sn.setAttribute('aria-hidden', 'true');
+  sn.innerHTML = Array.from({length: n}, () => { const t = r(10, 20); return `<i style="--x:${r(0, 100).toFixed(1)}%;--s:${r(9, 17).toFixed(0)}px;--t:${t.toFixed(1)}s;--d:-${r(0, t).toFixed(1)}s;--w:${r(-50, 50).toFixed(0)}px">${Math.random() < .6 ? '❄' : '•'}</i>`; }).join('');
+  document.body.append(sn);
+}
 const slidesHTML = (slides, label) => `<section class="bfslides" aria-label="${label}"><div class="bftrack" data-slides>${slides.join('')}</div><div class="bfdots" aria-hidden="true">${slides.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div></section>`;
 // Скільки лишилось до кінця Black Friday (кінець дня за Києвом; у листопаді Київ — UTC+2).
-function leftHTML() {
-  const ms = Math.max(0, new Date(SHOP.blackFridayUntil + 'T23:59:59+02:00') - Date.now()), s = Math.floor(ms / 1000);
+const BF_END = () => SHOP.blackFridayUntil + 'T23:59:59+02:00', NY_END = () => '2027-01-01T00:00:00+02:00';
+function leftHTML(end, label) {
+  const ms = Math.max(0, new Date(end()) - Date.now()), s = Math.floor(ms / 1000);
   const box = (n, l) => `<b>${String(n).padStart(2, '0')}<small>${l}</small></b>`;
-  return `<i>Осталось</i>${box(Math.floor(s / 86400), 'дн')}${box(Math.floor(s / 3600) % 24, 'ч')}${box(Math.floor(s / 60) % 60, 'мин')}${box(s % 60, 'сек')}`;
+  return `<i>${label || 'Осталось'}</i>${box(Math.floor(s / 86400), 'дн')}${box(Math.floor(s / 3600) % 24, 'ч')}${box(Math.floor(s / 60) % 60, 'мин')}${box(s % 60, 'сек')}`;
 }
-setInterval(() => document.querySelectorAll('[data-left]').forEach(el => el.innerHTML = leftHTML()), 1000);
+setInterval(() => document.querySelectorAll('[data-left]').forEach(el => el.innerHTML = el.dataset.left ? leftHTML(NY_END, NY_LEFT) : leftHTML(BF_END)), 1000);
 // Слайди банера гортаються самі кожні 5 с. Якщо людина торкнулась — чекаємо 6 с.
 // Хто вимкнув анімації в системі (prefers-reduced-motion) — нічого не рухається само, лише гортання пальцем.
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
