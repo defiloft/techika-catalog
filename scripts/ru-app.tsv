@@ -160,7 +160,7 @@ ALL = (d.products || []).map(parse).filter(	ALL = (d.products || []).map(parse).
 var H='uk',P='ru/'	var H='ru',P='../'
 <a class="langbtn" href="ru/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия сайта">RU</a>	<a class="langbtn" href="./" hreflang="uk" lang="uk" data-lang="uk" aria-label="Українська версія сайту">UA</a>
 aria-label="До кінця акції"	aria-label="До конца акции"
-<i>Залишилось</i>	<i>Осталось</i>
+label || 'Залишилось'	label || 'Осталось'
 'дн')}${box(Math.floor(s / 3600) % 24, 'год')}${box(Math.floor(s / 60) % 60, 'хв')}${box(s % 60, 'сек')}	'дн')}${box(Math.floor(s / 3600) % 24, 'ч')}${box(Math.floor(s / 60) % 60, 'мин')}${box(s % 60, 'сек')}
 } зі знижкою</b>	} со скидкой</b>
 <span class="up">Найбільша знижка</span>	<span class="up">Самая большая скидка</span>
@@ -234,3 +234,8 @@ data-seenclr>Очистити</button>	data-seenclr>Очистить</button>
 data-home aria-label="На головну">	data-home aria-label="На главную">
 "description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією."	"description":"Бу и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией."
 "streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ"	"streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев"
+const NY_LEFT = 'До Нового року';	const NY_LEFT = 'До Нового года';
+aria-label="До Нового року"	aria-label="До Нового года"
+'Новорічний розпродаж' : 'Різдвяні знижки'	'Новогодняя распродажа' : 'Рождественские скидки'
+<small>Знижки до −${top}%	<small>Скидки до −${top}%
+'Новорічні знижки')	'Новогодние скидки')
