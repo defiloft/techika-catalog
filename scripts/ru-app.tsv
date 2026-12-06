@@ -225,7 +225,6 @@ ${IC.phone}Контакти</button>	${IC.phone}Контакты</button>
 Гарантія від 3 місяців до 3 років<small>Термін залежить від товару — підкажемо для конкретної моделі</small>	Гарантия от 3 месяцев до 3 лет<small>Срок зависит от товара — подскажем для конкретной модели</small>
 Перевіряємо техніку перед продажем<small>Можна подивитися наживо в магазині</small>	Проверяем технику перед продажей<small>Можно посмотреть вживую в магазине</small>
 Якщо щось не так — напишіть нам<small>Telegram, Viber або телефон — допоможемо розібратися</small>	Если что-то не так — напишите нам<small>Telegram, Viber или телефон — поможем разобраться</small>
-<small>Телефон і Viber</small>	<small>Телефон и Viber</small>
 <p class="blead">м. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>	<p class="blead">г. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>
 shelf('Ви переглядали'	shelf('Вы смотрели'
 data-seenclr>Очистити</button>	data-seenclr>Очистить</button>
