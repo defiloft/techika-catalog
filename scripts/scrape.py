@@ -41,6 +41,14 @@ def clean(h):
     return html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
 
 
+SITE_LINE = re.compile(r"^.*techika\.com\.ua.*$\n?", re.M | re.I)
+
+
+def no_site_link(text):
+    """Рядок «🛒 На сайті: …», який tg_private дописує в канали, на самому сайті не показуємо."""
+    return SITE_LINE.sub("", text).strip()
+
+
 def price_of(text):
     """Ціна товару; якщо в дописі є «Нова ціна», беремо її."""
     num = r"(\d[\d \u00a0.,]*)\s*(?:грн|₴|uah)"
@@ -121,6 +129,8 @@ def parse_page(src, ch):
         ids.append(pid)
         t = re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', blk, re.S)
         text = clean(t.group(1)) if t else ""
+        linked = "techika.com.ua" in text
+        text = no_site_link(text)
         imgs = re.findall(r"tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*background-image:url\('([^']+)'\)", blk)
         if not text or not imgs or not is_product(text):
             continue
@@ -130,7 +140,8 @@ def parse_page(src, ch):
         items.append({"id": f"{ch}/{pid}", "channel": ch, "title": title, "text": text,
                       "price": price_of(text), "images": imgs[:5], "date": d.group(1) if d else "",
                       "url": f"https://t.me/{ch}/{pid}",
-                      "from": clean(fw.group(1)) if fw else "", **extract(text, title, pid)})
+                      "from": clean(fw.group(1)) if fw else "", **extract(text, title, pid),
+                      **({"linked": True} if linked else {})})
     return items, ids
 
 
@@ -155,6 +166,7 @@ def fetch_channel(ch, invites):
 
 def private_post(text, pid):
     """Товар з приватного каналу (без фото і службових полів) або None."""
+    text = no_site_link(text)
     if not is_product(text):
         return None
     title = next((l.strip() for l in text.splitlines() if l.strip()), "")[:120]
@@ -183,7 +195,9 @@ def main():
             invites.setdefault(h, "superznygky")
         print(f"Приватні канали: знайдено запрошень {len(invites)}")
         want = {p["pid"] for p in products + old_private if tg_private.has_id(p)}
-        res = tg_private.fetch(invites, private_post, want)
+        # Дописи публічних каналів без посилання на сайт (пересланих не чіпаємо: їх редагують у каналі-джерелі).
+        public = [p for p in products if not p.get("from") and not p.get("linked") and tg_private.has_id(p)]
+        res = tg_private.fetch(invites, private_post, want, public)
         old_extra = {p["pid"]: p["extra"] for p in old.get("products", []) if p.get("extra")}
         extra = None
         if res is None:  # вхід не вдався: лишаємо попередні товари з приватних каналів
