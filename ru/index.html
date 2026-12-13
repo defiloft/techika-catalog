@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://techika.com.ua/img/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Бу и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380962771101","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Бу и новая бытовая техника из Европы в Киеве: стиральные машины, холодильники, посудомойки, плиты, тренажёры. Проверенная, с гарантией.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380509759605","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"ул. Вадима Гетьмана, 1","addressLocality":"Киев","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
@@ -588,7 +588,7 @@ var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?
 /* ---------- налаштування магазину ---------- */
 const SHOP = {
   name: 'Техника из Европы', tagline: 'Выгодно', currency: 'грн',
-  tg: 'domforttop', phone: '380962771101', viber: '380962771101', // phone — для дзвінків, viber — номер у Viber
+  tg: 'domforttop', phone: '380509759605', viber: '380509759605', // phone — для дзвінків, viber — номер у Viber
   address: 'ул. Вадима Гетьмана, 1', city: 'Киев', addressHint: 'метро Шулявская', hours: '10:00–19:00, без выходных',
   // Банер на головній. Порожньо — банер сам пише про розпродаж («Знижки до −N%»). Можна вписати свій текст, напр. 'Чорна п’ятниця: −10% на все'.
   promo: '', promoNote: '',
@@ -1482,7 +1482,7 @@ function infoOpen(sec) {
       <div class="irow">${IC.card}<span>Отправка по Украине — после полной оплаты<small>Оплата на счёт ФЛП, реквизиты пришлём в мессенджере</small></span></div>
       <div class="irow">${IC.doc}<span>Работаем официально как ФЛП</span></div>
       <div class="irow">${IC.pin}<span>Самовывоз из магазина в Киеве<small>Оплата на месте, при получении</small></span></div></section>`;
-  $('#ibody').insertAdjacentHTML('beforeend', `<p class="blead">Телефон: <a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a> · Viber: ${fmtPhone(SHOP.viber)}</p>`);
+  $('#ibody').insertAdjacentHTML('beforeend', `<p class="blead">Телефон: <a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a></p>`);
   const ask = about ? 'Добрый день! ' : 'Добрый день! Вопрос по доставке и оплате: ';
   $('#ifoot').innerHTML = `<a class="btn block tgb" href="${tgLink(ask)}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn block vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a>`;
   sheetOpen($('#isheet'));
@@ -1687,7 +1687,7 @@ function footer() {
       <a class="frow" href="${SHOP.mapUrl}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>г. ${esc(SHOP.city)}, ${esc(SHOP.address)}<small>${esc(SHOP.addressHint)} · <u>Открыть на карте →</u></small></span></a>
       <p class="frow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>${esc(SHOP.hours)}</span></p>
     </div>
-    <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph">Viber: ${ph}</small></div>
+    <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph">${ph}</small></div>
   </div>
   <details class="fcats"><summary>Все разделы сайта (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
   <nav aria-label="Разделы каталога">${cats.map(id => `<a href="ru/katalog/${SLUG[id]}/">${esc(CAT[id].name)}</a>`).join('')}</nav></details>
