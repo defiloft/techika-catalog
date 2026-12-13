@@ -28,6 +28,9 @@ const file = p => String(p.id).replace(/[^\w-]+/g, '-') + '.html';
 const name = p => [p.brand, p.model].filter(Boolean).join(' ');
 const day = d => (d || '').slice(0, 10);
 const plural = (n, a, b, c) => { const d = Math.abs(n) % 100, f = d % 10; return d > 10 && d < 20 ? c : f > 1 && f < 5 ? b : f === 1 ? a : c; };
+// Умови повернення для Google (власник обрав 2026-12-13): 14 днів, як за законом; пересилання за рахунок покупця.
+const RETURNS = {'@type': 'MerchantReturnPolicy', applicableCountry: 'UA', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 14, returnMethod: ['https://schema.org/ReturnInStore', 'https://schema.org/ReturnByMail'], returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility'};
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const STORE = {'@type': 'Store', '@id': SITE + '#shop', name: SHOP.name, url: SITE, image: SITE + 'img/emblem.png', telephone: '+' + SHOP.phone,
   address: {'@type': 'PostalAddress', streetAddress: SHOP.address, addressLocality: SHOP.city, addressCountry: 'UA'},
@@ -255,7 +258,7 @@ ${p.price ? `<p class="price big">${money(p.price)} <small>грн</small>${p.old
       ...(p.photos.length && {image: p.photos.map(x => src(x, SITE))}), description: L.tr(p.text).slice(0, 500),
       ...(p.price && {offers: {'@type': 'Offer', url: canon, price: p.price, priceCurrency: 'UAH',
         itemCondition: p.isNew ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
-        availability: p.reserved ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: {'@id': SITE + '#shop'}}})};
+        availability: p.reserved ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: {'@id': SITE + '#shop'}, hasMerchantReturnPolicy: RETURNS}})};
     out.set(rel(L, key), page(L, {key, title, desc, image: p.photos[0] && src(p.photos[0], SITE), up, body, json: [product, {'@context': 'https://schema.org', ...STORE}]}));
   }
 }
