@@ -153,6 +153,7 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .fask p{margin:0 0 12px;font-size:15px;color:var(--concrete);line-height:1.35}.fask p b{display:block;margin-top:2px;font-size:18px;color:var(--floor)}
 .fbtns{display:flex;gap:8px}.fbtns .btn{flex:1;min-height:46px;padding:0 12px;font-size:15px}
 .fph{display:block;margin-top:10px;text-align:center;color:var(--concrete);font-size:13px}
+.fph a{color:inherit;text-decoration:none}
 .tgb{background:var(--tg);color:#fff}
 @media(min-width:960px){.fcard{grid-template-columns:1fr 380px;gap:40px;padding:24px 28px}.fask{padding:0 0 0 40px;border-top:0;border-left:1px solid var(--line)}}
 .fcats{margin:14px 2px 0}
@@ -588,7 +589,7 @@ var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?
 /* ---------- налаштування магазину ---------- */
 const SHOP = {
   name: 'Техника из Европы', tagline: 'Выгодно', currency: 'грн',
-  tg: 'domforttop', phone: '380509759605', viber: '380509759605', // phone — для дзвінків, viber — номер у Viber
+  tg: 'domforttop', phone: '380509759605', viber: '380962771101', // phone — для дзвінків, viber — номер у Viber
   address: 'ул. Вадима Гетьмана, 1', city: 'Киев', addressHint: 'метро Шулявская', hours: '10:00–19:00, без выходных',
   // Банер на головній. Порожньо — банер сам пише про розпродаж («Знижки до −N%»). Можна вписати свій текст, напр. 'Чорна п’ятниця: −10% на все'.
   promo: '', promoNote: '',
@@ -1680,14 +1681,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cart
 function footer() {
   const t = UPDATED ? new Date(UPDATED) : null;
   // Низ сторінки: адреса з картою, години, доставка, кнопки месенджерів; розділи — згорнутим списком (посилання лишаються в коді для Google).
-  const ph = SHOP.viber.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
+  const ph = SHOP.phone.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
   const cats = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id) && SLUG[id]);
   $('#footer').innerHTML = `<div class="fcard">
     <div class="finfo">
       <a class="frow" href="${SHOP.mapUrl}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>г. ${esc(SHOP.city)}, ${esc(SHOP.address)}<small>${esc(SHOP.addressHint)} · <u>Открыть на карте →</u></small></span></a>
       <p class="frow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>${esc(SHOP.hours)}</span></p>
     </div>
-    <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph">${ph}</small></div>
+    <div class="fask"><div class="fbtns"><a class="btn tgb" href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${VBICON}Viber</a></div><small class="fph"><a href="tel:+${SHOP.phone}">${ph}</a></small></div>
   </div>
   <details class="fcats"><summary>Все разделы сайта (${cats.length})<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></summary>
   <nav aria-label="Разделы каталога">${cats.map(id => `<a href="ru/katalog/${SLUG[id]}/">${esc(CAT[id].name)}</a>`).join('')}</nav></details>
