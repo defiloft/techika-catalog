@@ -36,6 +36,16 @@ SEARCH_AGAIN = 3 * 86400  # той самий ID шукаємо знову не 
 REQ_INDEX = IMG / "req" / "index.json"  # що вже знайдено в темі: {ID: [повідомлення з фото]}
 MAX_EXTRA = 6       # додаткових фото на товар (кожне ~65 КБ зберігається в репозиторії)
 REQ_BUDGET = 8 * 60
+# Пряме посилання на сторінку товару на сайті в дописі каналу (дописуємо в кінець тексту).
+# Редагувати можна лише там, де акаунт — власник каналу, адмін з правом редагування або автор допису.
+LINKS = True
+LINKS_PER_RUN = 25   # дописів за один запуск: Telegram не любить масове редагування, тож старі дописи — поступово
+LINK_PAUSE = 4       # секунд між правками
+LINK_BUDGET = 3 * 60
+SITE = "https://techika.com.ua/"
+LINK_LINE = "🛒 На сайті: " + SITE + "tovar/{pid}.html"
+
+
 REQ_ID = re.compile(r"\bI[DД]\s*[:#№-]?\s*(\d{4,7})\b|^\s*(\d{6})\s*$", re.I | re.M)
 
 
@@ -44,11 +54,13 @@ def has_id(p):
     return p.get("pid", "") in re.findall(r"\bID[:\s#]*(\d{4,})", p.get("text", ""), re.I)
 
 
-def fetch(invites, extract_post, want=()):
-    """invites: {hash: хаб}; extract_post(text, id) → dict або None; want — ID товарів, яким шукати додаткові фото.
+def fetch(invites, extract_post, want=(), public=()):
+    """invites: {hash: хаб}; extract_post(text, id) → dict або None; want — ID товарів, яким шукати додаткові фото;
+    public — товари з публічних каналів, у дописи яких ще треба додати посилання на сайт.
     Повертає (товари, {chat_id: ok}, {ID: [фото]} або None) або None, якщо вхід не вдався."""
     try:
-        return asyncio.run(asyncio.wait_for(_fetch(invites, extract_post, set(want), time.monotonic() + BUDGET), BUDGET + REQ_BUDGET + 600))
+        return asyncio.run(asyncio.wait_for(_fetch(invites, extract_post, set(want), list(public), time.monotonic() + BUDGET),
+                                               BUDGET + REQ_BUDGET + LINK_BUDGET + 600))
     except Exception as e:  # будь-яка біда з Telegram не повинна ламати публічну частину
         print(f"! приватні канали: {type(e).__name__}: {e}")
         return None
@@ -91,7 +103,7 @@ async def _photo(client, msg, path):
     return bool(await client.download_media(msg, file=str(path), thumb=thumb))
 
 
-async def _fetch(invites, extract_post, want, deadline):
+async def _fetch(invites, extract_post, want, public, deadline):
     from telethon import TelegramClient, errors
     from telethon.sessions import StringSession
 
@@ -102,7 +114,7 @@ async def _fetch(invites, extract_post, want, deadline):
         if not await client.is_user_authorized():
             print("! приватні канали: вхід у Telegram недійсний, створіть новий TG_SESSION (scripts/tg_login.py)")
             return None
-        items, status = [], {}
+        items, status, links = [], {}, []
         for h, hub in invites.items():
             if time.monotonic() > deadline:
                 print("  ~ час вичерпано, решту каналів прочитаю наступного разу")
@@ -115,7 +127,7 @@ async def _fetch(invites, extract_post, want, deadline):
             if chat is None or chat.id in status:
                 continue
             try:
-                got, done = await _read_chat(client, chat, hub, extract_post, deadline)
+                got, done = await _read_chat(client, chat, hub, extract_post, deadline, links)
                 status[chat.id] = done  # False — прочитано не все, старі товари каналу лишаємо
                 print(f"+ {hub} ← «{chat.title}»: {len(got)}" + ("" if done else " (не все, час вичерпано)"))
                 items += got
@@ -123,6 +135,11 @@ async def _fetch(invites, extract_post, want, deadline):
                 status[chat.id] = False
                 print(f"! «{getattr(chat, 'title', chat.id)}»: {type(e).__name__}: {e}")
         want |= {p["pid"] for p in items if has_id(p)}
+        if LINKS:
+            try:
+                await _add_links(client, links, public, time.monotonic() + LINK_BUDGET)
+            except Exception as e:
+                print(f"! посилання в дописах: {type(e).__name__}: {e}")
         try:
             extra = await _requests(client, want, time.monotonic() + REQ_BUDGET)
         except Exception as e:
@@ -133,7 +150,73 @@ async def _fetch(invites, extract_post, want, deadline):
         await client.disconnect()
 
 
-async def _read_chat(client, chat, hub, extract_post, deadline):
+def page_exists(pid):
+    """Сторінка товару вже є на сайті (її створює scripts/seo.mjs), тож посилання не веде в нікуди."""
+    return (ROOT / "tovar" / f"{pid}.html").exists()
+
+
+def _can_edit(chat, msg):
+    rights = getattr(chat, "admin_rights", None)
+    return bool(getattr(chat, "creator", False) or (rights and rights.edit_messages) or msg.out)
+
+
+def _wants_link(msg, pid):
+    return bool(msg and msg.message and not msg.fwd_from and "techika.com.ua" not in msg.message and page_exists(pid))
+
+
+async def _add_links(client, links, public, deadline):
+    """Дописує в кінець допису пряме посилання на сторінку товару. Нові дописи — першими.
+    links: [(канал, повідомлення, ID)] з приватних каналів; public: товари з публічних каналів."""
+    from telethon import errors
+    norights, done, chats = set(), 0, {}
+    todo = []
+    for chat, m, pid in sorted(links, key=lambda x: -x[1].date.timestamp()):
+        if _can_edit(chat, m):
+            todo.append((chat, m, pid))
+        else:
+            norights.add(chat.title)
+    # Публічні канали: знаходимо канал за назвою лише тоді, коли в ньому є що редагувати.
+    for p in sorted(public, key=lambda p: p.get("date", ""), reverse=True):
+        if len(todo) >= LINKS_PER_RUN or time.monotonic() > deadline:
+            break
+        ch, _, mid = p["id"].partition("/")
+        if not page_exists(p["pid"]) or not mid.isdigit():
+            continue
+        if ch not in chats:
+            try:
+                chats[ch] = await client.get_entity(ch)
+            except Exception as e:
+                print(f"  ~ посилання: канал {ch} не знайдено ({type(e).__name__})")
+                chats[ch] = None
+            rights = getattr(chats[ch], "admin_rights", None)
+            if chats[ch] is not None and not (getattr(chats[ch], "creator", False) or (rights and (rights.edit_messages or rights.post_messages))):
+                norights.add(chats[ch].title)
+                chats[ch] = None
+        if chats[ch] is None:
+            continue
+        m = await client.get_messages(chats[ch], ids=int(mid))
+        if _wants_link(m, p["pid"]) and _can_edit(chats[ch], m):
+            todo.append((chats[ch], m, p["pid"]))
+    for chat, m, pid in todo:
+        if done >= LINKS_PER_RUN or time.monotonic() > deadline:
+            break
+        text = m.message.rstrip() + "\n\n" + LINK_LINE.format(pid=pid)
+        if len(text) > (1024 if m.media else 4096):  # довшого підпису до фото Telegram не приймає
+            continue
+        try:
+            await client.edit_message(chat, m.id, text=text, formatting_entities=list(m.entities or []), link_preview=False)
+            done += 1
+        except errors.FloodWaitError as e:
+            print(f"  ~ посилання: Telegram просить зачекати {e.seconds} с, решту додам наступного разу")
+            break
+        except Exception as e:
+            print(f"  ~ посилання: «{getattr(chat, 'title', chat.id)}» ID{pid}: {type(e).__name__}")
+        await asyncio.sleep(LINK_PAUSE)
+    print(f"+ посилання на сайт: додано {done}, ще чекають {max(0, len(todo) - done)}"
+          + (f"; немає прав редагувати: {', '.join(sorted(norights))}" if norights else ""))
+
+
+async def _read_chat(client, chat, hub, extract_post, deadline, links):
     # Альбом = кілька повідомлень з однаковим grouped_id; текст зазвичай лише в одному з них.
     groups = {}
     async for m in client.iter_messages(chat, limit=MAX_MSGS):
@@ -162,6 +245,8 @@ async def _read_chat(client, chat, hub, extract_post, deadline):
                      "date": main.date.isoformat(), "url": f"https://t.me/c/{chat.id}/{main.id}",
                      "from": "", "private": True})
         out.append(post)
+        if has_id(post) and _wants_link(main, post["pid"]):
+            links.append((chat, main, post["pid"]))
     return out, True
 
 

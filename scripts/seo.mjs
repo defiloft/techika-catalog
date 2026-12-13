@@ -67,6 +67,9 @@ const UK = {
   facts: (n, min, brands, addr, hint, hours) => `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
   lead: (n, addr, hours) => `${UK.goods(n)} в наявності. Уся техніка — з Європи, перевірена перед продажем, з гарантією. Подивитися наживо: ${addr}, щодня ${hours}.`,
   filters: 'Відкрити з фільтрами', fromEU: 'з Європи', forPrice: 'за', warranty: 'гарантія', Warranty: 'Гарантія', look: 'Подивитися',
+  // Новорічний код (SHOP.nyCode, варіант «b»): смужка над сторінкою і код у готовому повідомленні.
+  nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового року</b> з кодом <span class="kcode">${c}</span> — назвіть його в Telegram, Viber або в магазині`,
+  codeLine: (c, pct) => `\nКод знижки з сайту: ${c} (−${pct}%)`,
   ask: 'Добрий день! Цікавить', photo: 'фото', isNew: 'Нова', isUsed: 'Бу', reserved: 'Заброньовано', inStock: 'В наявності',
   write: 'Написати в Telegram', askAll: 'З усіх питань пишіть:', open: 'Відкрити в каталозі', switchTo: 'ru', switchLabel: 'На русском',
 };
@@ -92,6 +95,8 @@ const RUL = {
   facts: (n, min, brands, addr, hint, hours) => `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
   lead: (n, addr, hours) => `${RUL.goods(n)} в наличии. Вся техника — из Европы, проверена перед продажей, с гарантией. Посмотреть вживую: ${addr}, ежедневно ${hours}.`,
   filters: 'Открыть с фильтрами', fromEU: 'из Европы', forPrice: 'за', warranty: 'гарантия', Warranty: 'Гарантия', look: 'Посмотреть',
+  nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового года</b> с кодом <span class="kcode">${c}</span> — назовите его в Telegram, Viber или в магазине`,
+  codeLine: (c, pct) => `\nКод скидки с сайта: ${c} (−${pct}%)`,
   ask: 'Добрый день! Интересует', photo: 'фото', isNew: 'Новая', isUsed: 'Бу', reserved: 'Забронировано', inStock: 'В наличии',
   write: 'Написать в Telegram', askAll: 'По всем вопросам пишите:', open: 'Открыть в каталоге', switchTo: 'uk', switchLabel: 'Українською',
 };
@@ -158,7 +163,7 @@ ${ADSJS}
 ${TGJS}
 </head>
 <body>
-<div class="page">
+${SHOP.nyStyle === 'b' ? `<p class="nyrib">${L.nyRib(esc(SHOP.code), SHOP.codePct)}</p>\n` : ''}<div class="page">
 <header class="header"><a class="logolink" href="${up}${L.base}" aria-label="${L.toHome}"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="24" height="31" rx="3"/><path d="M4 19h24M8 15.5h5M22 15.5h2"/><circle cx="16" cy="31" r="7"/><path d="M12.5 31.5c1.2-1 2.3-1 3.5 0s2.3 1 3.5 0"/><rect x="31" y="5" width="13" height="38" rx="2.5"/><path d="M31 18h13M34.5 9.5v4M34.5 22v6"/></svg></a><a class="shop" href="${up}${L.base}">${L.logo}</a><span class="hlang"><a href="${up}${rel(other, key)}" hreflang="${other.code}" lang="${other.code}" data-lang="${other.code}" title="${L.switchLabel}">${other.code === 'uk' ? 'UA' : 'RU'}</a></span></header>
 ${body}
 <footer class="footer">
@@ -230,7 +235,7 @@ for (const p of ALL) {
     const facts = [L.tr(p.chips.join(', ')), warr && `${L.warranty} ${warr}`].filter(Boolean).join('; ');
     const desc = `${head} ${stateDesc(L, p)} ${L.fromEU}${p.price ? ` ${L.forPrice} ${money(p.price)} грн` : ''}${facts ? ` (${facts})` : ''}. ID ${p.id}. ${L.look}: ${L.addr}${L.orUa}.`;
     const text = L.tr(p.text).split('\n').map(l => l.trim()).filter(Boolean).map(esc).join('<br>');
-    const ask = `${L.ask} ID ${p.id}, ${nm}${p.price ? `, ${money(p.price)} грн` : ''}`;
+    const ask = `${L.ask} ID ${p.id}, ${nm}${p.price ? `, ${money(p.price)} грн` : ''}${SHOP.codePct && !p.oldPrice ? L.codeLine(SHOP.code, SHOP.codePct) : ''}`;
     const body = `<main class="product">
 <nav class="crumbs"><a href="${up}${L.base}">${L.home}</a> › ${SLUG[p.cat] ? `<a href="${up}${L.base}katalog/${L.slug[p.cat]}/">${esc(cname)}</a>` : esc(cname)} › <span>ID ${esc(p.id)}</span></nav>
 <div class="pgrid">
