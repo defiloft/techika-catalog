@@ -250,7 +250,7 @@ ${p.price ? `<p class="price big">${money(p.price)} <small>грн</small>${p.old
 </div>
 </div>
 </main>`;
-    const product = {'@context': 'https://schema.org', '@type': 'Product', name: `${one} ${nm}`.trim(), sku: p.id, category: cname,
+    const product = {'@context': 'https://schema.org', '@type': 'Product', name: `${one} ${nm}`.trim(), sku: p.id,
       ...(p.brand && {brand: {'@type': 'Brand', name: p.brand}}), ...(p.model && {model: p.model}),
       ...(p.photos.length && {image: p.photos.map(x => src(x, SITE))}), description: L.tr(p.text).slice(0, 500),
       ...(p.price && {offers: {'@type': 'Offer', url: canon, price: p.price, priceCurrency: 'UAH',
