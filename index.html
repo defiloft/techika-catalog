@@ -474,6 +474,10 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 .snow i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);line-height:1;color:#fff;text-shadow:0 0 3px #6f8fbf,0 0 1px #6f8fbf;opacity:.9;animation:nyfall var(--t) linear infinite;animation-delay:var(--d)}
 @keyframes nyfall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--w),calc(100vh + 40px),0) rotate(240deg)}}
 .bfs.nys{position:relative;overflow:hidden;background:#0d4a2e;background-image:radial-gradient(110% 140% at 0% 0%,#1b7a4b 0,#0d4a2e 55%,#082f1d 100%)}
+.nyrib{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;padding:6px 12px;border:0;background:#0d4a2e;color:#fff;font:inherit;font-size:14px;line-height:1.25;text-align:center;cursor:pointer}
+.bfs.nys .kcode{padding:0 6px;border-radius:6px;background:#ffd34d;color:#1d1d1d}
+.nyrib b{color:#ffd34d}.nyrib .kcode{padding:0 6px;border-radius:6px;background:#ffd34d;color:#1d1d1d}.nyrib .go{font-size:18px;color:#ffd34d}
+.ny .nyrib{margin-top:30px}.ny .nyrib+.header{padding-top:10px}
 .bfs.nys .big{color:#ffd34d}.bfs.nys .up{color:#ffd34d}.bfs.nys small{color:#d5eadb}
 .bfs.nys>span{position:relative;z-index:1}
 .bfs.nys .timer b{background:#ffffff1f}.bfs.nys .timer b small{color:#bcd9c6}.bfs.nys .timer{color:#d5eadb}
@@ -603,7 +607,16 @@ const SHOP = {
   // code — сам код, codeOff — знижка в гривнях. code: '' — вимкнути.
   // Показуємо картку-купон на головній і купон у кожному товарі.
   code: 'САЙТ200', codeOff: 200,
+  // Новорічний код: з from до until включно (за київським часом) замість звичайного коду діє цей — знижка pct% (крім розпродажу).
+  // style: 'a' — слайд у банері на головній; 'b' — ще й смужка над шапкою на всіх сторінках. Перевірити: ?nyp=a|b, вимкнути: ?nyp=0 або nyCode: null.
+  nyCode: {code: 'НОВИЙРІК', pct: 10, from: '2026-12-13', until: '2026-12-31', style: 'b'},
 };
+(() => {
+  const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('nyp'), c = SHOP.nyCode;
+  const t = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Kyiv'}).format(new Date());
+  const style = q ? (q === '0' ? '' : q) : c && t >= c.from && t <= c.until ? c.style || 'a' : '';
+  if (c && style) Object.assign(SHOP, {code: c.code, codePct: c.pct, nyStyle: style});
+})();
 SHOP.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.address + ', ' + SHOP.city);
 
 // Категорії сайту. Канал Telegram → категорія; пральні/сушильні та холодильники/морозильні
@@ -1223,7 +1236,7 @@ const msg = p => `Добрий день! Цікавить ID ${p.id}, ${nameOf(p
 // Рядок із кодом у кожному готовому повідомленні: менеджер бачить, що клієнт із сайту.
 // На товари з розпродажу (є стара ціна) знижка за код не діє, але сам код лишаємо: він показує, що клієнт із сайту.
 const onSale = p => !!(p.oldPrice && p.price);
-const codeMsg = (ok = true) => !SHOP.code ? '' : ok ? `\nКод знижки з сайту: ${SHOP.code} (−${SHOP.codeOff} грн)` : `\nКод з сайту: ${SHOP.code}`;
+const codeMsg = (ok = true) => !SHOP.code ? '' : ok ? `\nКод знижки з сайту: ${SHOP.code} (${offTxt()})` : `\nКод з сайту: ${SHOP.code}`;
 function specsOf(p) {
   return [['Стан', p.isNew ? 'Нова' : 'Бу'], [p.dkg ? 'Завантаження прання' : 'Завантаження', p.kg && `${p.kg} кг`], ['Завантаження сушіння', p.dkg && `${p.dkg} кг`], ['Віджим', p.rpm && `${p.rpm} об/хв`],
     ['Тип завантаження', p.load && (p.load === 'front' ? 'Фронтальне' : 'Вертикальне')], ['Система охолодження', p.cooling],
@@ -1502,22 +1515,29 @@ $('#isheet').addEventListener('click', e => { const a = e.target.closest('[data-
 const infoChips = () => `<button type="button" class="chip ichip" data-info="about">${IC.about}Про нас</button><button type="button" class="chip ichip" data-info="delivery">${IC.delivery}Доставка і оплата</button>` + (SHOP.buyback ? `<button type="button" class="chip ichip buyc" data-buy>${BUYICON}Викуп техніки</button>` : '') + `<button type="button" class="chip ichip" data-info="warranty">${IC.shield}Гарантія</button><button type="button" class="chip ichip" data-info="contacts">${IC.phone}Контакти</button>`;
 /* ---------- знижка за код із сайту ---------- */
 const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
+// Знижка за код: у гривнях (codeOff) або, поки діє новорічний код, у відсотках (codePct).
+const offTxt = () => SHOP.codePct ? `−${SHOP.codePct}%` : `−${SHOP.codeOff} грн`;
+const offOf = base => SHOP.codePct ? Math.round(base * SHOP.codePct / 100) : Math.min(SHOP.codeOff, base);
+const nyTill = () => { const d = SHOP.nyCode.until.split('-'); return `${+d[2]} ${['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'][d[1] - 1]}`; };
+const nyCodeSlide = () => `<button type="button" class="bfs nys" data-kopen>${NYTREE}<span class="big" aria-hidden="true">−${SHOP.codePct}%</span><span><span class="up">До Нового року</span><b>Код ${kcode()} — ще −${SHOP.codePct}%</b><small>Назвіть код у Telegram, Viber або в магазині. До ${nyTill()}, крім розпродажу.</small></span></button>`;
+// Варіант «b»: смужка над шапкою на всіх сторінках.
+if (SHOP.nyStyle === 'b') document.querySelector('.page')?.insertAdjacentHTML('afterbegin', `<button type="button" class="nyrib" data-kopen><span aria-hidden="true">🎄</span> <b>−${SHOP.codePct}% до Нового року</b> з кодом ${kcode()} <span class="go" aria-hidden="true">›</span></button>`);
 // Слайд у банері на головній і купон у товарі.
-const codeSlide = () => SHOP.code ? `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true">−${SHOP.codeOff}</span><span><span class="up">Код знижки з сайту</span><b>${kcode()} — ще −${SHOP.codeOff} грн</b><small>Назвіть код у Telegram, Viber або в магазині. Крім розпродажу.</small></span></button>` : '';
-const codeInProduct = p => !SHOP.code ? '' : onSale(p) ? `<button type="button" class="kpon no" data-kopen><span class="kt"><b>Знижка за код ${kcode()} не діє на товари з розпродажу</b><small>Ціна цього товару вже знижена.</small></span><span class="go">›</span></button>` : `<button type="button" class="kpon" data-kopen><span class="kv">−${SHOP.codeOff}<small style="font-size:.55em"> грн</small></span><span class="kt"><b>Ваш код: ${kcode()}</b><small>Назвіть його в чаті або покажіть цей екран у магазині</small></span><span class="go">›</span></button>`;
+const codeSlide = () => SHOP.codePct ? nyCodeSlide() : SHOP.code ? `<button type="button" class="bfs gold" data-kopen><span class="big" aria-hidden="true">−${SHOP.codeOff}</span><span><span class="up">Код знижки з сайту</span><b>${kcode()} — ще −${SHOP.codeOff} грн</b><small>Назвіть код у Telegram, Viber або в магазині. Крім розпродажу.</small></span></button>` : '';
+const codeInProduct = p => !SHOP.code ? '' : onSale(p) ? `<button type="button" class="kpon no" data-kopen><span class="kt"><b>Знижка за код ${kcode()} не діє на товари з розпродажу</b><small>Ціна цього товару вже знижена.</small></span><span class="go">›</span></button>` : `<button type="button" class="kpon" data-kopen><span class="kv">${SHOP.codePct ? `−${SHOP.codePct}%` : `−${SHOP.codeOff}<small style="font-size:.55em"> грн</small>`}</span><span class="kt"><b>Ваш код: ${kcode()}</b><small>Назвіть його в чаті або покажіть цей екран у магазині</small></span><span class="go">›</span></button>`;
 // Кошик: рядок зі знижкою й сума з кодом (знижка на замовлення, але не на товари з розпродажу).
 function codeTotal(sum, live) {
-  const base = live.filter(p => !onSale(p)).reduce((a, p) => a + (p.price || 0), 0), off = Math.min(SHOP.codeOff, base);
+  const base = live.filter(p => !onSale(p)).reduce((a, p) => a + (p.price || 0), 0), off = offOf(base);
   const note = SHOP.code && live.some(onSale) ? `<p class="cnote">Знижка за код не діє на товари з розпродажу.</p>` : '';
   if (!SHOP.code || !off) return `<div class="ctotal"><span>Разом</span><b>${money(sum)} грн</b></div>` + note;
   return note + `<div class="crow"><span>Знижка за код ${kcode()}</span><span>−${money(off)} грн</span></div><div class="ctotal"><span>Разом з кодом</span><span><s>${money(sum)}</s><b>${money(Math.max(sum - off, 0))} грн</b></span></div>`;
 }
 function codeOpen() {
   track('code-open');
-  $('#kbody').innerHTML = `<div class="kticket"><small>Код знижки з сайту</small>${kcode()}<span class="kv">−${SHOP.codeOff} грн</span><button type="button" class="kcopy" data-kcopy>Скопіювати код</button></div>
+  $('#kbody').innerHTML = `<div class="kticket"><small>Код знижки з сайту</small>${kcode()}<span class="kv">${offTxt()}</span><button type="button" class="kcopy" data-kcopy>Скопіювати код</button></div>
     <ol class="ksteps"><li><span>Пишете нам у <b>Telegram або Viber</b> з сайту — код уже є в готовому повідомленні.</span></li>
     <li><span>Приходите <b>в магазин</b> — покажіть цей екран продавцю або просто назвіть код.</span></li>
-    <li><span>Знижку ${SHOP.codeOff} грн віднімемо від ціни покупки.</span></li></ol>
+    ${SHOP.codePct ? `<li><span>Знижку ${SHOP.codePct}% віднімемо від ціни покупки. Діє до ${nyTill()} включно.</span></li>` : `<li><span>Знижку ${SHOP.codeOff} грн віднімемо від ціни покупки.</span></li>`}</ol>
     <p class="bno"><small>Зверніть увагу</small>Код <b>не діє на товари з розпродажу</b> (з перекресленою старою ціною).</p>
     <p class="blead">м. ${esc(SHOP.city)}, ${esc(SHOP.address)} · ${esc(SHOP.hours)}</p>`;
   $('#kfoot').innerHTML = `<a class="btn tgb block" href="${tgLink('Добрий день!' + codeMsg())}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Telegram</a><a class="btn vb block" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber" data-kviber>${VBICON}Viber</a>`;
@@ -1553,9 +1573,9 @@ function promo() {
     const best = [...sale].sort((a, b) => pct(b) - pct(a))[0], pic = p => p.photos[0] ? `<span class="fr"><img src="${esc(p.photos[0])}" alt="" loading="lazy" decoding="async" draggable="false" data-cat="${p.cat}"></span>` : illustration(p.cat, '');
     const before = Date.now() < new Date(NY_END());
     const note = before ? `<span class="timer" data-left="ny" aria-label="До Нового року">${leftHTML(NY_END, NY_LEFT)}</span>` : `<small>Знижки до −${top}%. Кількість обмежена</small>`;
-    return slidesHTML([`<button type="button" class="bfs nys" data-cat="sale">${NYTREE}<span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">${before ? 'Новорічний розпродаж' : 'Різдвяні знижки'}</span><b>${goods(sale.length)} зі знижкою</b>${note}</span></button>`,
+    return slidesHTML([SHOP.codePct && codeSlide(), `<button type="button" class="bfs nys" data-cat="sale">${NYTREE}<span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">${before ? 'Новорічний розпродаж' : 'Різдвяні знижки'}</span><b>${goods(sale.length)} зі знижкою</b>${note}</span></button>`,
       `<a class="bfs red" href="${esc(toURL(S, best.id))}" data-open="${esc(best.id)}"><span class="pimg">${pic(best)}<span class="dpct">−${pct(best)}%</span></span><span><span class="up">Найбільша знижка</span><b>${esc(nameOf(best))}</b><small><strong>${money(best.price)} ${SHOP.currency}</strong><s>${money(best.oldPrice)} ${SHOP.currency}</s></small></span></a>`,
-      codeSlide()].filter(Boolean), 'Новорічні знижки');
+      !SHOP.codePct && codeSlide()].filter(Boolean), 'Новорічні знижки');
   }
   // Після Black Friday: банер розпродажу + слайд із кодом (якщо код увімкнено).
   if (SHOP.code) return slidesHTML([`<button type="button" class="bfs red" data-cat="sale"><span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">Розпродаж</span><b>${esc(SHOP.promo || 'Розпродаж техніки')}</b><small>${esc(SHOP.promoNote || `${goods(sale.length)} зі знижкою до −${top}%. Кількість обмежена`)}</small></span></button>`, codeSlide()], 'Акції');
