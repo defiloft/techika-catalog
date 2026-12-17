@@ -1079,28 +1079,6 @@
    "private": true
   },
   {
-   "title": "ID112413",
-   "text": "ID112413\nЦіна 9400 грн\nBeko CNA295K20XP\nNeoFrost система охолодження \nВисота 180 см  \nШирина 54 см \nГлибина 57 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
-   "price": 9400,
-   "brand": "Beko",
-   "model": "CNA295K20XP",
-   "pid": "112413",
-   "chips": [
-    "180×54×57 см"
-   ],
-   "images": [
-    "img/tg/1662490463/28779.jpg",
-    "img/tg/1662490463/28780.jpg"
-   ],
-   "id": "holodylnyky_ta_morozylni_kamery/c1662490463_28779",
-   "channel": "holodylnyky_ta_morozylni_kamery",
-   "chat": 1662490463,
-   "date": "2026-12-14T12:06:47+00:00",
-   "url": "https://t.me/c/1662490463/28779",
-   "from": "",
-   "private": true
-  },
-  {
    "title": "ID112172",
    "text": "ID112172\nЦіна 5499 грн\nIndesit \nКрапельна система охолодження \nВисота 168 см\nШирина 59 см\nГлибина 61 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 5499,
@@ -1239,33 +1217,6 @@
    "url": "https://t.me/c/1600138324/5272",
    "from": "",
    "private": true
-  },
-  {
-   "id": "superznygky/5836",
-   "channel": "superznygky",
-   "title": "ID97566",
-   "text": "ID97566\nЦіна 11999 грн\nНова ціна 9999 грн\n💫ЗНИЖКА 17%💫\nSportop E850 \nТип навантаження електромагнітний \nМаксимальна вага користувача 120 кг \n8 рівнів навантаження \nВага маховика 8 кг \nДовжина кроку 33 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
-   "price": 9999,
-   "images": [
-    "https://cdn4.telesco.pe/file/SGrb436-e--kDbdlmQcKIbq00Guxh-5H2t9v3Gk7lpqtKB5wDUIGgl19eafqcQteDxUg8RKvPIfIrn4zsgxPfCMmkA8yeI8ANfuVAAJDJzIheIsF6HJp1UT7p9DZnVHsIfJ0CFq-y0gRtA2hXXYk2grFF-8kaIL5CP21rzNcanT25U0xLVKr8OErVzpQ2OHlz-aXW4ofLpsjFkJ2MSgSlWzem7Sa0IaPpvppINlv9v480tyUTqXPZtVd0YXxiqY_zIDrURMGj9bd8GwO51jOwy3ZadH-jdALg5LnQtXOnRMnJw_2oUxecGUVQB1AC1dPNe3GcdA2U5HatLtvFfi2Ow.jpg",
-    "https://cdn4.telesco.pe/file/R3O6RcCZ8IyesN9PrzW143lMZ0y9uMVxqQhrVfncVVeDsNc2qvodSuaiAXA4PZpzHqAiMc-9wB1rFv1pl5wMXLXRB7cosr0iCsDc3W9As6cPWIQIAHlXum_gHpjTB8xL-bksJTbHd8tVQrCtpU0Kcrgr1UaMK4Es9J--6-pAqtgAvDb7qUu9nBdkYzACkJXTBqCBxKdEm9zH0OjE0ugRs9KDN8MAnd59S3PbxV9rJXE6bvJPOkw9yOHstSI1VZ5n1GvmfU9wyBS1E_w_OUxnec0fzRnFWaiIwQdu48hDW0yjDeYkGuZfWpB565eXnVJ0R4GO9NPLXOZ9EKqsgX4b7g.jpg",
-    "https://cdn4.telesco.pe/file/H6RzjIWrWnIkDLjfR7tw1X9Db5A95yxJHMd8cT5Hk-rd5tECyC88Y189Pq34GK_35Q1Dw05i02GylIcDWM8JvEsJRT3SB0ZLJCocqOWdJ2yPdu5QAJP29V34qfEccjlvTgSlOJ1aTfSS1lGrQJzP5R-LVWHn1zb8-5DTCFhTg73ifwv-XfMkVs_CUHmYIUh1fPAKLNiWPRzHL95-HFu1ZIYbu-jPI5ErizENW7D2LjUKlN4SKNRnlIU1y589zMfT-S6BhNgLVjezzSsBd9Iw1OSpILU1QE3pN3sMG2FiMylswL4U9IforaDl5H3sz-ew_uA6SNll9t3pGn2PPhVBcQ.jpg"
-   ],
-   "date": "2026-12-14T09:05:03+00:00",
-   "url": "https://t.me/superznygky/5836",
-   "from": "",
-   "brand": "Sportop",
-   "model": "E850",
-   "pid": "97566",
-   "chips": [
-    "120 кг"
-   ],
-   "extra": [
-    "img/tg/req/77203.jpg",
-    "img/tg/req/77204.jpg",
-    "img/tg/req/77205.jpg",
-    "img/tg/req/77206.jpg"
-   ]
   },
   {
    "title": "ID112332",
@@ -4275,36 +4226,6 @@
     "img/tg/req/146736.jpg",
     "img/tg/req/146737.jpg",
     "img/tg/req/146738.jpg"
-   ]
-  },
-  {
-   "title": "ID112254",
-   "text": "ID112254\nЦіна 6400 грн\nBosch HSS852KEU/02\nЕлектро\nГриль є\nКонвекція є\nВисота 85 см\nШирина 50 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
-   "price": 6400,
-   "brand": "Bosch",
-   "model": "HSS852KEU/02",
-   "pid": "112254",
-   "chips": [
-    "85×50×60 см"
-   ],
-   "images": [
-    "img/tg/1770238956/4966.jpg",
-    "img/tg/1770238956/4967.jpg"
-   ],
-   "id": "plyty_gas_electro/c1770238956_4966",
-   "channel": "plyty_gas_electro",
-   "chat": 1770238956,
-   "date": "2026-12-09T11:58:25+00:00",
-   "url": "https://t.me/c/1770238956/4966",
-   "from": "",
-   "private": true,
-   "extra": [
-    "img/tg/req/146731.jpg",
-    "img/tg/req/146725.jpg",
-    "img/tg/req/146726.jpg",
-    "img/tg/req/146727.jpg",
-    "img/tg/req/146728.jpg",
-    "img/tg/req/146729.jpg"
    ]
   },
   {
@@ -10385,25 +10306,6 @@
    "private": true
   },
   {
-   "title": "ID107692",
-   "text": "ID107692\n❗️NEW❗️\nЦіна  6499 грн\n🔥Нова ціна 4999 грн🔥\nMinola\nMGM41426 WH\nАвтопідпал є\nГаз-контроль є\nШирина 46 см\nГлибина 51 см\nГарантія 1 рік\nВул. Вадима Гетьмана ,1",
-   "price": 4999,
-   "brand": "Minola",
-   "model": "MGM41426 WH",
-   "pid": "107692",
-   "chips": [],
-   "images": [
-    "img/tg/1383201930/1833.jpg"
-   ],
-   "id": "duhovi_shafy_varylni_poverhni/c1383201930_1833",
-   "channel": "duhovi_shafy_varylni_poverhni",
-   "chat": 1383201930,
-   "date": "2026-12-01T15:24:33+00:00",
-   "url": "https://t.me/c/1383201930/1833",
-   "from": "",
-   "private": true
-  },
-  {
    "title": "ID107634",
    "text": "ID107634\n❗️NEW❗️\nЦіна  6999 грн\n🔥Нова ціна 5999 грн 🔥\nPerfelli \nHGM 61637 WH Retro\nАвтопідпал є\nГаз-контроль є\nШирина 58 см\nГлибина 51 см\nГарантія 1 рік\nВул. Вадима Гетьмана ,1",
    "price": 5999,
@@ -14735,64 +14637,6 @@
    ]
   },
   {
-   "id": "superznygky/5740",
-   "channel": "superznygky",
-   "title": "ID107465",
-   "text": "ID107465\n❗️СТОК❗️\nСтара ціна 22999 грн\n🔥Нова ціна 18 499 грн🔥\n💫ЗНИЖКА 20%💫\nHisense \nRB470N4EFC1\nNoFrost система охолодження\nВисота 200 см\nШирина 58 см\nГлибина 65 cм\nГарантія 3 місяцi\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
-   "price": 18499,
-   "images": [
-    "https://cdn4.telesco.pe/file/uLa16BUkFzkON-zrBRCMytBEv6RNU2FhyvCOPJK3BN3IvnY8HPHMXPPTRFtxA-8ZenOH1Zy40JqoFb3oewBG7WP3F3xEmcbiNTVpJh6q5kiHkkxRB1ysdNYFpyTOM8pX14nvEycsYUJbeCmTgjjDoKEtLBvZBGpsrqvLk_ic3kIodxSkNYYTAHSEAn7OzXJZ1Nmtcr15_77cA_7ZEIcWBcjfNlJlI_bhuctd-NWPHlJQ33I0tnjGq6mTFLTLBWNZGEKssXpScsBHLAwKXoFmApxVD-_YRerI60tBZ0Cqm26vWiI30SJVqnabnPq7QQiLQyo-xMxoX_vi5EDNgvmYKg.jpg",
-    "https://cdn4.telesco.pe/file/DWW113tkFo-gq85a-IOdOiiRN0gNiNLA-L4uj_e-7gcRzt2favttZnrIkhOMkxS2zjv6Mva2kxOg9UaVM880Z9X-LHGgnFTCTD6X4OUcrpI2asc0AIlP0ZXhPXVgoinu9bY4HHEqdrmn_iDJOsEBlscRTAfiWiMxjB8XpjmsYqUpka2Qym9udCNbqPQDlrsAT1As1Cfto-uUl7KlSD8TtAbdUyuUOYI-EtKtALsei0B96BOu1Ng0Cpy3FsjqkGrrzzREH4FqvQi_9vtOC4tM9A43OhD4-kUlftzCQdtBp42dWmwILmZlu0FD03NGTg1VH68h0EGPyFpaP7cdWkOPwA.jpg"
-   ],
-   "date": "2026-11-24T12:36:23+00:00",
-   "url": "https://t.me/superznygky/5740",
-   "from": "",
-   "brand": "Hisense",
-   "model": "RB470N4EFC1",
-   "pid": "107465",
-   "chips": [
-    "200×58 см"
-   ],
-   "extra": [
-    "img/tg/req/138297.jpg",
-    "img/tg/req/138298.jpg",
-    "img/tg/req/138299.jpg",
-    "img/tg/req/138300.jpg",
-    "img/tg/req/138301.jpg",
-    "img/tg/req/138302.jpg"
-   ]
-  },
-  {
-   "title": "ID107465",
-   "text": "ID107465\n❗️СТОК❗️\nСтара ціна 22999 грн\n🔥Нова ціна 18 499 грн🔥\nHisense \nRB470N4EFC1\nNoFrost система охолодження\nВисота 200 см\nШирина 58 см\nГлибина 65 cм\nГарантія 3 місяцi\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
-   "price": 18499,
-   "brand": "Hisense",
-   "model": "RB470N4EFC1",
-   "pid": "107465",
-   "chips": [
-    "200×58 см"
-   ],
-   "images": [
-    "img/tg/1662490463/28562.jpg",
-    "img/tg/1662490463/28563.jpg"
-   ],
-   "id": "holodylnyky_ta_morozylni_kamery/c1662490463_28562",
-   "channel": "holodylnyky_ta_morozylni_kamery",
-   "chat": 1662490463,
-   "date": "2026-11-24T12:35:43+00:00",
-   "url": "https://t.me/c/1662490463/28562",
-   "from": "",
-   "private": true,
-   "extra": [
-    "img/tg/req/138297.jpg",
-    "img/tg/req/138298.jpg",
-    "img/tg/req/138299.jpg",
-    "img/tg/req/138300.jpg",
-    "img/tg/req/138301.jpg",
-    "img/tg/req/138302.jpg"
-   ]
-  },
-  {
    "id": "superznygky/5735",
    "channel": "superznygky",
    "title": "ID102795",
@@ -16930,33 +16774,6 @@
    ]
   },
   {
-   "id": "orbitreky/1971",
-   "channel": "orbitreky",
-   "title": "ID97566",
-   "text": "ID97566\nЦіна 11999 грн\nНова ціна 9999 грн\nSportop E850 \nТип навантаження електромагнітний \nМаксимальна вага користувача 120 кг \n8 рівнів навантаження \nВага маховика 8 кг \nДовжина кроку 33 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
-   "price": 9999,
-   "images": [
-    "https://cdn4.telesco.pe/file/Yr9Jl6U1FP9eajDEKBFbzdqEsmky_Y4ooOjcDxMDta8uqKxNrbV24ZYM_7Po416ewI_e29gFxGl92Izz9GFpF4MSbChc0asa_A02JC3-hIyauOmPsYDmku9YgOP-iqUq5DqEVMnVYHR5XsfrJl4fCpDadvZQ8r2-pOdx5xg-h9yHUbdI8vTECG_J7gPwa7UQ8ApApkUgzLEo29ZJCJwo4og8rOJ0xofkFS5kn3dEq71tUDdKYJm9VkN4peYSGOOOqPzKUXLIo0cCBU0nayK84BHOHEco0JGtB8nZOLNqV_07DTCc5mwHNqaf-9H_6P5Zl_ZF0nRUilVQtSIlelpOKA.jpg",
-    "https://cdn4.telesco.pe/file/Hfz-SKHFWoD932S2DtZZUYHngQiviILMLzEhsOSdY6CHMNiu2QNLEYWK4rTERqlJGNCUrjodW1X15hYiT7gkjPljdbveQsEPOgAoKGwhJw628UIpKI4jIOdT221iUOz5YAmsEYgoFr3Bge_dCWpnS8-dpif1gAFM1GyNtjssAmDQM8a83GtJBsAPepRSgN6rbdn4a-3BOEElUq7eo439cCbhbx4GDNX8Zmbko5re99MVYiqe-VEfaTAbxfaAJokxyLpc_hwWh9KRhE73wTTxbKDEZgfTtOPDefCTAM9tLySzLtjzwS6W6WUe0KR4LbxLXAw60NHPG1h-L17rsdRu6w.jpg",
-    "https://cdn4.telesco.pe/file/HZEGuEoYfXVispwDHSnGT0AXj2FVOtzDLC0mne4bhKY4HTLJH0Y7HWAFlw2d_gyRAH6Jsc9KZ77IS7LK-QkcOQ4MtmLSN8e7kWR4CEGnMsGms_ytfywfPMkkGb25ccmMEvJa2UKRe5a2HrPH5RQ1hAmkYge_iTkoGwOhvRnf1P5KXurolj30eGpsCJVRa5JZmKP-ualzrYzhJTmZa4vvrZOF0UQ67SlkBmCqynRKmPrwx5bbhVt3T4PblaJ_9o9dwqkIRzMrz93J_4Eaz7mXjM4Mqnzo1EwYRa9lr8L9I6Ftju3zy1ATPK91PaUjfhE1Bx1Kg1NAwjfd2tWY9dXMOw.jpg"
-   ],
-   "date": "2026-11-19T09:45:17+00:00",
-   "url": "https://t.me/orbitreky/1971",
-   "from": "",
-   "brand": "Sportop",
-   "model": "E850",
-   "pid": "97566",
-   "chips": [
-    "120 кг"
-   ],
-   "extra": [
-    "img/tg/req/77203.jpg",
-    "img/tg/req/77204.jpg",
-    "img/tg/req/77205.jpg",
-    "img/tg/req/77206.jpg"
-   ]
-  },
-  {
    "id": "velotrenagery/1036",
    "channel": "velotrenagery",
    "title": "ID95355",
@@ -17595,6 +17412,35 @@
    ]
   },
   {
+   "id": "superznygky/5671",
+   "channel": "superznygky",
+   "title": "ID74059",
+   "text": "ID74059\n🔥СУПЕРЦІНА🔥\nЦіна 49999 грн \n🔥 Нова ціна 13 999 грн\nЗнижка 72%\nОрбітрек TechnoGym rotex 600 XTPRO\nТип навантаження електромагнітний\nМаксимальна вага користувача 220 кг \n12 рівнів навантаження \nВага маховика 17 кг\nДовжина кроку 57 см \nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
+   "price": 13999,
+   "images": [
+    "https://cdn4.telesco.pe/file/boYOYPx3aKQdKVUKnaA6LiTzI6LWjomQupYM-e1zzYqCdbuUzk6KJhirB6dyvdRWcPo3yMHkYHqFkYTlgaQiZrZxM2tzUhgUWscB-y2Fkyuyz_Mc8WQZrgiJinnGt1Rl6Xq5xAMA1dfJKKW0k9DvDzGwE8tlC9iw2aWPVqIDATEBOFTdo0kDOsBRqDHKT_AD_i-NYTYqtjXFHj5e35fsXWNdXXF42Zc3ASCQvsXViQD6q3TgyKw03VLKJiiz7I6ecK6Y4lQEzbgvLHqGVCMdVc2ai9QbqjU7qICc4WlgXN7AMaDIwRUWvxEjUO3HNmCyKKvs4_1kuwJ43TTM0Em73Q.jpg",
+    "https://cdn4.telesco.pe/file/MIYG1PEnVgIr4GKv_ytilt_qB8SbOhy7TxcosPAvjx7w2HQ2j30MFcozoUUIWS7bN7iKsO11ADm3jGgQshUk5HrG_bPEsfpYzbQKQdGexC2k52nNy8dks3AcTfS4CeuBgBd1TqhxqTm94m4SJ2Xa07dx_ZLtHxLouP3wxEvQLn68hH4TypRsfY6e_UZDBK27KiXnW1IKOD0qUrTa5OMHZp5siFmnaC8V_X09vbZ8wq3mj55UZr0dxJTHu06vAD0hDjI-kHpLbLnZYUBi7OC4aX_K3eNbVfrTadckIKTIZYxycHp-oNl4xhHQPTHlbW88-S9sdkqV8CpCqWHy0mWFdw.jpg",
+    "https://cdn4.telesco.pe/file/RkT_q9x8DRKp4K9E1MgaPGcozU5vNtrFPKWjOPv09wJtx5ZyqUrF5GqfygklxjqMBPZPVm5ZN-Al7Qge9ZV46j-BTj1oe1xND2srsy4hQkAYA3aNoX7q1mdCy5th5JnwAB5gvGuZAbvrqI8boV6SUlbA085-bSSZloeAtOPbdmIXPgeueMJ8fnvl5h8xacqpGVwFntDD_PSyZIst3Pt8GPP5l9nFZut80jxH9T6iCXIOtbMFSIP3IUjq3OUwfz6iez-6oetU50Xf1LnHJsdgksYti_lzhsFCCVZaH-8NNIEgfv1AjKGhBTwWBj8eg6J54wACTicuo5-uNB7dO_rAlw.jpg"
+   ],
+   "date": "2026-11-19T09:31:52+00:00",
+   "url": "https://t.me/superznygky/5671",
+   "from": "",
+   "brand": "",
+   "model": "",
+   "pid": "74059",
+   "chips": [
+    "220 кг"
+   ],
+   "extra": [
+    "img/tg/req/63943.jpg",
+    "img/tg/req/63944.jpg",
+    "img/tg/req/63945.jpg",
+    "img/tg/req/63946.jpg",
+    "img/tg/req/63947.jpg",
+    "img/tg/req/63948.jpg"
+   ]
+  },
+  {
    "id": "superznygky/5663",
    "channel": "superznygky",
    "title": "ID71436",
@@ -17701,35 +17547,6 @@
    ]
   },
   {
-   "id": "superznygky/5671",
-   "channel": "superznygky",
-   "title": "ID74059",
-   "text": "ID74059\n🔥СУПЕРЦІНА🔥\nЦіна 49999 грн \n🔥 Нова ціна 13 999 грн\nЗнижка 72%\nОрбітрек TechnoGym rotex 600 XTPRO\nТип навантаження електромагнітний\nМаксимальна вага користувача 220 кг \n12 рівнів навантаження \nВага маховика 17 кг\nДовжина кроку 57 см \nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
-   "price": 13999,
-   "images": [
-    "https://cdn4.telesco.pe/file/boYOYPx3aKQdKVUKnaA6LiTzI6LWjomQupYM-e1zzYqCdbuUzk6KJhirB6dyvdRWcPo3yMHkYHqFkYTlgaQiZrZxM2tzUhgUWscB-y2Fkyuyz_Mc8WQZrgiJinnGt1Rl6Xq5xAMA1dfJKKW0k9DvDzGwE8tlC9iw2aWPVqIDATEBOFTdo0kDOsBRqDHKT_AD_i-NYTYqtjXFHj5e35fsXWNdXXF42Zc3ASCQvsXViQD6q3TgyKw03VLKJiiz7I6ecK6Y4lQEzbgvLHqGVCMdVc2ai9QbqjU7qICc4WlgXN7AMaDIwRUWvxEjUO3HNmCyKKvs4_1kuwJ43TTM0Em73Q.jpg",
-    "https://cdn4.telesco.pe/file/MIYG1PEnVgIr4GKv_ytilt_qB8SbOhy7TxcosPAvjx7w2HQ2j30MFcozoUUIWS7bN7iKsO11ADm3jGgQshUk5HrG_bPEsfpYzbQKQdGexC2k52nNy8dks3AcTfS4CeuBgBd1TqhxqTm94m4SJ2Xa07dx_ZLtHxLouP3wxEvQLn68hH4TypRsfY6e_UZDBK27KiXnW1IKOD0qUrTa5OMHZp5siFmnaC8V_X09vbZ8wq3mj55UZr0dxJTHu06vAD0hDjI-kHpLbLnZYUBi7OC4aX_K3eNbVfrTadckIKTIZYxycHp-oNl4xhHQPTHlbW88-S9sdkqV8CpCqWHy0mWFdw.jpg",
-    "https://cdn4.telesco.pe/file/RkT_q9x8DRKp4K9E1MgaPGcozU5vNtrFPKWjOPv09wJtx5ZyqUrF5GqfygklxjqMBPZPVm5ZN-Al7Qge9ZV46j-BTj1oe1xND2srsy4hQkAYA3aNoX7q1mdCy5th5JnwAB5gvGuZAbvrqI8boV6SUlbA085-bSSZloeAtOPbdmIXPgeueMJ8fnvl5h8xacqpGVwFntDD_PSyZIst3Pt8GPP5l9nFZut80jxH9T6iCXIOtbMFSIP3IUjq3OUwfz6iez-6oetU50Xf1LnHJsdgksYti_lzhsFCCVZaH-8NNIEgfv1AjKGhBTwWBj8eg6J54wACTicuo5-uNB7dO_rAlw.jpg"
-   ],
-   "date": "2026-11-19T09:31:52+00:00",
-   "url": "https://t.me/superznygky/5671",
-   "from": "",
-   "brand": "",
-   "model": "",
-   "pid": "74059",
-   "chips": [
-    "220 кг"
-   ],
-   "extra": [
-    "img/tg/req/63943.jpg",
-    "img/tg/req/63944.jpg",
-    "img/tg/req/63945.jpg",
-    "img/tg/req/63946.jpg",
-    "img/tg/req/63947.jpg",
-    "img/tg/req/63948.jpg"
-   ]
-  },
-  {
    "id": "superznygky/5651",
    "channel": "superznygky",
    "title": "Id95378",
@@ -17805,34 +17622,6 @@
    ]
   },
   {
-   "id": "superznygky/5648",
-   "channel": "superznygky",
-   "title": "ID81276",
-   "text": "ID81276\nЦіна 24 999 грн \n🔥 Нова ціна 17 999 грн\nЗнижка 28%\nNordicTrack GX 5.0\nТип навантаження електромагнітний \nМаксимальна вага користувача 125 кг\n20 рівнів навантаження \nВага маховика 10 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
-   "price": 17999,
-   "images": [
-    "https://cdn4.telesco.pe/file/fPP-zaIZy08o1q83iq6HkWNIX_KPvUknbMzSJ620emnMPqfyRQHI-SDbDnr1cYF0_b5qJ-n7aUf2CWHWmZ65VCzT1u4SzAv4QwIUubi775roUM6ubIO6SJ8rhknT_CzbsKwOkR4EI57kOdjXyAtTwkEonIgwUk18qOJgOxGIcA4shC-ze7ZiHNrarmhK0UZMPwybbJ1w3V0fbwGv25EtYlyFPncygxnnmmkU51i0ixcEitEvCVxwtwuTysflDu01EwnpkgQ-lVRCrB8aSmSLIeibWusgJWKnKwNL5wVat9QXE6U_4sMJoK0mIHeInOpjXPd1dXTyDRw0UG0z8LTRJA.jpg",
-    "https://cdn4.telesco.pe/file/iQHdMbB5qoSS35HSM7UB5X3iJI1uByvgC-g9XoR8H3uPgQ6wF6egVVA10ShQWmu1nBg6ZoFRT38h9YxdO4LsCT0HWpFypqfPVNXFXnSNYCZNgN1MMoNINA37k535doUdQkPj8AKruSO7nfXI5eoZLE9o-VQEGjATQXyrxueFthpQw5JxLejsb6XhoGQHXjnQW_w5Wt49Y0k5J0d5hsTSO6Tx2dbsMgidaAK4VR64VbYinBEKiENobmhizP7DbxYlQSzWX46d6gzw-DZ31_poF7vkgMyQ4MDjqgY0FjRnpecdlJ5BxREOHQprYqWqXKzNfNUUddLJ9Ilkz9e2ln4y8g.jpg",
-    "https://cdn4.telesco.pe/file/negoJyYoOe-o7ydsuwLFkFoGgxhMTW3LIJNkvW-NBwUqEpVXCLw45gRpz43_nNYIf_BtuM8wf_OG9Va6uhE4_obS6OtJHx_LSKITAnHmWcnXH2_EexElq16p-HFIMEvVJDTkIvgFrPRI9SPee5xntAaTTrZFxE1KuQfBrERIbZx8UKWfALL2LAn6TfZVi2apf3gGxghTtYmWEcZ49KT6MkzdgiKvfpLdplp6qY5Aq3lFpu9lEGFoZGKAY4hlzsbRaUHS7LMK-MFBa55acct7MM0ddJr7_d6CsLsaJaRaIDdeVD9hwyARFHoNxnDEUaST6EzPtc0fEz6ZDcaMDMRszw.jpg"
-   ],
-   "date": "2026-11-19T09:27:13+00:00",
-   "url": "https://t.me/superznygky/5648",
-   "from": "",
-   "brand": "NordicTrack",
-   "model": "GX 5.0",
-   "pid": "81276",
-   "chips": [
-    "125 кг"
-   ],
-   "extra": [
-    "img/tg/req/52979.jpg",
-    "img/tg/req/52980.jpg",
-    "img/tg/req/52981.jpg",
-    "img/tg/req/52982.jpg",
-    "img/tg/req/52983.jpg"
-   ]
-  },
-  {
    "id": "superznygky/5643",
    "channel": "superznygky",
    "title": "ID95341",
@@ -17879,6 +17668,34 @@
    "pid": "72470",
    "chips": [
     "90 кг"
+   ]
+  },
+  {
+   "id": "superznygky/5648",
+   "channel": "superznygky",
+   "title": "ID81276",
+   "text": "ID81276\nЦіна 24 999 грн \n🔥 Нова ціна 17 999 грн\nЗнижка 28%\nNordicTrack GX 5.0\nТип навантаження електромагнітний \nМаксимальна вага користувача 125 кг\n20 рівнів навантаження \nВага маховика 10 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
+   "price": 17999,
+   "images": [
+    "https://cdn4.telesco.pe/file/fPP-zaIZy08o1q83iq6HkWNIX_KPvUknbMzSJ620emnMPqfyRQHI-SDbDnr1cYF0_b5qJ-n7aUf2CWHWmZ65VCzT1u4SzAv4QwIUubi775roUM6ubIO6SJ8rhknT_CzbsKwOkR4EI57kOdjXyAtTwkEonIgwUk18qOJgOxGIcA4shC-ze7ZiHNrarmhK0UZMPwybbJ1w3V0fbwGv25EtYlyFPncygxnnmmkU51i0ixcEitEvCVxwtwuTysflDu01EwnpkgQ-lVRCrB8aSmSLIeibWusgJWKnKwNL5wVat9QXE6U_4sMJoK0mIHeInOpjXPd1dXTyDRw0UG0z8LTRJA.jpg",
+    "https://cdn4.telesco.pe/file/iQHdMbB5qoSS35HSM7UB5X3iJI1uByvgC-g9XoR8H3uPgQ6wF6egVVA10ShQWmu1nBg6ZoFRT38h9YxdO4LsCT0HWpFypqfPVNXFXnSNYCZNgN1MMoNINA37k535doUdQkPj8AKruSO7nfXI5eoZLE9o-VQEGjATQXyrxueFthpQw5JxLejsb6XhoGQHXjnQW_w5Wt49Y0k5J0d5hsTSO6Tx2dbsMgidaAK4VR64VbYinBEKiENobmhizP7DbxYlQSzWX46d6gzw-DZ31_poF7vkgMyQ4MDjqgY0FjRnpecdlJ5BxREOHQprYqWqXKzNfNUUddLJ9Ilkz9e2ln4y8g.jpg",
+    "https://cdn4.telesco.pe/file/negoJyYoOe-o7ydsuwLFkFoGgxhMTW3LIJNkvW-NBwUqEpVXCLw45gRpz43_nNYIf_BtuM8wf_OG9Va6uhE4_obS6OtJHx_LSKITAnHmWcnXH2_EexElq16p-HFIMEvVJDTkIvgFrPRI9SPee5xntAaTTrZFxE1KuQfBrERIbZx8UKWfALL2LAn6TfZVi2apf3gGxghTtYmWEcZ49KT6MkzdgiKvfpLdplp6qY5Aq3lFpu9lEGFoZGKAY4hlzsbRaUHS7LMK-MFBa55acct7MM0ddJr7_d6CsLsaJaRaIDdeVD9hwyARFHoNxnDEUaST6EzPtc0fEz6ZDcaMDMRszw.jpg"
+   ],
+   "date": "2026-11-19T09:27:13+00:00",
+   "url": "https://t.me/superznygky/5648",
+   "from": "",
+   "brand": "NordicTrack",
+   "model": "GX 5.0",
+   "pid": "81276",
+   "chips": [
+    "125 кг"
+   ],
+   "extra": [
+    "img/tg/req/52979.jpg",
+    "img/tg/req/52980.jpg",
+    "img/tg/req/52981.jpg",
+    "img/tg/req/52982.jpg",
+    "img/tg/req/52983.jpg"
    ]
   },
   {
@@ -21019,5 +20836,5 @@
    "chips": []
   }
  ],
- "updated": "2026-12-17T17:30:44+00:00"
+ "updated": "2026-12-17T18:07:48+00:00"
 }
