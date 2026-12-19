@@ -586,10 +586,15 @@ mark{box-shadow:inset 0 -.42em #1a56f033}
 .card .off{top:10px;right:10px;padding:4px 10px;font-size:14px}
 .compact .ctitle{font-size:14.5px}
 @media(max-width:479px){.card .sticker{font-size:19px}.card .sticker .cur{font-size:12.5px}.card .prow{margin-right:50px}.tocart{width:40px;height:40px;right:12px;top:calc((100cqw - 12px)*1.25 - 12px)}}
+/* ===== Ефектна зміна мови: літери перебираються, блоки «складаються» ===== */
+html.langfx .page{opacity:0}
+@keyframes fxin{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fxout{to{opacity:0;transform:translateY(-14px) scale(.98);filter:blur(6px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
      кліки на месенджери — як події «click-telegram» / «click-viber». -->
+<script>/* Ефектна зміна мови: поки сторінка «складається», ховаємо її */try{if(sessionStorage.getItem('langfx'))document.documentElement.classList.add('langfx')}catch(e){}</script>
 <script>window.goatcounter = {path: () => '/'};</script>
 <script data-goatcounter="https://techika-catalog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>/* Google Ads: конверсія «людина натиснула Telegram або Viber» (кнопки з data-track="click-telegram|click-viber" і замовлення з кошика).
@@ -1689,6 +1694,69 @@ function promo() {
   if (SHOP.code) return slidesHTML([`<button type="button" class="bfs red" data-cat="sale"><span class="big" aria-hidden="true">${esc(big)}</span><span><span class="up">Розпродаж</span><b>${esc(SHOP.promo || 'Розпродаж техніки')}</b><small>${esc(SHOP.promoNote || `${goods(sale.length)} зі знижкою до −${top}%. Кількість обмежена`)}</small></span></button>`, codeSlide()], 'Акції');
   return `<button type="button" class="promo" data-cat="sale"><span class="big" aria-hidden="true">${esc(big)}</span><span><b>${esc(SHOP.promo || 'Розпродаж техніки')}</b><small>${esc(SHOP.promoNote || `${goods(sale.length)} зі знижкою до −${top}%. Кількість обмежена`)}</small></span><span class="go">Дивитися →</span></button>`;
 }
+// Ефектна зміна мови: при кліку на UA/RU літери на екрані перетворюються на «шум» і сторінка розсипається,
+// а нова мова «складається»: блоки по черзі виїжджають знизу, а літери перебираються, поки не стануть потрібним текстом.
+const FXCH = 'АБВГДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯабвгдеєжзиіїйклмнопрстуфхцчшщюяABCDEFGHKMNPRSTXYZ0123456789';
+const FXOFF = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fxRnd = () => FXCH[Math.random() * FXCH.length | 0];
+const fxSeen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+function fxText() {
+  const w = document.createTreeWalker(document.querySelector('.page'), NodeFilter.SHOW_TEXT, {acceptNode: n => {
+    const el = n.parentElement;
+    return n.nodeValue.trim() && el && !el.closest('script,style,svg,.vh,select,[hidden]') && fxSeen(el) ? 1 : 2;
+  }});
+  const a = []; while (w.nextNode()) a.push(w.currentNode); return a;
+}
+function fxBlocks() {
+  return [...document.querySelectorAll('.nyrib,.logolink,.shop,.hright>*,.search,.cats>*,.bfslides,.tiles li,.shelf>*:not(ul),.shelf li,.toolbar,#list .grid>li,.allbtn')]
+    .filter(fxSeen).map(el => [el, el.getBoundingClientRect()]).sort((a, b) => (a[1].top - b[1].top) || (a[1].left - b[1].left)).map(x => x[0]);
+}
+// out=true: текст → шум; out=false: шум → текст (рядки нижче починають трохи пізніше).
+function fxScramble(nodes, dur, out) {
+  const items = nodes.map(n => ({n, t: n.nodeValue, d: out ? 0 : Math.min(Math.max(n.parentElement.getBoundingClientRect().top, 0) / innerHeight, 1) * dur * .4}));
+  const t0 = performance.now();
+  return new Promise(res => {
+    const step = now => {
+      let left = false;
+      for (const it of items) {
+        const p = Math.max(0, Math.min(1, (now - t0 - it.d) / (dur * .6))), k = Math.floor(p * it.t.length);
+        if (p < 1) left = true;
+        let s = '';
+        for (let i = 0; i < it.t.length; i++) { const c = it.t[i]; s += /\s/.test(c) ? c : (out ? (i < k ? fxRnd() : c) : (i < k ? c : fxRnd())); }
+        it.n.nodeValue = s;
+      }
+      if (left) requestAnimationFrame(step); else { if (!out) items.forEach(it => it.n.nodeValue = it.t); res(); }
+    };
+    requestAnimationFrame(step);
+  });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[data-lang]');
+  if (!a || FXOFF || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  try { sessionStorage.setItem('langfx', '1'); } catch {}
+  document.querySelectorAll('.langdd[open]').forEach(d => d.open = false);
+  const text = fxText();
+  fxBlocks().reverse().forEach((el, i) => el.style.animation = `fxout .35s ease-in ${Math.min(i * 12, 220)}ms both`);
+  fxScramble(text, 420, true);
+  setTimeout(() => location.href = a.href, 560);
+});
+(function fxIn() {
+  if (!document.documentElement.classList.contains('langfx')) return;
+  try { sessionStorage.removeItem('langfx'); } catch {}
+  const t0 = Date.now();
+  const go = () => {
+    if (!document.querySelector('#list')?.children.length && Date.now() - t0 < 2500) return setTimeout(go, 50);
+    if (FXOFF) return document.documentElement.classList.remove('langfx');
+    const blocks = fxBlocks();
+    blocks.forEach((el, i) => el.style.animation = `fxin .7s cubic-bezier(.2,.8,.2,1) ${Math.min(i * 45, 900)}ms both`);
+    const text = fxText();
+    document.documentElement.classList.remove('langfx');
+    fxScramble(text, 1400, false);
+    setTimeout(() => blocks.forEach(el => el.style.animation = ''), 2000);
+  };
+  go();
+})();
 // Вибір мови в шапці: закрити список кліком поза ним.
 document.addEventListener('click', e => document.querySelectorAll('.langdd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 // Новорічне оформлення: чи діє зараз (або ?ny=1 / ?ny=0), гірлянда, сніг, шапка на лого.
