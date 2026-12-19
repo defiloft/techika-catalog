@@ -175,29 +175,6 @@
    "private": true
   },
   {
-   "title": "ID112393",
-   "text": "ID112393\nЦіна 7999 грн \nLiebherr CU 3503\nКрапельна система охолодження \nВисота 182 см\nШирина 60 см \nГлибина 62 см\n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
-   "price": 7999,
-   "brand": "Liebherr",
-   "model": "CU 3503",
-   "pid": "112393",
-   "chips": [
-    "Крапельна",
-    "182×60×62 см"
-   ],
-   "images": [
-    "img/tg/1662490463/28818.jpg",
-    "img/tg/1662490463/28819.jpg"
-   ],
-   "id": "holodylnyky_ta_morozylni_kamery/c1662490463_28818",
-   "channel": "holodylnyky_ta_morozylni_kamery",
-   "chat": 1662490463,
-   "date": "2026-12-19T13:23:02+00:00",
-   "url": "https://t.me/c/1662490463/28818",
-   "from": "",
-   "private": true
-  },
-  {
    "title": "ID107834",
    "text": "ID107834\nЦіна 6999 грн \nGorenje \nГриль є\nКонвекція є\nВисота 85 см \nШирина 50 см\nГлибина 60 см \n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
    "price": 6999,
@@ -509,8 +486,8 @@
     "img/tg/1676787863/18511.jpg",
     "img/tg/1676787863/18512.jpg"
    ],
-   "id": "superznygky/c1676787863_18511",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18511",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-19T09:57:22+00:00",
    "url": "https://t.me/c/1676787863/18511",
@@ -626,35 +603,11 @@
     "img/tg/1676787863/18509.jpg",
     "img/tg/1676787863/18510.jpg"
    ],
-   "id": "superznygky/c1676787863_18509",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18509",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-19T08:55:45+00:00",
    "url": "https://t.me/c/1676787863/18509",
-   "from": "",
-   "private": true
-  },
-  {
-   "title": "ID107216",
-   "text": "ID107216\nЦіна 9499 грн \nElectrolux EW6S3R26SI\n6 кг завантаження \n1200 обертів \nВисота 85 см \nШирина 60 см \nГлибина 40 см\n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
-   "price": 9499,
-   "brand": "Electrolux",
-   "model": "EW6S3R26SI",
-   "pid": "107216",
-   "chips": [
-    "85×60×40 см",
-    "6 кг",
-    "1200 об"
-   ],
-   "images": [
-    "img/tg/1572068527/14018.jpg",
-    "img/tg/1572068527/14019.jpg"
-   ],
-   "id": "pralni_sushylni_mashyny/c1572068527_14018",
-   "channel": "pralni_sushylni_mashyny",
-   "chat": 1572068527,
-   "date": "2026-12-19T08:39:59+00:00",
-   "url": "https://t.me/c/1572068527/14018",
    "from": "",
    "private": true
   },
@@ -695,8 +648,8 @@
     "img/tg/1676787863/18507.jpg",
     "img/tg/1676787863/18508.jpg"
    ],
-   "id": "superznygky/c1676787863_18507",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18507",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-18T15:21:06+00:00",
    "url": "https://t.me/c/1676787863/18507",
@@ -881,8 +834,8 @@
     "img/tg/1676787863/18505.jpg",
     "img/tg/1676787863/18506.jpg"
    ],
-   "id": "superznygky/c1676787863_18505",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18505",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-18T10:59:25+00:00",
    "url": "https://t.me/c/1676787863/18505",
@@ -903,8 +856,8 @@
     "img/tg/1676787863/18503.jpg",
     "img/tg/1676787863/18504.jpg"
    ],
-   "id": "superznygky/c1676787863_18503",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18503",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-18T10:56:04+00:00",
    "url": "https://t.me/c/1676787863/18503",
@@ -1016,8 +969,8 @@
     "img/tg/1676787863/18501.jpg",
     "img/tg/1676787863/18502.jpg"
    ],
-   "id": "superznygky/c1676787863_18501",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18501",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-18T09:34:43+00:00",
    "url": "https://t.me/c/1676787863/18501",
@@ -1130,8 +1083,8 @@
     "img/tg/1676787863/18499.jpg",
     "img/tg/1676787863/18500.jpg"
    ],
-   "id": "superznygky/c1676787863_18499",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18499",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-18T07:50:11+00:00",
    "url": "https://t.me/c/1676787863/18499",
@@ -1376,8 +1329,8 @@
     "img/tg/1676787863/18493.jpg",
     "img/tg/1676787863/18494.jpg"
    ],
-   "id": "superznygky/c1676787863_18493",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18493",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-17T09:01:52+00:00",
    "url": "https://t.me/c/1676787863/18493",
@@ -1399,8 +1352,8 @@
     "img/tg/1676787863/18491.jpg",
     "img/tg/1676787863/18492.jpg"
    ],
-   "id": "superznygky/c1676787863_18491",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18491",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-17T08:48:11+00:00",
    "url": "https://t.me/c/1676787863/18491",
@@ -1441,8 +1394,8 @@
     "img/tg/1676787863/18488.jpg",
     "img/tg/1676787863/18489.jpg"
    ],
-   "id": "superznygky/c1676787863_18488",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18488",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-16T15:21:04+00:00",
    "url": "https://t.me/c/1676787863/18488",
@@ -1530,8 +1483,8 @@
     "img/tg/1676787863/18486.jpg",
     "img/tg/1676787863/18487.jpg"
    ],
-   "id": "superznygky/c1676787863_18486",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18486",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-16T13:40:55+00:00",
    "url": "https://t.me/c/1676787863/18486",
@@ -1672,8 +1625,8 @@
     "img/tg/1676787863/18484.jpg",
     "img/tg/1676787863/18485.jpg"
    ],
-   "id": "superznygky/c1676787863_18484",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18484",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-15T15:48:26+00:00",
    "url": "https://t.me/c/1676787863/18484",
@@ -1813,8 +1766,8 @@
     "img/tg/1676787863/18482.jpg",
     "img/tg/1676787863/18483.jpg"
    ],
-   "id": "superznygky/c1676787863_18482",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18482",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-15T09:44:24+00:00",
    "url": "https://t.me/c/1676787863/18482",
@@ -1836,8 +1789,8 @@
     "img/tg/1676787863/18480.jpg",
     "img/tg/1676787863/18481.jpg"
    ],
-   "id": "superznygky/c1676787863_18480",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18480",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-15T09:26:18+00:00",
    "url": "https://t.me/c/1676787863/18480",
@@ -1904,8 +1857,8 @@
     "img/tg/1676787863/18476.jpg",
     "img/tg/1676787863/18477.jpg"
    ],
-   "id": "superznygky/c1676787863_18476",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18476",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-14T14:36:52+00:00",
    "url": "https://t.me/c/1676787863/18476",
@@ -1927,8 +1880,8 @@
     "img/tg/1676787863/18472.jpg",
     "img/tg/1676787863/18473.jpg"
    ],
-   "id": "superznygky/c1676787863_18472",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18472",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-14T14:24:05+00:00",
    "url": "https://t.me/c/1676787863/18472",
@@ -1949,8 +1902,8 @@
     "img/tg/1676787863/18470.jpg",
     "img/tg/1676787863/18471.jpg"
    ],
-   "id": "superznygky/c1676787863_18470",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18470",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-14T14:18:56+00:00",
    "url": "https://t.me/c/1676787863/18470",
@@ -2013,8 +1966,8 @@
     "img/tg/1676787863/18468.jpg",
     "img/tg/1676787863/18469.jpg"
    ],
-   "id": "superznygky/c1676787863_18468",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18468",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-14T11:58:39+00:00",
    "url": "https://t.me/c/1676787863/18468",
@@ -2153,8 +2106,8 @@
     "img/tg/1676787863/18464.jpg",
     "img/tg/1676787863/18465.jpg"
    ],
-   "id": "superznygky/c1676787863_18464",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18464",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-14T09:05:00+00:00",
    "url": "https://t.me/c/1676787863/18464",
@@ -3137,8 +3090,8 @@
     "img/tg/1676787863/18458.jpg",
     "img/tg/1676787863/18459.jpg"
    ],
-   "id": "superznygky/c1676787863_18458",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18458",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-11T13:02:02+00:00",
    "url": "https://t.me/c/1676787863/18458",
@@ -3972,8 +3925,8 @@
    "text": "ID105794\nЦіна 9999 грн\nSmeg STA6143\nДо 15 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 58 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/WPWhT6vJzcTBT2zKujo9aWhmlJLsWifGrH36-bqERokiNiFQxRVwmB83tzryHLWgyRBrPJKfqDjV0TFNT-KQAqknSu_4GX3FUVkuGxbm-tQhn0sQk8t4VXQk4064jSe8QubHeDBiWyY8SVbyX_vD-Qf6Gg2v7Tsdgd0N1rPivt3Ph9nkxFuojXeHz7CyUfa-NdFxxm_qTy4uKegVpCDTdkHTrpVFSvwsNHX_oC4DXPl7bRBvoxim2g1GrTuGI2uHXAvVR-JcHNy-sv1ISUrSLO3M6Y-lUdUj5o0LHfvnYVCN4aZ6Jpd0fWv1T9LWVTaBg981H7pVJ3YmzUycw7qoCw.jpg",
-    "https://cdn4.telesco.pe/file/PxxrMymgo4J1A8HbGL4qUaTny-T0eXTx4KxiOYkvfDtrPoqj5i2-3V3VUldjsWXRDIyNwP0VAzt70B7CvWT8v01XpNC2Ww9Gwa3M-WNRR_8qoHpL-vkm77DhBPvcx5zlxppwhqlSLAukYQ-QPGJRb9KwugtwflQgTqkI_OvHnyhy6f09G6Nar3FdQyUgcf0yi9-TTfzpRjuqWuqlLyuHnW4IO0m_sGE1bfuNFSpARFF4SvRgrxz5URvQdfgkFCNIln3UNbUD-COYrxyXLB21JRHFE9eLZUNxR6Esazb_vseW6UX_7of78_pgUKJXyVqLI3P6vMj-pwgHgvcfbpvOQQ.jpg"
+    "https://cdn4.telesco.pe/file/vxtrOPlXBLRiEJwVom0YLKFGRPbQ4n51Ay9kZN9pH1EzmKmviAjcAYYAEIxZ46lqJi230m_1bN3-2CJuSquWrG6tawLDmRKbdWSJKtywTAmgVDAPw3FeAPXELmiSTHZVufruMUR0778C5HF1mWBXIoEQ_7tBMoYwb9OIPzq09kz-1yd0f2xb4X0SZNGVLQ9Kak1l0b-LQdW_GLZ3pS9tFYg32gyoA7Yoh8zh-1n-eMqW_WTdWUlV5hul2Xufv2wCAYvobBKAuIXvuLs0fK3TqteQq_ZZC7hiMRjl4Vd2izUZL5Qd-BmYCTVaGhXRuU8JpzkSJ7IWTZ_aRq6upm8IQw.jpg",
+    "https://cdn4.telesco.pe/file/rLYa06hcg7G0U9kangOcpZ6BAYDVKW6jW_LT4cD0PbQCFJacdnuEoqzCbhOmKxmoud3V4XJP8k-LTjQR0p0x8drtfFdVciMcXXY5ouf2we1Cx1TCoRVblGtGkXk36SfSgMQR24Wym9H5KZXqdfSwKNMU2rUf5UQqvuebWdvrPRpMZ6bTnPOtmUmIdpw0p39ELe4EpxmAiv4TYl6B8d4JXoEgs-whJgNDbiVRoGfMuu0MUcwihm8iFn4zoA-rGKZozmjpHmIdig_nP8nvFbbnQLvvIVpEoCcKk0DR6ZauMM9gscjR8qDX9m4EhjfHdBS5ad_jNR-RIO5Xe26NKWWb3w.jpg"
    ],
    "date": "2026-12-11T09:28:06+00:00",
    "url": "https://t.me/posudomyini_mashyny/4353",
@@ -5053,8 +5006,8 @@
     "img/tg/1676787863/18448.jpg",
     "img/tg/1676787863/18449.jpg"
    ],
-   "id": "superznygky/c1676787863_18448",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18448",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-08T12:48:40+00:00",
    "url": "https://t.me/c/1676787863/18448",
@@ -5177,8 +5130,8 @@
     "img/tg/1676787863/18446.jpg",
     "img/tg/1676787863/18447.jpg"
    ],
-   "id": "superznygky/c1676787863_18446",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18446",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-08T09:09:20+00:00",
    "url": "https://t.me/c/1676787863/18446",
@@ -5545,8 +5498,8 @@
     "img/tg/1676787863/18440.jpg",
     "img/tg/1676787863/18441.jpg"
    ],
-   "id": "superznygky/c1676787863_18440",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18440",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-06T14:35:35+00:00",
    "url": "https://t.me/c/1676787863/18440",
@@ -5744,8 +5697,8 @@
    "text": "ID107548\nЦіна 9499 грн\nInterline\nDWI 605 L\nДо 16 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 60 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 9499,
    "images": [
-    "https://cdn4.telesco.pe/file/rEoR9Wt0ImZhd_Mu6vUucmdWoIB3J0kwLWWrmZ5T-4Ybf9e9TK7-KkOY3CFALqLD49fRYpyFUhtIdTU5kGq8YSkOzvCL8OM-VNQfx4RmPSy3ZPmLo2QQo3d0JszFW-90EUKaPh-FvE6XzUE7zmHHHla7x81OlotP2rDEc9dbBeygmbkec2ujfhO988x6KvGapLV7voGRAp87LByp3g1ZZ-ZoKocN8Gc5YbZpkUQKBWRe--DC35TpVZSvr6zDqrgxSf6Yh0lvzcYsmo9mAn7KLw54j9cxdn6eDV6nj9ALlVcZnoYrcHh1wEPaHDqguQhMHAGPPYoYWcFmZflQ0rcriQ.jpg",
-    "https://cdn4.telesco.pe/file/ey1hu2BBL8wJ6hOz2y4i6zRN8NVhHS4DTzSfhGHa-kmNCrbojPXhLtkErgVrmiK_Rj3-9l3p_bh3rspQ7wssA2hTKpGYwS_rray0G2U2oVLUw4qBJIJm7LoyyK0oOf9DIa6jLyxjbFPM1Sa0J6ykYgeIndvCZQ1UeJ2eWK-7vODHwdhVMLAv1TI87jU9Ad614VK3L1NiwUO_vJGhJEyjbOadjyY1FwBbxUqHjTuAMlQaM5hHkYSSPY-uHeF8c6hIEUqt9nE-tWLks92pA-AxC5w8zXSMU1raXLZFbvEX0Rng-WvPO_noENGLTPFbq7oUrVdDyxlwDzx4edkyvYB_KQ.jpg"
+    "https://cdn4.telesco.pe/file/aGnWF22U-Zrp6C-NJfv0Dx9PIJcfr3ef3a88ar27zSEMX0A25SdHkQtVVYpaMzp3u7wRnttKEh58y2GisiMTREIYeHERttaJPjsQnRfEXVZqOI-o6ASzw_zYg3yBA6n6fl8o2pKDRbaXUpkJUOkIfhn8psTGZeVpNgxirBfVir4-jkW6he1N90ORrAK5W_8FmUI01db8tOZCaZrAYjodKlx9A81JWVtM8AJZSYbyQoh36nPrxJgeSmYtz1Brwquv8vibuXacSR9kv9lrW6Yt0BEJXEpmc6zWnbTYQ5W9MnguB4brjK78-3fOlpuT12PXgMPkCRtgqkAOIUsXhcQaPA.jpg",
+    "https://cdn4.telesco.pe/file/A7W7Uy1Xgc0cq9NRALkhyrsB67Zn03zwSBHF91oeaipPFO5wHlt4rrsW8S6sgKjo20Be8ROs6JY3jOXRYjkGn2wNmNG10OSGvowh0Pot0Zw5ZprDxW-zRrfcH_hplCrz6aoWHyR6AJJ41XcPgaKCQ2duX3_-lS_01qeakvlwGjvukUxypj02ClGnb-kU73ltppGu4xIluYrI70KDRITAGGrXuo-ywLJ8omuMVOpGcWDG2UnNypHl4VZWLwI2r-uq7icFD8AHe-8L31dNpdI6TtCZgcSZKDun4pZ8wB-PNocWUREcnW3-i88iFSAQvC_v8aGLFY4bHEtc2tT6IAM14g.jpg"
    ],
    "date": "2026-12-06T09:42:19+00:00",
    "url": "https://t.me/posudomyini_mashyny/4349",
@@ -6044,8 +5997,8 @@
     "img/tg/1676787863/18436.jpg",
     "img/tg/1676787863/18437.jpg"
    ],
-   "id": "superznygky/c1676787863_18436",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18436",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-05T10:42:58+00:00",
    "url": "https://t.me/c/1676787863/18436",
@@ -9169,8 +9122,8 @@
     "img/tg/1676787863/18430.jpg",
     "img/tg/1676787863/18431.jpg"
    ],
-   "id": "superznygky/c1676787863_18430",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18430",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T14:37:10+00:00",
    "url": "https://t.me/c/1676787863/18430",
@@ -9200,8 +9153,8 @@
     "img/tg/1676787863/18428.jpg",
     "img/tg/1676787863/18429.jpg"
    ],
-   "id": "superznygky/c1676787863_18428",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18428",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T14:37:10+00:00",
    "url": "https://t.me/c/1676787863/18428",
@@ -9231,8 +9184,8 @@
     "img/tg/1676787863/18426.jpg",
     "img/tg/1676787863/18427.jpg"
    ],
-   "id": "superznygky/c1676787863_18426",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18426",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T14:37:10+00:00",
    "url": "https://t.me/c/1676787863/18426",
@@ -9261,8 +9214,8 @@
     "img/tg/1676787863/18424.jpg",
     "img/tg/1676787863/18425.jpg"
    ],
-   "id": "superznygky/c1676787863_18424",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18424",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T14:37:10+00:00",
    "url": "https://t.me/c/1676787863/18424",
@@ -9445,8 +9398,8 @@
     "img/tg/1676787863/18422.jpg",
     "img/tg/1676787863/18423.jpg"
    ],
-   "id": "superznygky/c1676787863_18422",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18422",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T10:31:50+00:00",
    "url": "https://t.me/c/1676787863/18422",
@@ -9506,8 +9459,8 @@
     "img/tg/1676787863/18418.jpg",
     "img/tg/1676787863/18419.jpg"
    ],
-   "id": "superznygky/c1676787863_18418",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18418",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T09:40:36+00:00",
    "url": "https://t.me/c/1676787863/18418",
@@ -9537,8 +9490,8 @@
     "img/tg/1676787863/18416.jpg",
     "img/tg/1676787863/18417.jpg"
    ],
-   "id": "superznygky/c1676787863_18416",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18416",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-04T08:50:31+00:00",
    "url": "https://t.me/c/1676787863/18416",
@@ -9560,8 +9513,8 @@
    "text": "ID109164\nЦіна 9999 грн\nFabiano \nFBDW6614\nДо 16 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 60 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/hRdNIlkiRr4PgsOta-1KoX9NdqOjcb3zBHGgHohm1kFgt7_KgJvMKWYz3a2MW4pSIN3ZJLZDYX-bOy3Oqz3ek-0pnHXwEzHlBdmnIZG_53VTfpM7fzn8jjlAmniU1mXC90zNwgXUzsxfd7ijliEULwuzaxeI7oxwAKObuyRXCbfBtqzqusj7hSyIwSxm2g8CEdt-sbw10l3QFsT0-IgR84VHdJQ_gq9INegY8yIERN1L2_N5pewsOyVDpF6iowdNel7IURSFGrh911NTYV7_v-OeLjvENcUywad_tlhl49UEzwEMkr0HmvFlOWNWyo2j8m7JGdRJXOWcUxEfaJE6uA.jpg",
-    "https://cdn4.telesco.pe/file/AVdE82BNAuldDCFM9Nn75kz85uoIHpNVEc1oIOnCtvjnHDK5JZo_V3GBm3azGB6GbmczA_MSYuxWFabdkPtqehubq-hpn99s9zKtkLU-epYkcAfo-BUEQvkRNtlFbe4PZoCY75A2WAfFXK9-9K3AF-BuNoERczTBaR3sGl5Xj_ZX8Od_UU2lyoT7qPYXecGMvgU3jiYBQ6fZH7_Snzk5utpifEssLZn8uDidgHdcYVZsfcGuJYvwhfgJ1cW4b3cooLz6r5zfaXte-mTofMjAWmHbqeLLTJas8jewAj6HkGLjuppgcKHoSXU_g9Z-e1hElBGxFhYPNx3SmhnsselXug.jpg"
+    "https://cdn4.telesco.pe/file/WJcyKpiWYMWu4XRnDaNvz3zyScCoyGGg_xY8eWbVJBNXy-5FcLPliSJIWi-lo-giwOsg-IJANWCC-0OtPGDz_BOXP0IYLeTfMH_lPu6N11A9VzdPaYwMSyv31nNBIqh0OlrlaxE-9zbguv-tVU87ErpFRV1MkQp7El6AbZnXnPu9CFn_CXdayzqA4xKkFziwoijHbP9X_N3WVed4sHwkcDrSavldOv6JaxLZO1wRaPcDkr5FiypKmtwUlJX7DFZ_WdGnx4mIcc4IVN6K58BwZp9Ok31yhJ3Hu-KPBOIb8WZXs5ehq-znlWBhFvt2UwV0N-Q3As8cpTHZz-UfW6CVSQ.jpg",
+    "https://cdn4.telesco.pe/file/I8DjrRws_eRukLa545-QMncfTtasCp6Yn1ALVoueH1z1GakpfSRBkS5XYz5O6nW2HNrfYBkju79x_5ptfGCnHNdQ-CnuqMAdBy1u1EbkX9dV51vwx_e2w0B4puwvzR48Zx1WFDww6lXNZ6tDJGSg7m6eIiL_a3B6J_Xz7HsvkvCyNT3bRn3roZHV9vlbzOa12H-jsxu1x8Z6GSzMuToLziIAamr3PM6wzbcX8YooeAOtue3unhho0Dr1xEGDm1Jv027gYygi_neGEClZQUzo9KoTjlP9dxhHRiozx9prvlUcR9xQ2GvECb_sY0x7FJ-umYsM0sl2Gg5n5Zs5RQYIKw.jpg"
    ],
    "date": "2026-12-04T08:44:07+00:00",
    "url": "https://t.me/posudomyini_mashyny/4347",
@@ -9596,8 +9549,8 @@
     "img/tg/1676787863/18412.jpg",
     "img/tg/1676787863/18413.jpg"
    ],
-   "id": "superznygky/c1676787863_18412",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18412",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-03T15:20:48+00:00",
    "url": "https://t.me/c/1676787863/18412",
@@ -9764,8 +9717,8 @@
     "img/tg/1676787863/18410.jpg",
     "img/tg/1676787863/18411.jpg"
    ],
-   "id": "superznygky/c1676787863_18410",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18410",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-03T10:46:00+00:00",
    "url": "https://t.me/c/1676787863/18410",
@@ -9914,8 +9867,8 @@
     "img/tg/1676787863/18404.jpg",
     "img/tg/1676787863/18405.jpg"
    ],
-   "id": "superznygky/c1676787863_18404",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18404",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-02T12:24:56+00:00",
    "url": "https://t.me/c/1676787863/18404",
@@ -9944,8 +9897,8 @@
     "img/tg/1676787863/18402.jpg",
     "img/tg/1676787863/18403.jpg"
    ],
-   "id": "superznygky/c1676787863_18402",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18402",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-02T12:04:51+00:00",
    "url": "https://t.me/c/1676787863/18402",
@@ -10519,8 +10472,8 @@
     "img/tg/1676787863/18398.jpg",
     "img/tg/1676787863/18399.jpg"
    ],
-   "id": "superznygky/c1676787863_18398",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18398",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-02T09:55:26+00:00",
    "url": "https://t.me/c/1676787863/18398",
@@ -10573,8 +10526,8 @@
     "img/tg/1676787863/18396.jpg",
     "img/tg/1676787863/18397.jpg"
    ],
-   "id": "superznygky/c1676787863_18396",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18396",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-02T09:30:22+00:00",
    "url": "https://t.me/c/1676787863/18396",
@@ -11366,8 +11319,8 @@
     "img/tg/1676787863/18394.jpg",
     "img/tg/1676787863/18395.jpg"
    ],
-   "id": "superznygky/c1676787863_18394",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18394",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-12-01T14:20:56+00:00",
    "url": "https://t.me/c/1676787863/18394",
@@ -12168,8 +12121,8 @@
     "img/tg/1676787863/18392.jpg",
     "img/tg/1676787863/18393.jpg"
    ],
-   "id": "superznygky/c1676787863_18392",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18392",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-30T15:34:49+00:00",
    "url": "https://t.me/c/1676787863/18392",
@@ -12383,8 +12336,8 @@
     "img/tg/1676787863/18388.jpg",
     "img/tg/1676787863/18389.jpg"
    ],
-   "id": "superznygky/c1676787863_18388",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18388",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-30T11:22:36+00:00",
    "url": "https://t.me/c/1676787863/18388",
@@ -12914,8 +12867,8 @@
     "img/tg/1676787863/18382.jpg",
     "img/tg/1676787863/18383.jpg"
    ],
-   "id": "superznygky/c1676787863_18382",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18382",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-28T15:18:02+00:00",
    "url": "https://t.me/c/1676787863/18382",
@@ -12959,8 +12912,8 @@
    "text": "ID110411\nЦіна 8800 грн\nWhirlpool WIC3C33PFE\nДо 15 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 60 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 8800,
    "images": [
-    "https://cdn4.telesco.pe/file/u_XekihFbEvKTNDza0HANmoz2kd0m_ta57-aUZ7YL_96ifTvK3v3LkEgCccx7WROgvsWqFpPBMAz-SzCmLpen3sNrBLqt70-MK6hqMhO07R_xx2rF_cgcSsNZJULvP_YmIRkwEuZ-gpPN0RQAA1bKbQva-7jyzS542kCTYqiy9WLTx2PbIBYvCP-hu0QciUPG7pesxF71CNNrwL60ruzuY2YtBaBpTztx2Tl6HkKTgSRdJgNqjKUS4SpcQmkT8iPxtbQfsQKVk4UUtJnTlprG2xggE6GHK-6T5B_VqUIZXbYMIR-GXhcCCPAXNApyAJezsP3FEz9HrdOXc08TjWMJg.jpg",
-    "https://cdn4.telesco.pe/file/Zp9hEt4uo7cJwXDHGGRwcfeUORphFjk8cpcI24MlE7UJBdnf9lyxqlGNvu_NIdujAIBAD-2TOM8wd-Ru5vwBjApSwXCFWhLwGJgwXc5d7Q39ivhDX4I6kV8bVYW3mCA7E5OGVFOcGkM4Xz0KyQv5xWKvtJprwefmT13w40OjQeHFljFyN8cp_PvgEMdscqcEt9FcfKD5QwpK9mmF2a3ORUzw0ubqP5H4XnWCx3LDN93jWca_uUCwzTHrAK_if3aea4Y0GYalY5U7nRJLvinGTG58-AjuxbGIgM7wXVxU-OxCevm25RgkVDtg_j-w9oLAr2QWeemXh0bHrI3QBx1PFw.jpg"
+    "https://cdn4.telesco.pe/file/qgHL3L4IgfH_EtiGp7ex8Ht40SUB9YkO_gxAZbeERIYFLFBlLunQuOlCancI9fhuYSmJeUAifCfg1jnuaNYu_Wh_2ty13VByWNT1AE9RbMV3nBw_tdlbED7tUIERpa04p8TqSEk4UZHrleQi6Ek4q1_Q9bBeLZI6dhzW9vogfq1NB2c8CovFo4TEnN1hPi2FSnltcIhc3bUlsWRrevL_6_vNa7dPVd8JIR5ANciOhgkPK6G6dp9Ky76nYrdmbQnYnSQx5jZiT7X7CM6fxg4FqEPADpzShS6rKVmgvwNtms9-bpnAGQ6_1V_7jAchABe5Q_v1r4WnzHCA9gJ51oGf0Q.jpg",
+    "https://cdn4.telesco.pe/file/i4iFXLXuVajwm7KjN2usGcE8SgYtp1--Ag1sV1rvmqnMgYmVuoiI2_ppSszppOOIEFCJ9ouBLEP5TUbnJhFMUAJbNLQJHQTInFst-rHGC0CRUQMRF55qGwGrvnOa7bcs82AWG5l1IXqADvFm-tjLxDSccQ2vqOuNSGGGZ3BTbOYXKBIT22a9bGF9ipEuOJMWv6e9mq2wQt3ZY69ecQs7P-Xf6oLqlp_jo7E56Id25SxTj4yrli4lnZsmIt4CfiaeRAMLJ17CnqwoOzpOrWEn8PlLW8A1INAnEErZBDh51XYwMaDVXtyNL9ac9Aef0IgSsX7T9H5mTi2tPGfLs9papg.jpg"
    ],
    "date": "2026-11-28T15:15:01+00:00",
    "url": "https://t.me/posudomyini_mashyny/4343",
@@ -13368,8 +13321,8 @@
    "text": "Id110423\nЦіна 5499 грн\nCandy\nCDCP 8\nДо 6 комплектів \nВисота 59 см\nШирина 55 см\nГлибина 52 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 5499,
    "images": [
-    "https://cdn4.telesco.pe/file/BR7snL3SjvYyjMDsYiu1eH_xMvJvLTahWS5dga6XmIuhqv7JuD3LdkIuurEOUfNnTspvMJKwj-fzKzy33VuaJdvBNLg8-raEoQSfpc3RGOp6dabfN_SLNy5IyUE9RG07zr4iV7JRUKwoME-LcdwVEy9f6uVbFuLvR8JpqY8up4fK_rZAdk7Nbot-4da0nVitHXseLF-K1F3XYuXlqmOSFORlEkG5Kn0ko-_gURyX-Y9oNZXLtm1V-sE2slx7K3gsBSVnsdWZCXBo6KMHoYuBvc9jVH51VQJxNQSh97fbe493N7yIwfhZ0LIQgYMitAn3EbHqlTYD5sv0WHCC7F4LXA.jpg",
-    "https://cdn4.telesco.pe/file/qvp2ekmy7uaPerhmTrdXZ5jHjH-4EaLoh7pHc8OUfK3O3OG12v_RZu6iKMl7GX8eQOlULjlbuTT0GbProZ0gOVb26L1CUT_mjx0z44-d_76QJ-7IWq9isC9Blw5T_Z8vptIxA9cH57DV2AXZZ7TPmNp3xhGx-0scJDrVNM3PgyQyKA490qaEaAtfts-fN0MapTx1U-C9D1kH7LGPH5zg6aVvzS9OQyzQn5zf51h63ro-du0g6WCHzhhcK40g0WA-TU7JqRdxfS-FUf5w1HUE6biAqI2jDdejvj8YSPH-Rgp7Wydi0xRU9VEJAE3FbyrmTrkBxz1KPWJoFo0aZKPk-w.jpg"
+    "https://cdn4.telesco.pe/file/WvLm2Kp02NciSO36CnLmkn1xipy87UfsTaF4niAhTx5DwYow8eIOYY2AExBJhAiZ1olVZJGYsRajgWLeG3I9GxKKJUzIkq48fuDyvdCNmGht3Yh90Y6iqbGYRNPF030_62Ru3T-SdoYYI_BOXpJwE0yB1WqEYt9BjihAH7YG3Ul1J01BdgOhkYLv-ofA8YxWSFZad8HAUp5ocF7pcNx6_j96EvkBGdbIt7TA2-KCO1f_OpeOynG-3wrM9DEnSEAEQSxydCSWBDE2E-wY6Xf9Yieef6FVcNuR5RO3N98skujpHkf6CZj0OtoPYFwWeINZ94mDBV6R3wWtUoLwCNchHg.jpg",
+    "https://cdn4.telesco.pe/file/RoaHBcIBOtRa5GgIik86teFFLaQFTjXy6P17IIj1e9ngqmZZnKjbSK9YnvICrRye8GvG1xG7Rj0k3LmKIEptbvnaH78F5aL4eshzg4VMas8rw9uUW7lUkSRSskQXXkQO8s0gpwEkNWPue2yZjfx-GBOhlL9BNIsU701bz0JCqeJClScyjhNlNI3stD2lqeuBxLPrJqWfmpT381u89OFe2XOdmJHo7yIzOQsjibtpUVjRi_-jNQGj7sdErRji-1iPhQcs6SxLPlWyBHEGkrcCb4Yx9bEfILstG8J7aXPjV-1Tgz6KFWswGFa4iAnQbFd8qWBzhotJFsFjLTckLSr5og.jpg"
    ],
    "date": "2026-11-28T10:21:00+00:00",
    "url": "https://t.me/posudomyini_mashyny/4339",
@@ -13451,8 +13404,8 @@
    "text": "ID111132\nЦіна 8800 грн\nTeka DW8 41FI\nДо 12 комплектів \nВисота 83 см\nШирина 45 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8800,
    "images": [
-    "https://cdn4.telesco.pe/file/sWVDY-6xHS0PyYEIbMr8IMbuYxxxZU1BKVXaVPe1s40RmbsQ4FwST2r1e3dr8ju7iCTDAmeRmBRpuAyCWdND31yL2NizstEuU6vQiEbT8BgTWZUAWrquoPCzoLmpeV5oF-EARgCvfAjB3pXP5-SfraX-t3BtnyRJUOTmg0Eaj8Q1fcYPZwcRorZQVBAFNMb2aB888bePqKZMLGyrTV1BNrYjv49RCGw4igPtQi9GI806kGrJh3LgyTqHQftpdIK0cu5vgzXfjgECx2ItYGn94S3lPTswitGw8rOtDdKt8ZfvqR1L_lRB4cyK4JO9Ju2JfnABJywJlrnN31p1slGQOw.jpg",
-    "https://cdn4.telesco.pe/file/shsUEuhMskcD35-Wy25_62IkLd12Tscxcme4CGn8-zryT7LXFMm4H_AXnhDMfzLaceLCqmEhZye1TgAB1FKuaBIuCf4q4_75fl2e-eWcMwV81UzunxSl15ujTK0b05V5QOn9rvwy2KhuXhad5HEfw6sUCE4cUxomcpvPSNezw9gro2iEpvPHFDufGSGErXn6U-X11Un97mDgh2MLdtv4oGC3ClXH5MrEDHH4yDVREJW9Bn0KLqY_hbj8v6K_jeT2iO3t8S3wW3UnXdLTfchKcFyBbiQ8qYVBaDmkrfsp2P-7WcgLYKe5r0W7-eJtHayqg6LAXShWb5E0ht_duQ-ouQ.jpg"
+    "https://cdn4.telesco.pe/file/DpzmTpSRDXBr8ZVtGq-qBLv3E8XES6xYhusXaXFHsGW8WUTAZACBcmgi5vRjliNhC-YRejebXjThdC50tSkqkS5CzCUU0AHLEFKu2-9IyzdbybFHw-_EWSA1wXEA6OBDP4g6VcCOZAZwyOdhNRhPlvxfkUlUGLcA4FHJ4yhoJlV1p8TRBVKYlS4hlAuC1ViLhtZssxgVSbCLPRAA8pU0GqqAL0K5G6QFNrFPVf8N9YAzGU0UCOWfTm1qxOrn0JMOvhQX_1BZD6IfslqJfu-hcfm-TjMJNBxohTYQJQQrhrkcMeaC905cpvU0YfZ7DEWzoJsMLZ6nBCJt63jNtuPRSg.jpg",
+    "https://cdn4.telesco.pe/file/kFaXN19QZINWdNSJEWIUq4XGxrUDYLalAySZyuxy-pb_xTuMgnrDXe-B19KVJFzpt4DzAJY0KYYYF1sCmi7XaVzCl1hKvObESz-U51hvZomDL9-3ZvpPj0FwEGRwRGys-Nh0SHOhDB_mGxIpmvFf73VseMlL_ZLeUlMKVHVVqi1yP9EFAygqI4PnVRBuV-FSkdu64tshZIHE2yfWlDzOOam1eggM0EteUYQXbXExWlL0VT2Y-W9VgSvncnxpLNrYe_KdTJN-er1p0bEFoM-9U11NJ5BQ6aLFCB3v_Fa8FcUxZdcCRDoqcLHFB92P5sqmJEDmM8LqmZdN0tOq3d0NKg.jpg"
    ],
    "date": "2026-11-27T14:26:42+00:00",
    "url": "https://t.me/posudomyini_mashyny/4337",
@@ -13516,8 +13469,8 @@
     "img/tg/1676787863/18380.jpg",
     "img/tg/1676787863/18381.jpg"
    ],
-   "id": "superznygky/c1676787863_18380",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18380",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-27T11:54:49+00:00",
    "url": "https://t.me/c/1676787863/18380",
@@ -13640,8 +13593,8 @@
     "img/tg/1676787863/18378.jpg",
     "img/tg/1676787863/18379.jpg"
    ],
-   "id": "superznygky/c1676787863_18378",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18378",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-27T08:18:59+00:00",
    "url": "https://t.me/c/1676787863/18378",
@@ -13671,8 +13624,8 @@
     "img/tg/1676787863/18376.jpg",
     "img/tg/1676787863/18377.jpg"
    ],
-   "id": "superznygky/c1676787863_18376",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18376",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-27T07:41:35+00:00",
    "url": "https://t.me/c/1676787863/18376",
@@ -13732,8 +13685,8 @@
     "img/tg/1676787863/18372.jpg",
     "img/tg/1676787863/18373.jpg"
    ],
-   "id": "superznygky/c1676787863_18372",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18372",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-26T15:08:32+00:00",
    "url": "https://t.me/c/1676787863/18372",
@@ -13763,8 +13716,8 @@
     "img/tg/1676787863/18364.jpg",
     "img/tg/1676787863/18365.jpg"
    ],
-   "id": "superznygky/c1676787863_18364",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18364",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-26T12:42:20+00:00",
    "url": "https://t.me/c/1676787863/18364",
@@ -13823,8 +13776,8 @@
     "img/tg/1676787863/18362.jpg",
     "img/tg/1676787863/18363.jpg"
    ],
-   "id": "superznygky/c1676787863_18362",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18362",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-26T12:23:18+00:00",
    "url": "https://t.me/c/1676787863/18362",
@@ -13854,8 +13807,8 @@
     "img/tg/1676787863/18360.jpg",
     "img/tg/1676787863/18361.jpg"
    ],
-   "id": "superznygky/c1676787863_18360",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18360",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-26T12:16:54+00:00",
    "url": "https://t.me/c/1676787863/18360",
@@ -13916,8 +13869,8 @@
     "img/tg/1676787863/18358.jpg",
     "img/tg/1676787863/18359.jpg"
    ],
-   "id": "superznygky/c1676787863_18358",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18358",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-26T09:04:57+00:00",
    "url": "https://t.me/c/1676787863/18358",
@@ -14037,8 +13990,8 @@
     "img/tg/1676787863/18356.jpg",
     "img/tg/1676787863/18357.jpg"
    ],
-   "id": "superznygky/c1676787863_18356",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18356",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T20:06:04+00:00",
    "url": "https://t.me/c/1676787863/18356",
@@ -14068,8 +14021,8 @@
     "img/tg/1676787863/18354.jpg",
     "img/tg/1676787863/18355.jpg"
    ],
-   "id": "superznygky/c1676787863_18354",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18354",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:59:38+00:00",
    "url": "https://t.me/c/1676787863/18354",
@@ -14099,8 +14052,8 @@
     "img/tg/1676787863/18352.jpg",
     "img/tg/1676787863/18353.jpg"
    ],
-   "id": "superznygky/c1676787863_18352",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18352",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:58:24+00:00",
    "url": "https://t.me/c/1676787863/18352",
@@ -14158,8 +14111,8 @@
     "img/tg/1676787863/18350.jpg",
     "img/tg/1676787863/18351.jpg"
    ],
-   "id": "superznygky/c1676787863_18350",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18350",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:56:56+00:00",
    "url": "https://t.me/c/1676787863/18350",
@@ -14188,8 +14141,8 @@
     "img/tg/1676787863/18348.jpg",
     "img/tg/1676787863/18349.jpg"
    ],
-   "id": "superznygky/c1676787863_18348",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18348",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:52:09+00:00",
    "url": "https://t.me/c/1676787863/18348",
@@ -14248,8 +14201,8 @@
     "img/tg/1676787863/18346.jpg",
     "img/tg/1676787863/18347.jpg"
    ],
-   "id": "superznygky/c1676787863_18346",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18346",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:44:41+00:00",
    "url": "https://t.me/c/1676787863/18346",
@@ -14450,8 +14403,8 @@
     "img/tg/1676787863/18344.jpg",
     "img/tg/1676787863/18345.jpg"
    ],
-   "id": "superznygky/c1676787863_18344",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18344",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:35:46+00:00",
    "url": "https://t.me/c/1676787863/18344",
@@ -14523,8 +14476,8 @@
     "img/tg/1676787863/18340.jpg",
     "img/tg/1676787863/18341.jpg"
    ],
-   "id": "superznygky/c1676787863_18340",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18340",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:29:56+00:00",
    "url": "https://t.me/c/1676787863/18340",
@@ -14661,8 +14614,8 @@
     "img/tg/1676787863/18336.jpg",
     "img/tg/1676787863/18337.jpg"
    ],
-   "id": "superznygky/c1676787863_18336",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18336",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T19:00:16+00:00",
    "url": "https://t.me/c/1676787863/18336",
@@ -14803,8 +14756,8 @@
     "img/tg/1676787863/18334.jpg",
     "img/tg/1676787863/18335.jpg"
    ],
-   "id": "superznygky/c1676787863_18334",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18334",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T13:23:48+00:00",
    "url": "https://t.me/c/1676787863/18334",
@@ -14865,8 +14818,8 @@
     "img/tg/1676787863/18326.jpg",
     "img/tg/1676787863/18327.jpg"
    ],
-   "id": "superznygky/c1676787863_18326",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18326",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T10:56:46+00:00",
    "url": "https://t.me/c/1676787863/18326",
@@ -14968,8 +14921,8 @@
    "text": "ID110346\nЦіна 8999 грн\nGorenje GV63321\nДо 15 комплектів \nВисота 83 см\nШирина 60 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8999,
    "images": [
-    "https://cdn4.telesco.pe/file/v1PGulvAUjX5lqv1eGguVNpz_e2prmcQxwqfTUSAbK-PzD6XwM1vFhcINYYTcvke20JxHmBs4PZSlYyqd0dDxCxBorVqtU0DQBUiSBAG-68FgVHnSUp5-BEHL8VSvYBEGLA7DLbDVddkssY95BYGjjsJ3QXb8oL_Y6Fdc5jZ58C8YKMMLuhhRBaL98TgeLPf40e_jSw6SgLZ2hvV9mAc5a4vT-5TC5aIk8Dl4GkddqcvyvmbRcp-1ZjeyqyXjq9MeOIDgRqEdwUr3cM2GH0ta1-JiNI6GztXL4bRe5JrnEXrTAxUtgxoNb5j9KOTLOIkizc-SHirmoPx4f_OdzCuZw.jpg",
-    "https://cdn4.telesco.pe/file/PVOLZzBzH7F-6rc4NTeU8tj-Xyv0_tBUC8DlhdnYewcEHJrqg_3a3q9s390mWzRVj0KGK6z9BARPZRLFFZDT-Oy68wp9cHWBCK7WApNY0lwxtcS-c2nLMljqqKRppy10n-hBDcXptewCJEU7QQKZs6y2kvXxIw1qbbUdsr-VjuJqao_Lg2UuamOKl3EXOUx6L81hFrFsDsJn7tNJh8yDndGyv-qBIyiQMJJHN-Cmg6hACe4cEgo3SYlhRoQd854oaBz6-sHrmndvdG7egx76XamWiOw7yOB250r7vV3hj0zQynYc9h9Tu4ADmCzl_0LIcUU-27Ng8yp674a6pVut6w.jpg"
+    "https://cdn4.telesco.pe/file/O8oDAH3-yxHDKUsAuvvO9BGcxIVq4CObLFP1OhALRkBZ_FP5YBan5lcRvT-_SU7rEYzgjfj2nE-93KMrDjKlnzIsWgTuLGCq6H3UMpLLVMnz4tJ91qv2vxZaLPg1Hux1Z4KTwZ44sA_VZBH6oPdMPURKnchrNfj1JrKbJ8nOz9mhkwV1LWFfpB-f5SCrrLeEbIQIN2-j4ljBfD6qfjjzWs72iGgPeJpZofHtc927dbhoqv3YkLE869xBP-EZQyFd5EtqXYoDL9gwSMwJdf3_TvXTRdYDnXqPSMMOoXnvq3AGk0mVZI1kpUiY1TcGd5XPWEeCJf_07zcf3MqqCQ4ZSQ.jpg",
+    "https://cdn4.telesco.pe/file/ulna9gjp-kFzZ3PMmELKK807BgHzpdWT-xRKcy80wdQENuEdTl20k_XqmH4pySI1uQoiD3iov4NjbPzvKyjWWGPYUJ0TYT7nmtEvO4yDQ00DBQu3WEm0Q6ku23tiYBYj6CX0AabfYHvsl4a0m9DhHWWFCLaiO3bZ_grQh3ymySsyWwwrgMDt0XgXJLXfN80OygmxqH0ZLg09FOrFw3E3TkyZA3d8HUwYAnAH3gqr5Ld_9n-ewJ7n2we2U-NMixEjRoI91WZI-7lPSwxVlD11jjqPbK0dhH_F89JRzWVVrmPgMYxQyR2ivgRGBdIOxhxbEbzPRx0BmJ693efB_Mdf3w.jpg"
    ],
    "date": "2026-11-25T08:45:36+00:00",
    "url": "https://t.me/posudomyini_mashyny/4335",
@@ -15005,8 +14958,8 @@
     "img/tg/1676787863/18324.jpg",
     "img/tg/1676787863/18325.jpg"
    ],
-   "id": "superznygky/c1676787863_18324",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18324",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T08:37:12+00:00",
    "url": "https://t.me/c/1676787863/18324",
@@ -15036,8 +14989,8 @@
     "img/tg/1676787863/18322.jpg",
     "img/tg/1676787863/18323.jpg"
    ],
-   "id": "superznygky/c1676787863_18322",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18322",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-25T08:30:23+00:00",
    "url": "https://t.me/c/1676787863/18322",
@@ -15156,8 +15109,8 @@
     "img/tg/1676787863/18320.jpg",
     "img/tg/1676787863/18321.jpg"
    ],
-   "id": "superznygky/c1676787863_18320",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18320",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T12:30:54+00:00",
    "url": "https://t.me/c/1676787863/18320",
@@ -15287,8 +15240,8 @@
     "img/tg/1676787863/18312.jpg",
     "img/tg/1676787863/18313.jpg"
    ],
-   "id": "superznygky/c1676787863_18312",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18312",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T11:21:42+00:00",
    "url": "https://t.me/c/1676787863/18312",
@@ -15317,8 +15270,8 @@
     "img/tg/1676787863/18310.jpg",
     "img/tg/1676787863/18311.jpg"
    ],
-   "id": "superznygky/c1676787863_18310",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18310",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T11:19:53+00:00",
    "url": "https://t.me/c/1676787863/18310",
@@ -15401,8 +15354,8 @@
     "img/tg/1676787863/18304.jpg",
     "img/tg/1676787863/18305.jpg"
    ],
-   "id": "superznygky/c1676787863_18304",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18304",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T11:03:26+00:00",
    "url": "https://t.me/c/1676787863/18304",
@@ -15432,8 +15385,8 @@
     "img/tg/1676787863/18302.jpg",
     "img/tg/1676787863/18303.jpg"
    ],
-   "id": "superznygky/c1676787863_18302",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18302",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T11:01:56+00:00",
    "url": "https://t.me/c/1676787863/18302",
@@ -15462,8 +15415,8 @@
     "img/tg/1676787863/18300.jpg",
     "img/tg/1676787863/18301.jpg"
    ],
-   "id": "superznygky/c1676787863_18300",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18300",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T11:00:36+00:00",
    "url": "https://t.me/c/1676787863/18300",
@@ -15608,8 +15561,8 @@
     "img/tg/1676787863/18296.jpg",
     "img/tg/1676787863/18297.jpg"
    ],
-   "id": "superznygky/c1676787863_18296",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18296",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T10:55:40+00:00",
    "url": "https://t.me/c/1676787863/18296",
@@ -15681,8 +15634,8 @@
     "img/tg/1676787863/18292.jpg",
     "img/tg/1676787863/18293.jpg"
    ],
-   "id": "superznygky/c1676787863_18292",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18292",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T10:51:30+00:00",
    "url": "https://t.me/c/1676787863/18292",
@@ -15742,8 +15695,8 @@
     "img/tg/1676787863/18284.jpg",
     "img/tg/1676787863/18285.jpg"
    ],
-   "id": "superznygky/c1676787863_18284",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18284",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T09:13:46+00:00",
    "url": "https://t.me/c/1676787863/18284",
@@ -15803,8 +15756,8 @@
     "img/tg/1676787863/18280.jpg",
     "img/tg/1676787863/18281.jpg"
    ],
-   "id": "superznygky/c1676787863_18280",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18280",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T09:08:41+00:00",
    "url": "https://t.me/c/1676787863/18280",
@@ -15834,8 +15787,8 @@
     "img/tg/1676787863/18278.jpg",
     "img/tg/1676787863/18279.jpg"
    ],
-   "id": "superznygky/c1676787863_18278",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18278",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-24T08:49:46+00:00",
    "url": "https://t.me/c/1676787863/18278",
@@ -15865,8 +15818,8 @@
     "img/tg/1676787863/18268.jpg",
     "img/tg/1676787863/18269.jpg"
    ],
-   "id": "superznygky/c1676787863_18268",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18268",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:47:25+00:00",
    "url": "https://t.me/c/1676787863/18268",
@@ -15896,8 +15849,8 @@
     "img/tg/1676787863/18264.jpg",
     "img/tg/1676787863/18265.jpg"
    ],
-   "id": "superznygky/c1676787863_18264",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18264",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:45:20+00:00",
    "url": "https://t.me/c/1676787863/18264",
@@ -15926,8 +15879,8 @@
     "img/tg/1676787863/18262.jpg",
     "img/tg/1676787863/18263.jpg"
    ],
-   "id": "superznygky/c1676787863_18262",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18262",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:44:19+00:00",
    "url": "https://t.me/c/1676787863/18262",
@@ -16015,8 +15968,8 @@
     "img/tg/1676787863/18256.jpg",
     "img/tg/1676787863/18257.jpg"
    ],
-   "id": "superznygky/c1676787863_18256",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18256",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:35:17+00:00",
    "url": "https://t.me/c/1676787863/18256",
@@ -16046,8 +15999,8 @@
     "img/tg/1676787863/18254.jpg",
     "img/tg/1676787863/18255.jpg"
    ],
-   "id": "superznygky/c1676787863_18254",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18254",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:34:29+00:00",
    "url": "https://t.me/c/1676787863/18254",
@@ -16077,8 +16030,8 @@
     "img/tg/1676787863/18252.jpg",
     "img/tg/1676787863/18253.jpg"
    ],
-   "id": "superznygky/c1676787863_18252",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18252",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:33:28+00:00",
    "url": "https://t.me/c/1676787863/18252",
@@ -16141,8 +16094,8 @@
     "img/tg/1676787863/18234.jpg",
     "img/tg/1676787863/18235.jpg"
    ],
-   "id": "superznygky/c1676787863_18234",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18234",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:19:47+00:00",
    "url": "https://t.me/c/1676787863/18234",
@@ -16201,8 +16154,8 @@
     "img/tg/1676787863/18232.jpg",
     "img/tg/1676787863/18233.jpg"
    ],
-   "id": "superznygky/c1676787863_18232",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18232",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:18:27+00:00",
    "url": "https://t.me/c/1676787863/18232",
@@ -16232,8 +16185,8 @@
     "img/tg/1676787863/18230.jpg",
     "img/tg/1676787863/18231.jpg"
    ],
-   "id": "superznygky/c1676787863_18230",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18230",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:17:09+00:00",
    "url": "https://t.me/c/1676787863/18230",
@@ -16262,8 +16215,8 @@
     "img/tg/1676787863/18228.jpg",
     "img/tg/1676787863/18229.jpg"
    ],
-   "id": "superznygky/c1676787863_18228",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18228",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T15:16:24+00:00",
    "url": "https://t.me/c/1676787863/18228",
@@ -16292,8 +16245,8 @@
     "img/tg/1676787863/18224.jpg",
     "img/tg/1676787863/18225.jpg"
    ],
-   "id": "superznygky/c1676787863_18224",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18224",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T13:42:34+00:00",
    "url": "https://t.me/c/1676787863/18224",
@@ -16323,8 +16276,8 @@
     "img/tg/1676787863/18220.jpg",
     "img/tg/1676787863/18221.jpg"
    ],
-   "id": "superznygky/c1676787863_18220",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18220",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T13:36:52+00:00",
    "url": "https://t.me/c/1676787863/18220",
@@ -16354,8 +16307,8 @@
     "img/tg/1676787863/18216.jpg",
     "img/tg/1676787863/18217.jpg"
    ],
-   "id": "superznygky/c1676787863_18216",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18216",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-23T13:32:03+00:00",
    "url": "https://t.me/c/1676787863/18216",
@@ -16432,8 +16385,8 @@
    "text": "ID110274\nЦіна 8999 грн\nBosch SMV59T00EU\nДо 16 комплектів \nВисота 83 см\nШирина 60 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8999,
    "images": [
-    "https://cdn4.telesco.pe/file/IJqbSBISeIPi2ea-ijOZ_A-xfP7mEFP_hKVi8kvUoyfuZl6-k8o7nNxXOmlbt-RqzFJWnYmOEuTJ1HOrT9c5Rbjsnf0-Spddgz5awzlThGYVAyqvs9jNlknlgIYgoSnRM86JlilGqJPMUGOiagK6HgDz46hpmJM_iAHHJUcrPFdmWKs62AA9m5e995FkIXTB5BQ67fFrsZ4iPJpOr3jzmCVzxJOLDIb4PxtTuOIJbYIc9TUsPHjG-sZBxQcch3VUohrkNATl8HgnNxSrJNaIhLxy-w-LuDx_Scan7KiF8Sz_44qnbSh8NuoUo2bnGAr484OhVV1FDBVfCPY2a5rL1Q.jpg",
-    "https://cdn4.telesco.pe/file/M2vqT8IwzwwKzNLRqBZ1CEQP7qTlEBrD9mm6v3pcsQvK867I3hLyq4di-DInfS7jYhPtFRkXBxP2R9rbxh1sqlplYLC375evS0L2JeHJkf2LP37eseAHRkzbbpK8-O949jiid7cRFiBpCRRFvbrOGDv-EWXYP81W2YTok3tQQPY2wtYxUg8MCxdknVAPffwuc55pnjxlarSoM8ACyXywTDdxrxztwrpAGlDk6slrW7hZCWkFY4dL7Xo-uChYnjWebxoCKLTRZ_YCZDYzrZhG2xPdM8P6ZjKtpYErysmHOGH-iMVMNjsddMop8dbZKgWF03qygL2XY2Q761T7V_uHaw.jpg"
+    "https://cdn4.telesco.pe/file/qd7E8jlhwWCRpiTjORSpnbdxFX6wn_0khdYlIhPb7_vc7cpdaZbqLrqx2AUSs2Vrjj2daEQF0jgVcCik-8y9H0xdW7l-JmWYoG12bRmqgCBLFCUFJQ_UaKwDZTHwUj4FUiZHOfwyGTynjvgPsmfPRwlumEpfUDjOIN8AIrri57oGlmNwLqpflDvMAeJDyZEhfdv1_OSQq9b3Cy_tHROZdfM2lv7bCOJw-q0KAXxijdPXdl-HvX3co-b0d0v2YRZdi2oMWCHcMR0bP-Axolecoay_7IafoqJP12E345wJJ5Ya6N48QoJO2roI31o5-D-3zT49XCBrDT1h0UQSn2k-aQ.jpg",
+    "https://cdn4.telesco.pe/file/Roj2EF0Ovca9MgkOPw8PcfHEf8HQasKm-pKACR7t2dT7qYyhFbZ2ThJFjjpT17ArT5hsD4IJCA4jX5-mP3CrsX7OvcVxctnr2bRX1k61WFjEAxLQxEJ9WcCTO_dcD80PJBR6fbv-quWo6Z4bk8dkqThS1b8vDX7NDvFX1ADa2R4NkbQvchaIZBCCXPxPjWHgUGLzP-NN_NrwoOyxvxGv_G586vQPVfPDdwM_qcSLRkPyzoa96P5Pfywvs-otkWKfLEaV1WE8HuhjUqznJ-64bMaeq_5ZTxInKjQ_6pBBsJW7kRgx-58wKz4YV0rJKeJfWU7lrkpKGUZx6RcQ4_lasA.jpg"
    ],
    "date": "2026-11-23T11:42:03+00:00",
    "url": "https://t.me/posudomyini_mashyny/4333",
@@ -16461,8 +16414,8 @@
    "text": "ID110393\nЦіна 8999 грн\nCylinda DM 290 RF\nДо 14 комплектів \nВисота 86 см\nШирина 60 см\nГлибина 58  см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8999,
    "images": [
-    "https://cdn4.telesco.pe/file/OC7CI3b8BYa1VjJTZBqaJ4nXNfnBE_0l3F0UNDQNy8UdpYvxGbs8sbaUmF7m7RH4UMWdoiJtQztfBvMHKn1wTPX176dB2387aCmovDnpQwvAUpgeKouOPR5Rw6lT2jRUU84vqLpPshvFOYZRJpRIIeKanU15GLpRlbO6f17XURNgiptzh19yoOqVSyJItzonuHL5FbDmgl4m9juFiGCCujEvpvYBMY4AAeS-c-lx55W8KpiFkIIifEkHrtBkj6j8BCQqBd11lHdYQCOog5F-WhNRMlAANcFEi-Co1gNDelCQV1h_sD6t5rKs3_FYB1cD13BOFy-LGfvF8Bc8E1-bDw.jpg",
-    "https://cdn4.telesco.pe/file/KQuspdRzYGLm8ojkBPtgoFmLZLn07bqvD9q8li7QjBSZNePQaB2ADXA8QQuWuBhhYEZh9mU-wl5McXoYjZ2YYOILZObh9nSFIVMYuJYPEOmjYSBChpJZSv-azvQNcVd3kfQaETfadgSfYAJGgQvXLqYDt3yFX_6t9FSQOfkHFY868e8I_ehB5UP3JrRfWWpB6pjRXBEAWpiZG8FUrvjYq32U9Q7cVKV_nCSxwLQ1UKYXno_efN9VU7EPkMyveGpBA_3XOBbL1EPTpKKKUsTJ5YxjArNqpCikalSX1LoMNOniFoJYY0z_0lLBb2giooH_OCe9WobtRudnw0tbk6NThg.jpg"
+    "https://cdn4.telesco.pe/file/skIPgwnIpSOG0JSyAkoxaZqLLLIV-INXzPNhlu7eCTTiWRtUnGPmP-B5962-DSVFh_GnJsJLruzepZjhpvknPA-1JTA8KfyEfGSS8oD1UvCTtV_6SQ47MwWtrHk_xq8Lg2n80zmyRtV3Fk0aAkHOWfm6FdXF-ItV3T6E7AAMChhkXH-Lv3ivXek1MhOAe5FugTa48LgreCh8Kl_LhVf1FQRSuhNZzGh1Hdo-vhfrzb8eDwfj8pD6NI39P0IVBPq_Cw4IqcofF1O4OWsskxBp2a_Fiz37MvGEd1K2Zx0XUbO4AwBJqpQy_71FMcLydfis4R9r2jJZC1GqFSNWmdeoIQ.jpg",
+    "https://cdn4.telesco.pe/file/DE8jawMRsFY3Lalhy4DI-CrovV5DeSYrw10_kSJInRKxR2qPjh0EVzCf3APBHvGu_z1YKvHfuUKOQPSv3TYMEWpefns8QR8t_r7z1BQIhbyM5mVGaX9PlVpXLXfty6vVNeCScg-SugFLupjNWcokD-K5T04s2KCuGQIbYAOuNYjjEodMC7e4W-HmtkIihjbxWLfoaTAZoLrdaq_OYvDvKUoXFXuIyk-2DszXeTsi5p4-GIZm5H2c8baUGo8mh15llRZVJbwCqHmmDFx3TfnjwEmlSFUnzdXoj6TapNmWXULL6ns9-ZmaSrLfKY8O1D8_cPUOfvnQnHRAUXYYT2R3Kw.jpg"
    ],
    "date": "2026-11-23T11:41:27+00:00",
    "url": "https://t.me/posudomyini_mashyny/4331",
@@ -16522,8 +16475,8 @@
    "text": "ID110273\nЦіна 7400 грн\nBosch \nSRV55T03EU\nДо 10 комплектів \nВисота 81 см\nШирина 45 см\nГлибина 57 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 7400,
    "images": [
-    "https://cdn4.telesco.pe/file/T2x8Hj1YlOpr-MKKmk8cYPMXn_YGjPnRK7JJpVOkugbZy660JkKaVuQ_A9fyxS8OFBLKXiUawdF7GIWsRF2NBO3JxaMIrkSJbFJx60Pak1j-5AkXJBpPCQ3tps4rGDDqnpcIywbWmg4zspBR4gh_99iuu5zCCHKlVpcnBZq-7gC96uQX0vnXgcTaMxR81TONsJ7WoV9pEqIJbR8CmpFEAjtxr_UGJTizaVRdbzIaryqq0A9wEvrvHDnvaAGQjdz8NGRZz_cqZhIBE8GC4rJ-Bfoeo0Wu0TKLvSpVm1EwCkrvkC9Sq-PPx02rL1D0zBGxKrbI_RGbvMqi6xNm1cWq_w.jpg",
-    "https://cdn4.telesco.pe/file/LsgVOZjHBpwTPv3s1gmvB1mutIO4rMoNwmisf4jGaLEDzj0amIsT8WVnKhF1NhuToCHogSTfd-KT3v0wnk72QOoTVpeycGPAZGlprWVzyq_uwkuc9BSnNMLhIJx6SLaFda_7X637gplsCeR1g5MWY9NFn2wedfs0RWDhHL0nbPS641ratPBiUUHTUxpwmrlPIGpN3iSAJQVaByTREO5yUZsLO1RCvaAkE95HSbMbNI-G10BdbnqwzRLsIqsnMmJZZ1rW4Y-dFNBoATlxlYfKPiqtC2dF5TTDFiBEEL3XyAEM7AqVdFROioJNcJMKwwTlSPJne9XWqkl_EMutYtywSQ.jpg"
+    "https://cdn4.telesco.pe/file/sFCMzNrDzOErI8tKq6-LiNKvVKLAQkdespOcl6U8HZmnK-7CJgxhOYkSiC914QgLD-fq3A_5SWlHuIIa68VH_chachmp9p_U_j6jDNVbWBHeIC9iS5mWiMVh8Pk_2gLeHM7ZloSLnLoxDHPsuVjyJyASpVPHgKPr83fVB6HjzFmLSYz634RRm3Xm5R1COl5cwG7eBt8Sku8qPdTX97c5TvdwJc-Z86xuseW3wMb9iwCffcsvjmELZzM66WZwU32dipqX00JVrrxDrLJ5U0R6dsLGYpzTTIIxHFuKYqhXukhNczlO4mzcaJbFINkNCod9mchf1e6cj3U6cKGIlbqtIg.jpg",
+    "https://cdn4.telesco.pe/file/Pk-a-XStPYUL5uLKmLoq28Qlw_nOy2EYhiP_oNtZRl3Rde4sxFGPFYZYOlpcgcGx9hEZrkc1eB0lWswgBurQth0DTw6njHq_PjIU0_hNadOUKGJieZkHmkC8HyXZxWn9OVVXawe59z6bzVSYi9gp3WSPbyN09RyR9KEWYdhQFxnVY-YyEjf3KauLJSbC3FT75bi8cIczk1Ao5wgqq54yO_htOnef9rAeL-z88ynDyltDKurq_wCF6mPmbCo2HlcyxVXBNcTJ939-vksWS4R8wYaUjRyBAhIeWCnzb1_413RYZzHnIkrsxw1tQXA2cqaMLnCgQsgN2pgyND1T-6HwrQ.jpg"
    ],
    "date": "2026-11-23T09:17:46+00:00",
    "url": "https://t.me/posudomyini_mashyny/4329",
@@ -16720,8 +16673,8 @@
     "img/tg/1676787863/18206.jpg",
     "img/tg/1676787863/18207.jpg"
    ],
-   "id": "superznygky/c1676787863_18206",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18206",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-20T11:24:08+00:00",
    "url": "https://t.me/c/1676787863/18206",
@@ -16751,8 +16704,8 @@
     "img/tg/1676787863/18202.jpg",
     "img/tg/1676787863/18203.jpg"
    ],
-   "id": "superznygky/c1676787863_18202",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18202",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-20T08:57:54+00:00",
    "url": "https://t.me/c/1676787863/18202",
@@ -19539,8 +19492,8 @@
     "img/tg/1676787863/18184.jpg",
     "img/tg/1676787863/18185.jpg"
    ],
-   "id": "superznygky/c1676787863_18184",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18184",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-18T10:09:06+00:00",
    "url": "https://t.me/c/1676787863/18184",
@@ -19839,8 +19792,8 @@
     "img/tg/1676787863/18182.jpg",
     "img/tg/1676787863/18183.jpg"
    ],
-   "id": "superznygky/c1676787863_18182",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18182",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-18T08:22:12+00:00",
    "url": "https://t.me/c/1676787863/18182",
@@ -20181,8 +20134,8 @@
    "text": "ID108139\nЦіна 13 999 грн\nBosch SMS50M78\nДо 14 комплектів \nВисота 85 см\nШирина 60 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 13999,
    "images": [
-    "https://cdn4.telesco.pe/file/CNZTL5FYDVGen8PH8iYXdci1iBcm2_UAlUrtjfN5DHUp7y9ddRG-4CTd1tmyA-c7tyNoJrj3NlGtfvI6yCzKqOaj6hnY_1Y0dCTiigROeqSwIw-OhBsTpDZ5spehW-1HIvl1Zas4m2KCqKNgjpQzOdppk6jfXmDx9UjH2211dlHSnN4KHsr72u5wVrUog32VWVyVxPM0nhMpBd6Kmmb3dZCt0JzQs472DUfbDiY_pbm-iadaF0i2mhZmS32Wh9yFRxEmPcMh1sKHUZIWqsFA7a4xdGlFOWJzJUr3I8_0wwHGMYWUo7GiGs-PsOHoNe3l48Xo9iXLviuOyJStmSwdOA.jpg",
-    "https://cdn4.telesco.pe/file/HtbL5wKAPW6xx2YLn2sjOH2CUqAF-kiqC4kkY0P5296NOVeAfsb9u8AMto75TFktgisr_v6Jie_ww4NCrALr5sgkls9JqmNbH_36SSF3pbeuNmiUR5e3ZeJc4hkoe91DBnRd9OEbkuLZw1EX9Etkyq0NZkMI1nbmJG3q4NtXqGtKL5DhJVHThXptRDSmviPD74nEfgGErK2keFOOu3TIWBQRbHARPmd3EgY-Pw8YpYKrRs-2S6auAOLayXFeKFTwB7icoMoOsVlslT3RAe77nWIZTsXgMw8-KUjuNg1S8pV3GbHdbJdkxR-qRT9gPGKtphjcmK0CrQw9J55IqLvP1A.jpg"
+    "https://cdn4.telesco.pe/file/rPplg4n2m14wBcbIN9_nCoiIiEMxITg_F92OfvZErcKC1HIBnFmbZAEwKhTLntFXIMN9S-Nm0veGFTbVZp3odUaeB4GvAPD9llBUz4ottIzBewVyQXasTQj5FxMGN3utm67YQlTX9_iuoWDj_3H_mWOL_h_B6tS0WUVj4ZHnS5ZyCqeMxb6yo80V_ASNDIGy42wRb5FIMQEWpsTP3Uj_Oo_LrD94_YZYXj29KBZsimQzAHJ_E8kkO3XBFDYjCGbcknk3dUMN7A-cqzPBBpKBpqy8Ovxmjn2bQPtQGX_uQIA7yIpiK9Vx_9siewPjVw6OehyfZX6FbcDQmT9LMW34kw.jpg",
+    "https://cdn4.telesco.pe/file/d4s6cVDN9apscTuwj89YgwEj307tLCFWbGGX-q1CpLJLMerka24uXG0pxLyXwYbD2s_9EkKAUispKqTe2k7yRR8HBifBP_Tze3a9pgnNiGT_alUz1H7W5QCtxcsMnF2XAtqAGCJnZQadED4Qz0O5Q8zh5OhlAGvLIfI0miWIZv7-7jU2_Y2TqmgN5XBUNsiI6gVNEqBVvuthu9I0ly06qTeHSIwzl4hl7S0gXwWbid1iN_uWmGUp2KmBmG5kh7USTuvlCosjAGYwBwkzAyjzDrLnOnRYla4t3pbPBW6LbUkvKCiPBET88Kzm6NtP85KF_heyaOvyCeVKO9mv2P5dAQ.jpg"
    ],
    "date": "2026-11-17T12:06:18+00:00",
    "url": "https://t.me/posudomyini_mashyny/4326",
@@ -20304,8 +20257,8 @@
    "text": "ID110198\nЦіна 8999 грн\nBeko \nDIN48534\nДо 16 комплектів \nВисота 81 см\nШирина 60 см\nГлибина 55 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8999,
    "images": [
-    "https://cdn4.telesco.pe/file/CSig_A7M5jqXtdpjHFm62w-WmvpiTUTylWiUhk44vJR53vdZY8e6zE8lhwLfNw7E0YN1tFhbeOv7WPkdwAaXbJtPgSpkWFZujRooAvr2rbtWTFjsa0j2aHM_rgA4lhHvx73snGoPlsTiBbP-_VH9jr50OZm9WVkxZBMxTB9Te8C1UojVOq0YUCw0fMI8hTpebdgOXQOPTrVAug3u2WtcDeDhpI_3ciegRRGmdL-0MBuvZPXKHuJOtuMU6vypN2Bbqb51lWzFrdCOn4OUwujJvJ7fG4tLXnoTMbK9_5Q6y3dtoH37BYP5Ec98AncZzk_GxArBrZb5Ewejcxgmn7qAcw.jpg",
-    "https://cdn4.telesco.pe/file/V6Ziy_hK0eeEuIGUl09CZx0RYc3UAUAmE-kEOUbS3ZPgZkMiLTrcHT2jsiDg56Zy58ABqzk52XsKgAjSuklKimdYCXVD_gFs0rIUng0na7gEan7zLhDciNk7gjWy-PpjuWouujIEtmFCN-T1G15fc7iY1xddboL5Uma5ps87kGRoB44H7NT9Hdwb34L_ioGgRJMIwWiAqUKgCXeLtBZaQiAGtD_N2g-Q-_RoCbV4D7SKwsS1e5gFDBab-VejAWRMb93rY1cy12XOfwgVyuc5aI7YbleGxYNCp8DvyseGD10h3547aFQxMxGDsgh05X9DeQE1J3eC7z9Ynbw3mvVMYg.jpg"
+    "https://cdn4.telesco.pe/file/i82jLKHiWbjm7Gn947l0qJ1eKJi8z6Na8p7X-VjpS0vK6KPTlsN78pkc4WONk8YWKFeAgIYx7-BCKGOs3LTNxOu-PvxHkeKMcccR9gN1TsSfQSSLJffyaDPO0Oddp7ye1am4K8zVfXBTPPjgHlfQlrVEeU8runUJS0FR10O6uvNnypYW6fc5mjkYyzTWATg7JtcI-t0bedfwGyG4uSeVINWzlyCpCd67bKPgt9M14nIinKXxUI0I1i5BuI72lkrTvxz1zdTIwDApaK2utjE1YbAmc8hwKshGozWidvrKzpE7iDq182tfio9E-oYDGhC4a-klGxbeU4SX7PETLv9UcQ.jpg",
+    "https://cdn4.telesco.pe/file/kxGgxXEC-y5QZAT_t7oxtGacDwk0TSCAaw45WiforFuIn-YrmAgSwyrUCwwQ8K_bid-I4U8cKuW7O5okCPqyt0xVJPG6Tps654LThTCID870qYNO2lbbqs01cPuswkF-bEvPhsUdu82Mo7trp9p-gYznw4S8ZgzN90_hgf_I-An_TUSYnYE3olnv8q3w5qjWZrCqgTxyd5-orx3UqcE_S2_mc76N2MxsYl3cUWFzmr1XtkWMr7GB5qT5AFMuI5G2el4bucRn365bxPWj8YqnqTvvWuICIDPkd-iucWb87xNjK95XpbBjal_Qs_nTL59QVIOsO4hgfHxiMxk7BVboUg.jpg"
    ],
    "date": "2026-11-16T11:02:20+00:00",
    "url": "https://t.me/posudomyini_mashyny/4320",
@@ -20669,8 +20622,8 @@
     "img/tg/1676787863/18129.jpg",
     "img/tg/1676787863/18130.jpg"
    ],
-   "id": "superznygky/c1676787863_18129",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18129",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-08T16:31:57+00:00",
    "url": "https://t.me/c/1676787863/18129",
@@ -20869,8 +20822,8 @@
     "img/tg/1676787863/18099.jpg",
     "img/tg/1676787863/18100.jpg"
    ],
-   "id": "superznygky/c1676787863_18099",
-   "channel": "superznygky",
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18099",
+   "channel": "holodylnyky_ta_morozylni_kamery",
    "chat": 1676787863,
    "date": "2026-11-03T12:10:00+00:00",
    "url": "https://t.me/c/1676787863/18099",
@@ -20978,8 +20931,8 @@
    "text": "ID108095\nЦіна 11999 грн\nBeko\nDIN28321\nДо 15 комплектів \nВисота 85 см\nШирина 60 см\nГлибина 55 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 11999,
    "images": [
-    "https://cdn4.telesco.pe/file/mFhod_JaoePwCzzkBUaJ0Okb9JHCpZ_-TPyNrj-K6RJWx7fROArmfGPOUbtDCG-VxLLC4ljJEiP0E2hReYh9hclvfG-w0lUHhDoSEjjVh7010XwlfgMkhoO-4zS53UcpROVFVfYiDe_Eqyt-hXy3c4Z3elrMlTPoZlueezarjLOpP4COKnK1ob_vd1Xa5YL6DXeZCwQnWLV8X4jSMRZoG2CzrcTVvrQIEPmSkkk9z62tovFBdgCX6RntHcawjm1ez5qNgmXcLc947wR9aveAxlvfkNAdvTzfrv2abkQEUWSODxzGNxfcdxehhjugFixnjPutCglxJcsemgUzZihjmQ.jpg",
-    "https://cdn4.telesco.pe/file/Zdqj1rR8NR_7bps_sPG4HXbAUJhuUY-QK7JpTXpF9ekXHPiIBOnpn3iZjU7As_hmqAReAUfoSYswppnD-0PH8gIen_haXNtnBWWUOnBSIJSbWzAVVyceUzpIQqlCSmkDc8FNrf-Atd7s0SuwsJX7XvoF0CRMbwPOORmdi3Wxv-y1QtOfbItch_HFu2dg0gBdWLHrqRWHTRFZ1FMvTYYWUOSOXdyQwg1kdMIp55tazuDG89Jnw29nb20lbqC8_HVOwsvmt4hci_qqrMVjrQ_nSyh_gafF7mLCw0O_l5Y7InvQYG_z32CMEZ_MPgVk6nJ4ywVRDtP8YDwN8Uf0AfB4rg.jpg"
+    "https://cdn4.telesco.pe/file/buSl0MoVx2PaTOv78xK4Yk-iBGYMSRumJBofphvOm1LKgNTKRh_yJSko4BHTmPVGQmFz6OkN306P4qP6czI1pDiw6__tCNyEDerqfoOD6VQoki-pQJbCvZ4P1LlDWeciLvNVmiNpqXTm1XgMlBw9eFKScmKmnYf6g2Zu_mEUskUkf7qXKjiZ73wT6rC06TvfXLPArWOB8G9_T9BAqvdwyY9EyMRYPIPE7SvUPHjasuq05THDQ5l7zHMHKpP_CetDgCCS3Ip4f4Zj2TxQ5mr5gz1trhVdvM1dIrv0KZplm252iXf2R8WP2jt_ENLZOvLLM5b4H8owJTSHKe5AjvbFhQ.jpg",
+    "https://cdn4.telesco.pe/file/FJcGaOXIIPy0JV-zvPEbkvnQpJIGA4jowb3BHrKiIOzxQrUwwVkAcrwqtKRL2nLZcTlJqmcMTR_ZNhAvLQiaojrYptHQkciWEBYWARNbzR4xTjS92KlPp0NjARdd5Hk_CIl254cgFuH-11tDHjpczaiE--fOZZR_jJGsSEPRHI6tuKc04gWP6rUX0fiedQ6fMEhpxyr9GQXyG8cSBtAszsgvxOp4YcpdpCTE5P7F5YPbyIuu__FnVI7P71Y8vaWoQyjTMlVD-3eVxrv7K4oyN8bNS14XSAcvx-owcWs2siVOTyOJWWc_DMiiqWhSsSD6keomMkRVX2Zij5rB2X3ODA.jpg"
    ],
    "date": "2026-11-01T16:01:09+00:00",
    "url": "https://t.me/posudomyini_mashyny/4310",
@@ -21004,8 +20957,8 @@
    "text": "ID107572\nЦіна 16999 грн\nSMEG ST145\nДо 15 комплектів \nВисота 85 см\nШирина 60 см\nГлибина 55 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 16999,
    "images": [
-    "https://cdn4.telesco.pe/file/m9tUp8g35OR83rtwp5cWmEqTdaY78x7FQjrv5EDavZ8uSxiVE5dfSWHRJwvsThbzU_mIyEtE7G41QC89cIG6cgtDpSwE1Cm5-xuMIoML2_EaxwOc1edTCCo5gfCz_nH1Lplx3YevZ-Kp3HqLhugQ1ApNGHUCluG9gHsugAaZyHmtG500jECyMLF-JkQN9Xb92HNMim5eQRBhYG3gQQoja08agTzVaJK7SkpTzBCTjqUNiXzUeE6OwAgiJTRl6pKgfu8AgJSXr493H3keudFO0qGcrMRMcz2LlcL7oO56X-aw8O2NYRJiA8STGEayq9cuB4g-jE2cEFfAL_glQT5Fxg.jpg",
-    "https://cdn4.telesco.pe/file/lY4k8RhO1C5eDSJnrgy1ySCyllR1I5CnpwbpxAt6zMK0VxTPjSQtctxfgK5EjQXjN9wL8S0Dm5VLZ40_Ch2VJMdesxXvTNOaTzdr92GCnzW_4FbVOCFFxifasydGnElCDQ9aNZ5cmYxkYMbmk9nPu-aWBzwWS0ZFzqej6Bp2AtOaolruK8xWN7incZuoAvr7WB3zG3i9Day7UfyLadJvOKKhuWXbjJZm0t-WXV8yArIjGtdSI2io1MSaveFy0fRaTRhx8gVPnoogdbkavCh4e-q_a2-maNlPKTkD94qkDentVOyixPOCNX9s2ceXRc3eiQ_zsg2z1qjpiGvdvjpwFA.jpg"
+    "https://cdn4.telesco.pe/file/Gnr4Jio3iLCh2XBan5tdu8ajgIjsEDDhy4udTE7Bv6wMrERVihdY_Qr9CakAcn6K0e7hhvaNQ3zrDyPrnt6qQc475PzA7eYpgCRPycYY38I8Cycuhms1tVZBDfn9MHWs0Ii6vxWYJ8yIiZ9Bo6ekqoScOtW2w7KnocV4rnM22fZW_Ln_WzZeIp2UX88iLyH1WoNXBRSVTf1XwJ1XnyUvt051Hteec9_XGYmT_7WiA1Xb9dpb1gZiL0dFBgfPLoi8x6BSbfLQmClsl2BZcWr4OBx9lD0IfBq-aVXYujDxyV1SQvI0ak7JYuf0gJOf5e2A7W2W3B7ptRgbFUW_dgmU1A.jpg",
+    "https://cdn4.telesco.pe/file/Efgsg1UsAsH_QJfASrpdGH7812mYZr516xtTRem_2nWOo1kr7-1V7jNcK1nFqtgAzBzkHV6D4L1Bswvh4X_tZq7XvUavIx9CUZyUNfvxYZV4XttM86VVMKZhjT212-LhNdtAlG8MDn_g8rUdQcJ92c9uQ9aQS7d4BQD0eqvjG30CcyFXryBBaoNZCb-76s7hFNF62h_K-xRfcplJ8jhz25Z0xQcU_l0HAS313OMr3aareKZMvMJcrjfvLfYwfZ3piy1FC9w5lWI8K5ZGhAj2ZoMOPv_DOCwZMmYgWJSoOfAGAiEfkEFl0X7lpreeB5qwZyU4MSjTl21WNAUd1wIAUQ.jpg"
    ],
    "date": "2026-11-01T12:47:24+00:00",
    "url": "https://t.me/posudomyini_mashyny/4308",
@@ -21091,5 +21044,5 @@
    "chips": []
   }
  ],
- "updated": "2026-12-19T17:56:31+00:00"
+ "updated": "2026-12-19T18:31:34+00:00"
 }
