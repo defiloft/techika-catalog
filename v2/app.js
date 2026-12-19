@@ -48,7 +48,7 @@ const IC = {
   home: 'M4 10.5 12 4l8 6.5M6 9v10.5h12V9M10 19.5v-5h4v5', truck: 'M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7M6.5 17.5a1.8 1.8 0 1 0 0 .01M16.5 17.5a1.8 1.8 0 1 0 0 .01',
   recycle: 'M7 7.5 9.5 3.5l2.6 4M5 12l-2 3.5h5M19 12l2 3.5h-5M9.5 3.5 6 9.5M14 20.5h-7l-1.5-2.5M21 15.5l-3.5 5h-3.5M15.5 7.5 18 12',
   shield: 'M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6zM8.8 12l2.2 2.2 4.2-4.4', phone: 'M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.3 20 4 13.7 3.5 5.6A1.5 1.5 0 0 1 5 4z',
-  heart: 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z', arrow: 'M5 12h14M13 6l6 6-6 6', down: 'M6 9l6 6 6-6', left: 'M19 12H5M11 6l-6 6 6 6',
+  heart: 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z', arrow: 'M5 12h14M13 6l6 6-6 6', check: 'M5 12.5l4.5 4.5L19 7.5', card: 'M3 6h18v12H3zM3 10h18M6.5 15h4', tool: 'M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3zM14.5 6.5 17 4l3 3-2.5 2.5', down: 'M6 9l6 6 6-6', left: 'M19 12H5M11 6l-6 6 6 6',
   share: 'M12 15V4M8 8l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7', copy: 'M9 9h10v10H9zM5 15V5h10', right: 'M9 6l6 6-6 6',
   pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', clock: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 7.5V12l3 2',
   tg: 'M21 4 3 11l6 2.2M21 4l-3 16-9-6.8M21 4 9 13.2V19l3-3.4', viber: 'M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-5L8 20v-3.5H7A3.5 3.5 0 0 1 3.5 13V7A3.5 3.5 0 0 1 7 3.5zM9 7.5c0 3 2.5 5.5 5.5 5.5M12.5 7.5a2 2 0 0 1 2 2',
@@ -63,30 +63,58 @@ const img = (p, cls = '', eager = false) => p.photos[0]
   : '';
 const name = p => [p.brand, p.model].filter(Boolean).join(' ');
 
-/* ---------- шапка ---------- */
+/* ---------- шапка (за прототипом Андрія: розділи зверху, пошук із підказками, меню) ---------- */
+const PILLS = [['about', IC.home], ['delivery', IC.truck], ['buyback', IC.recycle], ['warranty', IC.shield], ['contacts', IC.phone]];
+let PILL = 'about';
+const LOGO = `<svg class="logo" viewBox="0 0 56 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="30" height="34" rx="4"/><circle cx="17" cy="33" r="8"/><path d="M13 34c2 2 6 2 8 0"/><circle cx="8" cy="20" r="1.2" fill="currentColor"/><path d="M10 14V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6M17 5V2"/><rect x="36" y="6" width="18" height="42" rx="3"/><path d="M36 22h18M40 12v5M40 27v7"/></svg>`;
+function menuList() {
+  const cnt = id => ALL.filter(p => p.cat === id).length;
+  return `<button type="button" role="menuitem" data-go="all">${svg(IC.grid, 20)}${t('allGoods')}</button>
+    <button type="button" role="menuitem" data-go="fav">${svg(IC.heart, 20)}${t('favs')}<span class="mbadge">${FAV.length}</span></button><hr>
+    <button type="button" role="menuitem" data-cat="sale">${catIcon('sale', 20)}${t('sale')}</button>
+    ${CATS.filter(c => c.id !== 'other' && cnt(c.id)).map(c => `<button type="button" role="menuitem" data-cat="${c.id}">${catIcon(c.id, 20)}${esc(L(c.name))}</button>`).join('')}`;
+}
 function header() {
   const n = CART.length;
-  return `<div class="bar">
-      <a class="brand" href="${toURLfor({})}" data-go="home" aria-label="${t('shop')}"><span class="mark">${svg(IC.logo, 40, 1.5)}</span><span class="bt"><span class="bname">${t('shop')}</span><span class="slogan">${t('slogan')}</span></span></a>
-      <label class="search">${svg(IC.search, 20, 2)}<span class="vh">${t('search')}</span><input id="q" type="search" placeholder="${t('search')}" value="${esc(V.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+  return `<nav class="pills" aria-label="${t('about')}">${PILLS.map(([k, ic]) => `<a class="pill${PILL === k ? ' on' : ''}" href="${toURLfor({})}#${k}" data-sec="${k}">${svg(ic, 20)}${t(k)}</a>`).join('')}</nav>
+    <div class="bar">
+      <a class="brand" href="${toURLfor({})}" data-go="home" aria-label="${t('shop')}"><span class="mark">${LOGO}</span><span class="bt"><span class="bname">${t('shop')}</span><span class="slogan">${t('slogan')}</span></span></a>
+      <div class="search${V.q ? ' has' : ''}" id="search">${svg(IC.search, 20, 2)}<input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(V.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-controls="sug" aria-expanded="false">
+        <button type="button" class="qclear" data-qclear aria-label="${t('clear')}">${svg('M6 6l12 12M18 6 6 18', 18, 2)}</button><div class="sug" id="sug" role="listbox" hidden></div></div>
       <div class="acts">
-        <div class="langsel"><button type="button" class="chip lang" data-langmenu aria-haspopup="true" aria-label="${t('lang')}">${LANG === 'ru' ? 'RU' : 'UA'}${svg(IC.down, 14, 2.2)}</button>
-          <div class="langlist" role="menu" hidden><button type="button" role="menuitem" data-lang="uk" aria-current="${LANG === 'uk'}">UA · Українська</button><button type="button" role="menuitem" data-lang="ru" aria-current="${LANG === 'ru'}">RU · Русский</button></div></div>
-        <button type="button" class="circle hfav${V.cat === 'fav' ? ' on' : ''}" data-go="fav" aria-label="${t('favs')}">${svg(IC.heart, 22, 1.8)}<span class="fdot"${FAV.length ? '' : ' hidden'}></span></button>
+        <div class="dd-wrap"><button type="button" class="chip lang" data-dd="langlist" aria-haspopup="true" aria-label="${t('lang')}">${LANG === 'ru' ? 'RU' : 'UA'}${svg(IC.down, 14, 2.2)}</button>
+          <div class="dd langlist" role="menu" hidden><button type="button" role="menuitem" data-lang="uk" aria-current="${LANG === 'uk'}">UA · Українська</button><button type="button" role="menuitem" data-lang="ru" aria-current="${LANG === 'ru'}">RU · Русский</button></div></div>
         <button type="button" class="circle" data-cartopen aria-label="${t('cart')}">${svg(IC.cart, 22)}<span class="badge"${n ? '' : ' hidden'}>${n}</span></button>
-        <button type="button" class="circle" data-go="all" aria-label="${t('menu')}">${svg(IC.grid, 22)}</button>
+        <div class="dd-wrap"><button type="button" class="circle" data-dd="menulist" aria-haspopup="true" aria-label="${t('menu')}">${svg(IC.grid, 22)}<span class="badge fbadge"${FAV.length ? '' : ' hidden'}>${FAV.length}</span></button>
+          <div class="dd menulist" role="menu" hidden>${menuList()}</div></div>
       </div>
-    </div>
-    <nav class="pills">${[['about', IC.home], ['delivery', IC.truck], ['buyback', IC.recycle], ['warranty', IC.shield], ['contacts', IC.phone]]
-      .map(([k, ic], i) => `<button type="button" class="pill${i ? '' : ' on'}" data-info="${k}">${svg(ic, 20)}${t(k)}</button>`).join('')}</nav>`;
+    </div>`;
+}
+const closeDd = () => document.querySelectorAll('.dd').forEach(d => { d.hidden = true; });
+
+/* ---------- підказки пошуку ---------- */
+let HL = -1;
+function suggest() {
+  const q = $('#q').value.trim(), box = $('#sug'); $('#search').classList.toggle('has', !!$('#q').value);
+  if (!q || !READY) { box.hidden = true; $('#q').setAttribute('aria-expanded', 'false'); return; }
+  const m = ALL.filter(p => matches(IDX.get(p.id), q)); HL = -1;
+  box.innerHTML = m.length ? m.slice(0, 6).map(p => `<button type="button" role="option" data-p="${esc(p.id)}"><span class="mini pic">${img(p)}</span><span class="snm">${esc(name(p))}<small>ID ${esc(p.id)}</small></span><b class="spr">${money(p.price)} ${t('cur')}</b></button>`).join('')
+    + (m.length > 6 ? `<button type="button" class="sall" data-qall>${t('allRes', m.length)}</button>` : '') : `<p class="snone">${t('nothing')}</p>`;
+  box.hidden = false; $('#q').setAttribute('aria-expanded', 'true');
+}
+function applySearch() {
+  const q = $('#q').value.trim(); $('#sug').hidden = true; $('#q').blur();
+  if (!q) return V.q ? refine({q: ''}) : null;
+  count('search', q);
+  return V.cat ? refine({q}) : go({q});
 }
 
 /* ---------- банер: найбільші знижки ---------- */
 let SLIDE = 0;
 function hero(list) {
   if (!list.length) return '';
-  return `<section class="hero" aria-roledescription="carousel"><div class="slides">${list.map((p, i) => `<article class="slide${i === SLIDE ? ' on' : ''}" aria-hidden="${i !== SLIDE}">
-      <div class="htxt"><p class="kicker">${t('biggest')}</p><h2>${esc(name(p))}</h2>
+  return `<section class="hero" aria-roledescription="carousel"><div class="slides" style="transform:translateX(${-SLIDE * 100}%)">${list.map(([p, lbl], i) => `<article class="slide${i === SLIDE ? ' on' : ''}" aria-hidden="${i !== SLIDE}">
+      <div class="htxt"><p class="kicker">${t(lbl)}</p><h2>${esc(name(p))}</h2>
         <p class="hprice"><b>${money(p.price)} ${t('cur')}</b><s>${money(p.was)} ${t('cur')}</s></p>
         <button type="button" class="dark" data-p="${esc(p.id)}">${t('more')} ${svg(IC.arrow, 18, 2)}</button></div>
       <div class="hpic pic">${img(p, '', i === 0)}</div><span class="hoff">−${off(p)}%</span></article>`).join('')}</div>
@@ -96,6 +124,7 @@ function showSlide(i) {
   const s = document.querySelectorAll('.slide'); if (!s.length) return;
   SLIDE = (i + s.length) % s.length;
   s.forEach((x, k) => { x.classList.toggle('on', k === SLIDE); x.setAttribute('aria-hidden', k !== SLIDE); });
+  $('.slides').style.transform = `translateX(${-SLIDE * 100}%)`;
   document.querySelectorAll('.dots button').forEach((x, k) => x.classList.toggle('on', k === SLIDE));
 }
 
@@ -103,8 +132,8 @@ function showSlide(i) {
 function tiles() {
   const cnt = id => ALL.filter(p => p.cat === id).length;
   const ids = CATS.map(c => c.id).filter(id => id !== 'other' && cnt(id) >= 3).sort((a, b) => cnt(b) - cnt(a)).slice(0, 8);
-  return `<nav class="tiles" aria-label="${t('menu')}">${[['sale', t('sale')], ...ids.map(id => [id, L(CAT[id].name)])]
-    .map(([id, nm]) => `<a class="tile${id === 'sale' ? ' sale' : ''}" href="${toURLfor({cat: id})}" data-cat="${id}">${catIcon(id, 30)}<span>${esc(nm)}</span></a>`).join('')}</nav>`;
+  return `<nav class="tiles" role="tablist" aria-label="${t('menu')}">${[['sale', t('sale')], ...ids.map(id => [id, L(CAT[id].name)])]
+    .map(([id, nm]) => `<a class="tile${id === TAB ? ' on' : ''}" href="${toURLfor({cat: id})}" data-tab="${id}" role="tab" aria-selected="${id === TAB}">${catIcon(id, 30)}<span>${esc(nm)}</span></a>`).join('')}</nav>`;
 }
 
 /* ---------- картка товару ---------- */
@@ -115,18 +144,48 @@ function card(p) {
     <button type="button" class="heart${isFav(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${isFav(p.id) ? t('favOn') : t('fav')}">${svg(IC.heart, 20, 1.8)}</button>
     <div class="info"><p class="price"><b>${money(p.price)} ${t('cur')}</b>${p.was ? `<s>${money(p.was)} ${t('cur')}</s>` : ''}</p>
       <a class="nm" href="${toURLfor({p: p.id})}" data-p="${esc(p.id)}">${esc(name(p))}</a></div>
-    <button type="button" class="tocart${inCart(p.id) ? ' on' : ''}" data-cart="${esc(p.id)}" aria-pressed="${inCart(p.id)}" aria-label="${inCart(p.id) ? t('inCart') : t('toCart')}">${svg(IC.cart, 20)}</button>
+    <button type="button" class="tocart${inCart(p.id) ? ' on' : ''}" data-cart="${esc(p.id)}" aria-pressed="${inCart(p.id)}" aria-label="${inCart(p.id) ? t('inCart') : t('toCart')}">${svg(inCart(p.id) ? IC.check : IC.cart, 20, inCart(p.id) ? 2.2 : 1.7)}</button>
   </article>`;
 }
 const shelf = (title, items, link) => items.length ? `<section class="shelf"><header class="shead"><h2>${title}</h2>${link}</header><div class="row">${items.map(card).join('')}</div></section>` : '';
 
-/* ---------- сторінки ---------- */
+/* ---------- головна: банер, категорії-вкладки, товари, розділи про магазин ---------- */
+let TAB = 'sale';
+function heroList() {
+  const sales = ALL.filter(p => p.was), out = [], seen = new Set(), add = (p, l) => { if (p && !seen.has(p.id)) { seen.add(p.id); out.push([p, l]); } };
+  const by = f => sales.slice().sort(f);
+  add(by((a, b) => off(b) - off(a))[0], 'biggest');
+  add(sales.find(p => !seen.has(p.id)), 'freshDeal');
+  add(by((a, b) => (b.was - b.price) - (a.was - a.price)).find(p => !seen.has(p.id)), 'bestDeal');
+  add(by((a, b) => off(b) - off(a)).find(p => !seen.has(p.id)), 'biggest');
+  return out;
+}
+function tabSection() {
+  const v = {cat: TAB, sub: '', q: '', sort: '', f: EMPTY_F}, l = results(v);
+  const title = TAB === 'sale' ? t('topSales') : L(CAT[TAB].name);
+  const link = TAB === 'sale' ? `<a class="more" href="${toURLfor({cat: 'all'})}" data-cat="all">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>`
+    : `<button type="button" class="more" data-tab="sale">${t('reset2')} ${svg('M6 6l12 12M18 6 6 18', 16, 2.2)}</button>`;
+  return `<header class="shead"><h2>${esc(title)}</h2>${link}</header><div class="grid">${l.slice(0, 15).map(card).join('')}</div>
+    ${l.length > 15 ? `<div class="center"><button type="button" class="blue" data-cat="${TAB}">${t('showCat', l.length)}</button></div>` : ''}`;
+}
+const itile = (ic, title, text) => `<div class="itile">${ic ? svg(ic, 30, 1.7) : ''}<b>${title}</b><p>${text}</p></div>`;
+function infoSections() {
+  const a = t('aboutTiles'), d = t('delTiles'), w = t('warTiles'), map = `https://maps.google.com/?q=${encodeURIComponent('Київ, вулиця Вадима Гетьмана, 1')}`;
+  const field = (id, lbl, err, type = 'text', extra = '') => `<div class="ff"><label for="${id}">${lbl}</label>${type === 'area' ? `<textarea id="${id}" name="${id}"></textarea>` : `<input id="${id}" name="${id}" type="${type}" ${extra}>`}<p class="ferr">${err}</p></div>`;
+  return `<section class="isec" id="about"><h2>${t('about')}</h2><p class="lead">${t('aboutLead')}</p>
+      <div class="itiles">${[0, 2, 4].map(i => `<div class="itile"><div class="num">${a[i]}</div><p>${a[i + 1]}</p></div>`).join('')}</div></section>
+    <section class="isec" id="delivery"><h2>${t('delivery')}</h2><div class="itiles">${[[IC.truck, 0], [IC.home, 2], [IC.card, 4]].map(([ic, i]) => itile(ic, d[i], d[i + 1])).join('')}</div></section>
+    <section class="isec" id="buyback"><h2>${t('buyback')}</h2><div class="split">${itile(IC.recycle, t('bbT'), t('bbP'))}
+      <form class="itile form" id="bbForm" novalidate>${field('bbName', t('fName'), t('eName'), 'text', 'autocomplete="name"')}${field('bbPhone', t('fPhone'), t('ePhone'), 'tel', 'placeholder="+380" autocomplete="tel"')}${field('bbItem', t('fItem'), t('eItem'), 'area')}
+        <p class="flabel">${t('sendVia')}</p><div class="msgs"><button type="submit" class="msg tg" value="tg">${svg(IC.tg, 20, 1.8)}Telegram</button><button type="submit" class="msg vb" value="vb">${svg(IC.viber, 20, 1.8)}Viber</button></div></form></div></section>
+    <section class="isec" id="warranty"><h2>${t('warranty')}</h2><div class="itiles">${[[IC.shield, 0], [IC.check, 2], [IC.tool, 4]].map(([ic, i]) => itile(ic, w[i], w[i + 1])).join('')}</div></section>
+    <section class="isec" id="contacts"><h2>${t('contacts')}</h2><div class="itiles">
+      ${itile(IC.phone, `<a href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a>`, t('conHours'))}
+      <div class="itile">${svg(IC.tg, 30, 1.7)}<b>Telegram · Viber</b><p>${t('conMsg')}</p>${msgBtns(LANG === 'ru' ? 'Здравствуйте!' : 'Добрий день!')}</div>
+      ${itile(IC.pin, `${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}`, `${esc(L(SHOP.metro))}. <a class="link" href="${map}" target="_blank" rel="noopener">${t('map')} ↗</a>`)}</div></section>`;
+}
 function homeView() {
-  const sales = ALL.filter(p => p.was).sort((a, b) => off(b) - off(a));
-  return hero(sales.slice(0, 4)) + tiles()
-    + shelf(t('topSales'), sales.slice(0, 10), `<a class="more" href="${toURLfor({cat: 'sale'})}" data-cat="sale">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>`)
-    + shelf(t('fresh'), ALL.slice(0, 10), `<a class="more" href="${toURLfor({cat: 'all'})}" data-cat="all">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>`)
-    + `<div class="center"><button type="button" class="blue" data-cat="all">${t('showAll', ALL.length)}</button></div>`;
+  return hero(heroList()) + tiles() + `<section class="tabsec" id="tabsec">${tabSection()}</section>` + infoSections();
 }
 /* ---------- каталог: відбір, сортування, фільтри ---------- */
 let IDX = new Map();
@@ -220,34 +279,57 @@ function gallery(p) {
       <div class="gdots">${ph.map((_, i) => `<span${i ? '' : ' class="on"'}></span>`).join('')}</div>` : ''}</div>
     ${n > 1 ? `<div class="thumbs">${ph.map((u, i) => `<button type="button" class="thumb pic${i ? '' : ' on'}" data-thumb="${i}" aria-label="${esc(t('photo', i + 1, n))}"><img src="${esc(src(u))}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('')}</div>` : ''}`;
 }
-function productView() {
+// Товар відкривається у вікні поверх сторінки (як у прототипі), але має свою адресу ?p=ID.
+const XI = svg('M6 6l12 12M18 6 6 18', 20, 2);
+function productModal() {
   const p = ALL.find(x => x.id === V.p);
-  const crumb = (c, last) => `<nav class="crumbs"><a href="${toURLfor({})}" data-go="home">${t('home')}</a>${svg(IC.right, 14, 2)}${c ? `<a href="${toURLfor({cat: c})}" data-cat="${c}">${esc(L(CAT[c].name))}</a>${svg(IC.right, 14, 2)}` : ''}<span>${esc(last)}</span></nav>`;
-  if (!p) return `<section class="list">${crumb('', V.p)}<div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('gone')}</h2><p>${t('goneHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div></section>`;
+  if (!p) return `<button type="button" class="x" data-pclose aria-label="${t('close')}">${XI}</button><div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('gone')}</h2><p>${t('goneHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div>`;
   const cp = codePrice(p), lines = postLines(p), fav = isFav(p.id), cart = inCart(p.id);
-  const sim = ALL.filter(x => x.id !== p.id && x.cat === p.cat).map(x => [x, Math.abs(Math.log(x.price / p.price)) - (x.brand === p.brand ? .15 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, 10).map(x => x[0]);
-  return `<section class="product">${crumb(p.cat !== 'other' ? p.cat : '', name(p))}
-    <div class="pgrid"><div class="pleft">${gallery(p)}</div>
+  return `<button type="button" class="x" data-pclose aria-label="${t('close')}">${XI}</button>
+    <div class="pm"><div class="pleft">${gallery(p)}</div>
     <div class="pright">
       <div class="ptags"><button type="button" class="idchip" data-copy="${esc(p.id)}" aria-label="ID ${esc(p.id)}">ID ${esc(p.id)} ${svg(IC.copy, 15, 2)}</button>
         <span class="tag${p.isNew || p.stock ? ' new' : ''}">${p.stock ? 'Сток' : t(p.isNew ? 'condNew' : 'condUsed')}</span>${p.warranty ? `<span class="tag">${svg(IC.shield, 15, 2)}${fmtWar(p.warranty)}</span>` : ''}</div>
-      <h1 class="ptitle">${esc(name(p))}</h1><p class="pcat">${esc(L(CAT[p.cat].one))}</p>
+      <h2 class="ptitle" id="ptitle">${esc(name(p))}</h2><p class="pcat">${esc(L(CAT[p.cat].one))}</p>
       <div class="pprice"><b>${money(p.price)} ${t('cur')}</b>${p.was ? `<s>${money(p.was)} ${t('cur')}</s><span class="save">${t('save', money(p.was - p.price))}</span>` : ''}</div>
       ${cp ? `<p class="pcode">${svg(SALE_ICON, 16, 2)}${t('withCode', esc(SHOP.code), money(cp))}</p>` : ''}
-      <div class="pbuy"><button type="button" class="blue buy${cart ? ' on' : ''}" data-cart="${esc(p.id)}" aria-pressed="${cart}">${svg(IC.cart, 20)}<span class="lbl">${cart ? t('inCart') : t('toCart')}</span></button>
+      <dl class="specs">${specs(p)}</dl>
+      <div class="pbuy"><button type="button" class="blue buy${cart ? ' on' : ''}" data-cart="${esc(p.id)}" aria-pressed="${cart}">${svg(cart ? IC.check : IC.cart, 20, 2)}<span class="lbl">${cart ? t('inCart') : t('toCart')}</span></button>
         <button type="button" class="circle heart big${fav ? ' on' : ''}" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? t('favOn') : t('fav')}">${svg(IC.heart, 22, 1.8)}</button>
         <button type="button" class="circle big" data-share aria-label="${t('share')}">${svg(IC.share, 22, 1.8)}</button></div>
-      <div class="ask"><h2>${t('ask')}</h2><p>${t('askHint')}</p>
+      <div class="ask"><b>${t('ask')}</b><p>${t('askHint')}</p>
         <div class="msgs"><a class="msg tg" href="${esc(tgLink(p))}" target="_blank" rel="noopener" data-msg>${svg(IC.tg, 20, 1.8)}Telegram</a><a class="msg vb" href="${esc(viberLink(p))}" data-msg>${svg(IC.viber, 20, 1.8)}Viber</a></div></div>
+      ${lines.length ? `<details class="post"><summary>${t('fromPost')}</summary><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
       <ul class="perks">
         <li>${svg(IC.pin, 22)}<div><b>${t('pickup')}</b><span>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}, ${esc(L(SHOP.metro))}</span><span>${svg(IC.clock, 14, 2)} ${SHOP.hours}, ${t('everyday')}</span></div></li>
         <li>${svg(IC.truck, 22)}<div><b>${t('ship')}</b><span>${t('shipHint')}</span></div></li>
-        ${p.warranty ? `<li>${svg(IC.shield, 22)}<div><b>${t('warranty')} ${fmtWar(p.warranty)}</b><span>${t('warHint')}</span></div></li>` : ''}
       </ul>
-    </div></div>
-    <div class="pinfo"><section class="box"><h2>${t('specs')}</h2><dl class="specs">${specs(p)}</dl></section>
-      ${lines.length ? `<section class="box"><h2>${t('fromPost')}</h2><ul class="post">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : ''}</div>
-  </section>` + shelf(t('similar'), sim, p.cat !== 'other' ? `<a class="more" href="${toURLfor({cat: p.cat})}" data-cat="${p.cat}">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>` : '');
+    </div></div>`;
+}
+let LASTFOCUS = null;
+function drawModal() { const m = $('#pmodal'); m.innerHTML = productModal(); PI = 0; galleryWire(); }
+function showModal() {
+  const m = $('#pmodal'), o = $('#overlay');
+  if (!m.classList.contains('open')) LASTFOCUS = document.activeElement;
+  drawModal(); m.hidden = false; o.hidden = false; document.documentElement.classList.add('lock');
+  requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.add('open'); o.classList.add('open'); m.querySelector('.x')?.focus({preventScroll: true}); }));
+  const p = ALL.find(x => x.id === V.p); if (p) document.title = `${name(p)} — ${money(p.price)} ${t('cur')} | ${t('shop')}`;
+}
+function hideModal() {
+  const m = $('#pmodal'), o = $('#overlay'); if (m.hidden) return;
+  m.classList.remove('open'); o.classList.remove('open'); if ($('#sheet').hidden) document.documentElement.classList.remove('lock');
+  setTimeout(() => { if (!m.classList.contains('open')) { m.hidden = true; m.innerHTML = ''; o.hidden = true; } }, 280);
+  document.title = `${t('shop')} — ${t('slogan').replace('!', '')}`; LASTFOCUS?.focus?.({preventScroll: true});
+}
+function openProduct(id) {
+  if (!$('#sheet').hidden) closeSheet();
+  count('p-' + id, `ID ${id}`);
+  const replace = !!V.p; V = {...V, p: id};
+  history[replace ? 'replaceState' : 'pushState']({modal: 1}, '', toURL()); showModal();
+}
+function closeProduct() {
+  if (history.state?.modal) return history.back();
+  V = {...V, p: ''}; history.replaceState({}, '', toURL()); hideModal();
 }
 function galleryWire() {
   const g = $('.gal'); if (!g) return;
@@ -296,28 +378,45 @@ const fmtPhone = n => `+${n.slice(0, 3)} (${n.slice(3, 5)}) ${n.slice(5, 8)} ${n
 function cartCalc() {
   const items = CART.map(x => ({x, p: ALL.find(p => p.id === x.id)})), live = items.filter(i => i.p);
   const sum = live.reduce((a, i) => a + i.p.price, 0), disc = codeOn() ? Math.round(live.filter(i => !i.p.was).reduce((a, i) => a + i.p.price, 0) * SHOP.codePct / 100) : 0;
-  return {items, live, sum, disc, total: sum - disc};
+  const old = live.reduce((a, i) => a + (i.p.was || i.p.price), 0);
+  return {items, live, sum, old, disc, total: sum - disc};
 }
+let CSTEP = 'list', BUYER = store.get('buyer', {name: '', phone: '', del: 'np', addr: ''});
 function orderText() {
-  const c = cartCalc(), cur = t('cur'), plain = n => money(n).replace(/\u202f/g, ' ');
+  const c = cartCalc(), cur = t('cur'), plain = n => money(n).replace(/\u202f/g, ' '), b = BUYER;
   return [t('orderMsg'), ...c.live.map((i, k) => `${k + 1}. ${name(i.p)}, ID ${i.p.id} — ${plain(i.p.price)} ${cur}`),
-    `${t('sumMsg')}: ${plain(c.sum)} ${cur}${c.disc ? ` (${SHOP.code}: ${plain(c.total)} ${cur})` : ''}`].join('\n');
+    `${t('sumMsg')}: ${plain(c.sum)} ${cur}${c.disc ? ` (${SHOP.code}: ${plain(c.total)} ${cur})` : ''}`,
+    ...(b.name ? [t('buyer', b.name, b.phone, b.del === 'pickup' ? t('fPickup') : `${t('fNp')}, ${b.addr}`)] : [])].join('\n');
 }
+const phoneOk = v => /^(380\d{9}|0\d{9})$/.test(v.replace(/\D/g, ''));
+const fieldErr = (el, ok) => { el.closest('.ff').classList.toggle('err', !ok); return ok; };
 const msgBtns = (text, attr = '') => `<div class="msgs"><a class="msg tg" href="${esc(`https://t.me/${SHOP.tg}?text=${encodeURIComponent(text)}`)}" target="_blank" rel="noopener" ${attr}>${svg(IC.tg, 20, 1.8)}Telegram</a><a class="msg vb" href="${esc(`viber://chat?number=%2B${SHOP.viber}&draft=${encodeURIComponent(text)}`)}" ${attr}>${svg(IC.viber, 20, 1.8)}Viber</a></div>`;
 const head = title => `<div class="shade" data-close></div><aside class="panel" role="dialog" aria-modal="true" aria-label="${esc(title)}">
     <header class="phead"><h2>${esc(title)}</h2><button type="button" class="circle sm" data-close aria-label="${t('close')}">${svg('M6 6l12 12M18 6 6 18', 18, 2)}</button></header>`;
 function cartHTML() {
   const c = cartCalc(), cur = t('cur');
   if (!c.items.length) return head(t('cart')) + `<div class="pbody"><div class="empty">${svg(IC.cart, 44, 1.5)}<h2>${t('cartEmpty')}</h2><p>${t('cartHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div></div></aside>`;
+  const sums = `<dl class="sums"><div><dt>${t('items', c.live.length)}</dt><dd>${money(c.old)} ${cur}</dd></div>
+      ${c.old > c.sum ? `<div class="disc"><dt>${t('saveSum')}</dt><dd>−${money(c.old - c.sum)} ${cur}</dd></div>` : ''}
+      ${c.disc ? `<div class="disc"><dt>${t('codeOff', esc(SHOP.code))}</dt><dd>−${money(c.disc)} ${cur}</dd></div>` : ''}
+      <div class="tot"><dt>${t('total')}</dt><dd>${money(c.total)} ${cur}</dd></div></dl>`;
+  if (CSTEP === 'form' && c.live.length) {
+    const b = BUYER, f = (id, lbl, err, val, type = 'text', extra = '') => `<div class="ff"><label for="${id}">${lbl}</label><input id="${id}" type="${type}" value="${esc(val)}" ${extra}><p class="ferr">${err}</p></div>`;
+    return head(t('order')) + `<div class="pbody"><form class="form" id="orderForm" novalidate>
+      ${f('oName', t('fName'), t('eName'), b.name, 'text', 'autocomplete="name"')}${f('oPhone', t('fPhone'), t('ePhone'), b.phone, 'tel', 'placeholder="+380" autocomplete="tel"')}
+      <div class="ff"><label for="oDel">${t('fDel')}</label><select id="oDel"><option value="np"${b.del === 'np' ? ' selected' : ''}>${t('fNp')}</option><option value="pickup"${b.del === 'pickup' ? ' selected' : ''}>${t('fPickup')}</option></select></div>
+      <div id="addrField"${b.del === 'pickup' ? ' hidden' : ''}>${f('oAddr', t('fAddr'), t('eAddr'), b.addr)}</div></form>${sums}</div>
+      <footer class="pfoot"><button type="button" class="ghost" data-cstep="list">${t('back2')}</button><button type="submit" class="blue" form="orderForm">${t('next')}</button></footer></aside>`;
+  }
+  if (CSTEP === 'send' && c.live.length) return head(t('order')) + `<div class="pbody"><div class="done"><span class="ok">${svg(IC.check, 36, 2.2)}</span><h2>${t('ready')}</h2><p>${t('readyP')}</p></div>${sums}</div>
+      <footer class="pfoot col"><b>${t('sendVia')}</b>${msgBtns(orderText(), 'data-order')}<button type="button" class="link" data-cstep="form">${t('back2')}</button></footer></aside>`;
   return head(`${t('cart')} · ${c.items.length}`) + `<div class="pbody"><ul class="citems">${c.items.map(({x, p}) => `<li class="citem${p ? '' : ' gone'}">
       ${p ? `<a class="cpic pic" href="${toURLfor({p: p.id})}" data-p="${esc(p.id)}">${img(p)}</a>` : `<span class="cpic pic"></span>`}
       <div class="cinfo">${p ? `<a href="${toURLfor({p: p.id})}" data-p="${esc(p.id)}">${esc(name(p))}</a>` : `<span>${esc(x.n)}</span>`}<small>ID ${esc(x.id)}</small>
         <p class="price">${p ? `<b>${money(p.price)} ${cur}</b>${p.was ? `<s>${money(p.was)} ${cur}</s>` : ''}` : `<b>${t('sold')}</b>`}</p></div>
       <button type="button" class="circle sm" data-cart="${esc(x.id)}" aria-label="${t('remove')}">${svg('M6 6l12 12M18 6 6 18', 16, 2)}</button></li>`).join('')}</ul>
-    <dl class="sums"><div><dt>${t('sum')}</dt><dd>${money(c.sum)} ${cur}</dd></div>${c.disc ? `<div class="disc"><dt>${t('codeOff', esc(SHOP.code))}</dt><dd>−${money(c.disc)} ${cur}</dd></div>` : ''}
-      <div class="tot"><dt>${t('total')}</dt><dd>${money(c.total)} ${cur}</dd></div></dl>
-    ${c.disc ? `<p class="hint">${t('codeNote', SHOP.codePct, esc(SHOP.code))}</p>` : ''}</div>
-    <footer class="pfoot col"><b>${t('order')}</b><span class="hint">${t('orderHint')}</span>${c.live.length ? msgBtns(orderText(), 'data-order') : ''}</footer></aside>`;
+    ${sums}${c.disc ? `<p class="hint">${t('codeNote', SHOP.codePct, esc(SHOP.code))}</p>` : ''}</div>
+    <footer class="pfoot"><button type="button" class="blue" data-cstep="form"${c.live.length ? '' : ' disabled'}>${t('order')}</button></footer></aside>`;
 }
 /* ---------- шторки з інформацією ---------- */
 const paras = k => t(k).map(x => `<p>${esc(x)}</p>`).join('');
@@ -341,7 +440,7 @@ let SHEET = 'filters';
 function drawSheet() { const sh = $('#sheet'), st = sh.querySelector('.pbody')?.scrollTop || 0;
   sh.innerHTML = SHEET === 'filters' ? sheetHTML() : SHEET === 'cart' ? cartHTML() : infoHTML(SHEET); sh.querySelector('.pbody').scrollTop = st; }
 function openSheet(kind = 'filters') { SHEET = kind; if (kind === 'filters') D = structuredClone(V); const sh = $('#sheet'); sh.hidden = false; drawSheet(); document.documentElement.classList.add('lock'); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open'))); }
-function closeSheet() { const sh = $('#sheet'); sh.classList.remove('open'); document.documentElement.classList.remove('lock'); setTimeout(() => { if (!sh.classList.contains('open')) sh.hidden = true; }, 320); }
+function closeSheet() { const sh = $('#sheet'); sh.classList.remove('open'); if ($('#pmodal').hidden) document.documentElement.classList.remove('lock'); setTimeout(() => { if (!sh.classList.contains('open')) sh.hidden = true; }, 320); }
 const draft = patch => { D = {...D, f: {...D.f, ...patch}}; drawSheet(); };
 const toggle = (a, x) => a.includes(x) ? a.filter(y => y !== x) : [...a, x];
 
@@ -352,7 +451,7 @@ function footer() {
     <div class="fbrand"><a class="brand" href="${toURLfor({})}" data-go="home"><span class="mark">${svg(IC.logo, 40, 1.5)}</span><span class="bt"><span class="bname">${t('shop')}</span><span class="slogan">${t('slogan')}</span></span></a>
       <p>${t('footAbout')}</p>${msgBtns(LANG === 'ru' ? 'Здравствуйте!' : 'Добрий день!')}</div>
     <nav class="fcol"><h3>${t('catalog')}</h3><a href="${toURLfor({cat: 'sale'})}" data-cat="sale">${t('sale')}</a>${cats.map(id => `<a href="${toURLfor({cat: id})}" data-cat="${id}">${esc(L(CAT[id].name))}</a>`).join('')}<a href="${toURLfor({cat: 'all'})}" data-cat="all">${t('allGoods')}</a></nav>
-    <nav class="fcol"><h3>${t('buyers')}</h3>${['about', 'delivery', 'buyback', 'warranty', 'contacts'].map(k => `<button type="button" data-info="${k}">${t(k)}</button>`).join('')}${codeOn() ? `<button type="button" data-info="code">${t('codeT')}</button>` : ''}<a href="${toURLfor({cat: 'fav'})}" data-go="fav">${t('favs')}</a></nav>
+    <nav class="fcol"><h3>${t('buyers')}</h3>${['about', 'delivery', 'buyback', 'warranty', 'contacts'].map(k => `<a href="${toURLfor({})}#${k}" data-sec="${k}">${t(k)}</a>`).join('')}${codeOn() ? `<button type="button" data-info="code">${t('codeT')}</button>` : ''}<a href="${toURLfor({cat: 'fav'})}" data-go="fav">${t('favs')}</a></nav>
     <div class="fcol"><h3>${t('contacts')}</h3><a class="fphone" href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a>
       <span>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}</span><span>${esc(L(SHOP.metro))}</span><span>${SHOP.hours}, ${t('everyday')}</span>
       <a class="link" href="https://maps.google.com/?q=${encodeURIComponent('Київ, вулиця Вадима Гетьмана, 1')}" target="_blank" rel="noopener">${t('map')} ↗</a></div>
@@ -376,19 +475,18 @@ const skeleton = () => `<div class="hero sk"></div><div class="tiles">${'<span c
 /* ---------- малювання ---------- */
 function render() {
   document.documentElement.lang = LANG;
-  const pp = V.p && ALL.find(x => x.id === V.p);
-  document.title = pp ? `${name(pp)} — ${money(pp.price)} ${t('cur')} | ${t('shop')}` : `${t('shop')} — ${t('slogan').replace('!', '')}`;
+  document.title = `${t('shop')} — ${t('slogan').replace('!', '')}`;
   const focus = document.activeElement?.id === 'q', caret = focus ? $('#q').selectionStart : 0;
   $('#note').textContent = t('preview');
   $('#strip').innerHTML = codeOn() ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
   $('#top').innerHTML = header();
   $('#foot').innerHTML = READY ? footer() : '';
-  $('#main').innerHTML = !READY ? skeleton() : V.p ? productView() : V.cat || V.q ? listView() : homeView();
-  PI = 0; galleryWire();
+  $('#main').innerHTML = !READY ? skeleton() : V.cat || V.q ? listView() : homeView();
   if (!$('#sheet').hidden) drawSheet();
+  if (READY && V.p) showModal(); else if (!$('#pmodal').hidden) hideModal();
   if (focus) { const q = $('#q'); q.focus(); q.setSelectionRange(caret, caret); }
   history.replaceState(history.state, '', toURL());
-  reveal();
+  reveal(); spy();
 }
 // Плавна зміна сторінки: браузер сам переливає старий кадр у новий (View Transitions), де це вміють.
 function smooth(fn) {
@@ -403,28 +501,66 @@ function reveal() {
   els.forEach((e, i) => { e.style.transitionDelay = `${Math.min(i % 6, 5) * 45}ms`; io.observe(e); });
 }
 
+/* ---------- шапка при прокрутці + підсвічування розділу ---------- */
+function spy() {
+  const top = $('#top'), y = scrollY;
+  if (y > 60) top.classList.add('scrolled'); else if (y < 20) top.classList.remove('scrolled');
+  let cur = 'about';
+  if (!V.cat && !V.q) {
+    const off = top.offsetHeight + 80;
+    for (const [k] of PILLS) { const el = document.getElementById(k); if (el && el.getBoundingClientRect().top <= off) cur = k; }
+    if (innerHeight + y >= document.documentElement.scrollHeight - 4 && $('#contacts')) cur = 'contacts';
+  }
+  if (cur === PILL) return; PILL = cur;
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('on', p.dataset.sec === cur));
+  const a = $(`.pill[data-sec="${cur}"]`), nav = $('.pills'); if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: CALM ? 'auto' : 'smooth'});
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { spy(); ticking = false; }); } }, {passive: true});
+function toSection(k) {
+  const jump = () => { const el = document.getElementById(k); if (!el) return; scrollTo({top: el.getBoundingClientRect().top + scrollY - $('#top').offsetHeight - 14, behavior: CALM ? 'auto' : 'smooth'}); };
+  if (V.p) closeProduct();
+  if (V.cat || V.q) { go({}); setTimeout(jump, 80); } else setTimeout(jump, V.p ? 60 : 0);
+}
+
 /* ---------- дії ---------- */
-let toastT;
-function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2400); }
-function go(v, push = true) { count(v.p ? 'p-' + v.p : v.cat ? 'cat-' + v.cat : '/', v.p ? `ID ${v.p}` : ''); smooth(() => { V = {cat: '', sub: '', q: '', sort: '', p: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
-const refine = patch => smooth(() => { V = {...V, ...patch}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); });
+let toastT, TACT = null;
+function toast(s, btn = '', act = null) { const e = $('#toast'); e.innerHTML = `<span>${esc(s)}</span>${btn ? `<button type="button" data-tact>${esc(btn)}</button>` : ''}`; TACT = act; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), btn ? 3200 : 2400); }
+function go(v, push = true) { count(v.cat ? 'cat-' + v.cat : v.q ? 'search' : '/'); smooth(() => { V = {cat: '', sub: '', q: '', sort: '', p: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
+const refine = patch => smooth(() => { V = {...V, ...patch}; LIMIT = 24; history.replaceState(history.state, '', toURL()); render(); });
 function setLang(l) { if (l === LANG) return; smooth(() => { LANG = l; store.set('lang', l); render(); }); }
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
+function setTab(id) { TAB = id; smooth(() => { $('#tabsec').innerHTML = tabSection(); document.querySelectorAll('.tile').forEach(x => { const on = x.dataset.tab === id; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); }); reveal(); }); }
+function openCart() { CSTEP = 'list'; $('#toast').classList.remove('on'); openSheet('cart'); }
+function updateBadges() {
+  const bd = $('[data-cartopen] .badge'); bd.hidden = !CART.length; bd.textContent = CART.length; bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop');
+  const fb = $('.fbadge'); fb.hidden = !FAV.length; fb.textContent = FAV.length; $('.menulist').innerHTML = menuList();
+}
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg],[data-info],[data-cartopen],[data-order],[data-copycode],[data-strip],[data-up],a.msg');
-  const lm = $('.langlist'); if (lm && !lm.hidden && !e.target.closest('.langsel')) lm.hidden = true;
+  if (!e.target.closest('.dd-wrap')) closeDd();
+  if (!e.target.closest('#search')) { const sg = $('#sug'); if (sg) sg.hidden = true; }
+  if (e.target.id === 'overlay') { if (!$('#pmodal').hidden) return closeProduct(); return closeSheet(); }
+  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-dd],[data-fav],[data-cart],[data-slide],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg],[data-info],[data-cartopen],[data-order],[data-copycode],[data-strip],[data-up],[data-sec],[data-tab],[data-pclose],[data-qclear],[data-qall],[data-tact],[data-cstep],a.msg');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const d = a.dataset;
   if (d.order != null) { copy(orderText()); count('click-order-' + (a.classList.contains('tg') ? 'tg' : 'viber'), `${CART.length} шт.`, true); return tgDesktop(e, a); }
   if (a.matches('a.msg') && d.msg == null) { count('click-' + (a.classList.contains('tg') ? 'tg' : 'viber'), '', true); return tgDesktop(e, a); }
   if (d.msg != null) { const pm = ALL.find(x => x.id === V.p); copy(msgText(pm)); count('click-' + (a.classList.contains('tg') ? 'tg' : 'viber'), `ID ${pm.id} ${name(pm)}`, true); return tgDesktop(e, a); }
   e.preventDefault();
+  if (d.tact != null) { $('#toast').classList.remove('on'); return TACT?.(); }
+  if (d.pclose != null) return closeProduct();
   if (d.close != null) return closeSheet();
+  if (d.dd) { const m = a.parentElement.querySelector('.dd'), was = !m.hidden; closeDd(); m.hidden = was; return; }
+  if (d.sec) { closeDd(); return toSection(d.sec); }
+  if (d.tab) return setTab(d.tab);
+  if (d.cstep) { CSTEP = d.cstep; return drawSheet(); }
+  if (d.qclear != null) { const q = $('#q'); q.value = ''; $('#search').classList.remove('has'); $('#sug').hidden = true; q.focus(); return V.q ? refine({q: ''}) : null; }
+  if (d.qall != null) return applySearch();
   if (d.up != null) return scrollTo({top: 0, behavior: CALM ? 'auto' : 'smooth'});
   if (d.info) return openSheet(d.info);
   if (d.strip != null) return openSheet('code');
-  if (d.cartopen != null) return openSheet('cart');
+  if (d.cartopen != null) return openCart();
   if (d.copycode != null) { copy(SHOP.code).then(ok => ok && toast(t('codeCopied'))); return; }
   if (d.filters != null) return openSheet();
   if (d.apply != null) { const v = D; closeSheet(); return refine({f: v.f}); }
@@ -438,15 +574,15 @@ document.addEventListener('click', e => {
   if (d.rm != null) return refine({f: {...V.f, ...ACT[+d.rm][1]}});
   if (d.reset != null) return refine({sub: '', f: EMPTY_F});
   if (d.clearq != null) { $('#q').value = ''; return refine({q: ''}); }
-  if (d.langmenu != null) { const m = $('.langlist'); m.hidden = !m.hidden; return; }
-  if (d.lang) return setLang(d.lang);
+  if (d.lang) { closeDd(); return setLang(d.lang); }
+  if (!$('#sheet').hidden && (d.cat || d.p || d.go)) closeSheet();
+  if (!$('#pmodal').hidden && (d.cat || d.go)) { V = {...V, p: ''}; hideModal(); }
+  closeDd();
   if (d.go === 'home') return go({});
   if (d.go === 'all') return go({cat: 'all'});
   if (d.go === 'fav') return go({cat: 'fav'});
-  if (!$('#sheet').hidden && (d.cat || d.p)) closeSheet();
   if (d.cat) return go({cat: d.cat});
-  if (d.p) { if (d.p === V.p) return; const im = a.closest('.card,.slide')?.querySelector('img');  // фото «перелітає» з картки на сторінку товару
-    document.querySelectorAll('.vt').forEach(x => x.classList.remove('vt')); if (im) im.style.viewTransitionName = 'ph'; return go({p: d.p}); }
+  if (d.p) { $('#sug').hidden = true; return openProduct(d.p); }
   if (d.gal) return galTo(PI + +d.gal);
   if (d.thumb) return galTo(+d.thumb);
   if (d.copy) { copy(d.copy).then(ok => ok && toast(t('idCopy'))); return; }
@@ -455,30 +591,68 @@ document.addEventListener('click', e => {
     copy(url).then(ok => ok && toast(t('linkCopied'))); return; }
   if (d.slide) { showSlide(+d.slide); HOLD = Date.now() + 8000; return; }
   if (d.moreitems != null) { LIMIT += 24; return keepScroll(render); }
-  if (d.fav) { const on = !isFav(d.fav); FAV = on ? [...FAV, d.fav] : FAV.filter(x => x !== d.fav); store.set('fav', FAV); $('.fdot').hidden = !FAV.length;
-    document.querySelectorAll(`[data-fav="${CSS.escape(d.fav)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
-    if (V.cat === 'fav' && !V.p) keepScroll(render);
+  if (d.fav) { const on = !isFav(d.fav); FAV = on ? [...FAV, d.fav] : FAV.filter(x => x !== d.fav); store.set('fav', FAV);
+    document.querySelectorAll(`[data-fav="${CSS.escape(d.fav)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? t('favOn') : t('fav')); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
+    updateBadges();
+    if (V.cat === 'fav') keepScroll(() => { $('#main').innerHTML = listView(); reveal(); });
     return toast(on ? t('favAdded') : t('favRemoved')); }
   if (d.cart) { const p = ALL.find(x => x.id === d.cart) || {id: d.cart}; const on = !inCart(p.id); if (on && !p.price) return;
     CART = on ? [...CART, {id: p.id, n: name(p), pr: p.price}] : CART.filter(x => x.id !== p.id); store.set('cart', CART);
     if (SHEET === 'cart' && !$('#sheet').hidden) drawSheet();
-    document.querySelectorAll(`.wrap [data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-      const lb = b.querySelector('.lbl'); if (lb) lb.textContent = on ? t('inCart') : t('toCart'); else b.setAttribute('aria-label', on ? t('inCart') : t('toCart')); });
-    const bd = $('.badge'); bd.hidden = !CART.length; bd.textContent = CART.length; bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop');
-    return toast(on ? t('added') : t('removed')); }
-  if (d.soon != null) return toast(t('soon'));
+    document.querySelectorAll(`.wrap [data-cart="${CSS.escape(p.id)}"], #pmodal [data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      const lb = b.querySelector('.lbl'), big = !!lb; b.querySelector('svg').outerHTML = svg(on ? IC.check : IC.cart, 20, on ? 2.2 : 1.7);
+      if (big) b.querySelector('.lbl').textContent = on ? t('inCart') : t('toCart'); else b.setAttribute('aria-label', on ? t('inCart') : t('toCart')); });
+    updateBadges();
+    return on ? toast(t('added'), t('open'), openCart) : toast(t('removed')); }
+});
+
+// Форми: замовлення з кошика і викуп техніки. Сервера немає — готовий текст іде в Telegram чи Viber.
+document.addEventListener('submit', e => {
+  const f = e.target; e.preventDefault();
+  if (f.id === 'orderForm') {
+    const n = f.querySelector('#oName'), ph = f.querySelector('#oPhone'), dl = f.querySelector('#oDel'), ad = f.querySelector('#oAddr');
+    let ok = fieldErr(n, n.value.trim().length >= 2); ok = fieldErr(ph, phoneOk(ph.value)) && ok;
+    if (dl.value !== 'pickup') ok = fieldErr(ad, ad.value.trim().length >= 3) && ok;
+    if (!ok) return f.querySelector('.ff.err input')?.focus();
+    BUYER = {name: n.value.trim(), phone: ph.value.trim(), del: dl.value, addr: ad.value.trim()}; store.set('buyer', BUYER);
+    CSTEP = 'send'; return drawSheet();
+  }
+  if (f.id === 'bbForm') {
+    const n = f.querySelector('#bbName'), ph = f.querySelector('#bbPhone'), it = f.querySelector('#bbItem');
+    let ok = fieldErr(n, n.value.trim().length >= 2); ok = fieldErr(ph, phoneOk(ph.value)) && ok; ok = fieldErr(it, it.value.trim().length >= 3) && ok;
+    if (!ok) return f.querySelector('.ff.err input, .ff.err textarea')?.focus();
+    const text = t('bbMsg', n.value.trim(), ph.value.trim(), it.value.trim()), via = e.submitter?.value === 'vb' ? 'vb' : 'tg';
+    copy(text); count('click-buyback-' + via, '', true);
+    const url = via === 'vb' ? `viber://chat?number=%2B${SHOP.viber}&draft=${encodeURIComponent(text)}` : DESK ? `tg://resolve?domain=${SHOP.tg}&text=${encodeURIComponent(text)}` : `https://t.me/${SHOP.tg}?text=${encodeURIComponent(text)}`;
+    if (via === 'tg' && !DESK) open(url, '_blank', 'noopener'); else location.href = url;
+  }
 });
 let qT;
 document.addEventListener('input', e => {
+  const fl = e.target.closest?.('.ff.err'); if (fl) fl.classList.remove('err');
   const k = e.target.dataset?.num;
   if (k) { const v = +e.target.value.replace(/\D/g, '') || 0; D.f[k] = v; if (k[0] === 'p' && v) e.target.value = money(v);
     const n = ALL.filter(p => pass(p, D)).length, b = $('[data-apply]'); b.textContent = t('show', n); b.disabled = !n; return; }
-  if (e.target.id !== 'q') return; clearTimeout(qT);
-  qT = setTimeout(() => { const q = e.target.value.trim(); V = {...V, q}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); }, 180); });
-document.addEventListener('change', e => { if (e.target.id === 'sort') refine({sort: e.target.value}); });
-document.addEventListener('keydown', e => { if (V.p && $('#sheet').hidden && !/INPUT|SELECT/.test(document.activeElement?.tagName) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return galTo(PI + (e.key === 'ArrowLeft' ? -1 : 1));
-  if (e.key !== 'Escape') return; if (!$('#sheet').hidden) closeSheet(); else if ($('.langlist') && !$('.langlist').hidden) $('.langlist').hidden = true; });
-addEventListener('popstate', () => smooth(() => { V = fromURL(); render(); }));
+  if (e.target.id !== 'q') return; clearTimeout(qT); qT = setTimeout(suggest, 120); });
+document.addEventListener('focusin', e => { if (e.target.id === 'q' && e.target.value) suggest(); });
+document.addEventListener('change', e => { if (e.target.id === 'sort') refine({sort: e.target.value}); if (e.target.id === 'oDel') { const af = $('#addrField'); af.hidden = e.target.value === 'pickup'; } });
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'q') {
+    const items = [...document.querySelectorAll('#sug button')];
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length && !$('#sug').hidden) { e.preventDefault(); HL = (HL + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((b, i) => b.classList.toggle('hl', i === HL)); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (HL >= 0 && items[HL] && !$('#sug').hidden) items[HL].click(); else applySearch(); return; }
+    if (e.key === 'Escape') { $('#sug').hidden = true; return; }
+  }
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('#q').focus(); return; }
+  if (!$('#pmodal').hidden && $('#sheet').hidden && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return galTo(PI + (e.key === 'ArrowLeft' ? -1 : 1));
+  if (e.key !== 'Escape') return;
+  if (!$('#sheet').hidden) closeSheet(); else if (!$('#pmodal').hidden) closeProduct(); else closeDd();
+});
+addEventListener('popstate', () => {
+  const nv = fromURL(), same = ['cat', 'sub', 'q', 'sort'].every(k => nv[k] === V[k]) && JSON.stringify(nv.f) === JSON.stringify(V.f);
+  if (same) { V = nv; if (V.p) showModal(); else hideModal(); return; }
+  smooth(() => { V = nv; render(); });
+});
 
 // Банер гортається сам кожні 6 с; пауза, коли людина торкнулась чи навела мишу.
 let HOLD = 0;
