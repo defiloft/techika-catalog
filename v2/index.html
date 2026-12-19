@@ -3,37 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Техніка з Європи | Вигідно</title>
+<title>Техніка з Європи — Вигідно</title>
 <!-- Новий сайт у роботі: поки що не для Google. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F7F1E6">
+<meta name="theme-color" content="#F4F6FA">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
-<!-- Статистика (GoatCounter, без cookie): на справжньому сайті відвідування рахуються як «/» або «/ru/», кліки — подіями; у перегляді /v2/ нічого не рахуємо. -->
-<script>window.goatcounter = {no_onload: /\/v2\//.test(location.pathname), path: () => /^\/ru\//.test(location.pathname) ? '/ru/' : '/'};</script>
-<script data-goatcounter="https://techika-catalog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>/* Telegram на комп’ютері: кнопки t.me відкривають застосунок Telegram напряму (tg://resolve), бо t.me у деяких мережах не відкривається. */
-(function(){var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);if(mob)return;
-window.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(!a)return;
-var u;try{u=new URL(a.href)}catch(_){return}var d=u.pathname.split('/')[1];if(!/^[A-Za-z0-9_]{4,}$/.test(d))return;
-var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?domain='+d+(t?'&text='+encodeURIComponent(t):'');});})();</script>
-<script src="core.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <p class="note" id="note"></p>
-<div class="page">
-  <header id="head"></header>
+<div class="wrap">
+  <button type="button" class="strip" id="strip" data-soon></button>
+  <header class="top" id="top"></header>
   <main id="main"></main>
-  <footer class="foot" id="foot"></footer>
 </div>
-<div class="sheet" id="fsheet" hidden></div>
-<div class="sheet" id="isheet" hidden></div>
-<button type="button" class="cartbar" id="cartbar" data-sh="cart" hidden></button>
-<div id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
