@@ -67,11 +67,14 @@ function warrantyOf(t) {
   return {n, unit: u.startsWith('дн') ? 'd' : u.startsWith('міс') ? 'm' : 'y', months: u.startsWith('дн') ? n / 30 : u.startsWith('міс') ? n : n * 12};
 }
 
+// Описки в брендах у дописах.
+const BRAND_FIX = {cndy: 'Candy', electolux: 'Electrolux', ellectrolux: 'Electrolux', grindig: 'Grundig', indsesit: 'Indesit', 'аmica': 'Amica', 'grünhelm': 'Grunhelm', evermed: 'Evermed', delonghi: "De'Longhi"};
+
 // Назва з тексту, коли бот не розпізнав бренд і модель: перший змістовний рядок після цін.
 const META = /^(ID\s*\d|тип\s|макс|.*ціна|.*знижк|.*\bNEW\b|.*сток|.*медичн|товар з|вул\.|гаранті|\d+\s*(міс|дн))/i;
 const TYPE = /^(степпер|бігова доріжка|орбітрек|велотренажер|холодильник|морозильна камера|пральна машина|кавомашина|телевізор)\s*/i;
-function nameFrom(t) {
-  const lines = t.split('\n').map(l => l.replace(/[^\p{L}\p{N}\s.\/+-]/gu, '').trim()).filter(Boolean);
+function nameFrom(t, skip = '') {
+  const lines = t.split('\n').map(l => l.replace(/[^\p{L}\p{N}\s.\/+-]/gu, '').trim()).filter(l => l && l !== skip && !/^(ctok|сток|mxп|мхп)$/i.test(l));
   const i = lines.findIndex(l => !META.test(l)); if (i < 0) return ['', ''];
   let first = lines[i].replace(TYPE, '').trim(), next = lines[i + 1] || '';
   if (!first) { first = next; next = lines[i + 2] || ''; }
@@ -85,8 +88,13 @@ export function toProduct(p) {
   const prices = [...t.matchAll(/ціна\D{0,6}(\d[\d\s]{2,8}?)\s*грн/gi)].map(m => num(m[1])).filter(Boolean);
   const price = prices.length > 1 ? prices[prices.length - 1] : prices[0] || num(p.price);
   const was = prices.length > 1 ? Math.max(...prices.slice(0, -1)) : 0;
-  let brand = /^ID\d/i.test(p.brand || '') ? '' : String(p.brand || '').trim(), model = String(p.model || '').trim();
-  if (!brand && !model) [brand, model] = nameFrom(t);
+  let brand = String(p.brand || '').trim(), model = String(p.model || '').trim();
+  const glued = brand.match(/^(Hisense|Samsung|Bosch|Beko|Gorenje)([A-Z0-9-]{5,})$/);
+  if (glued) [brand, model] = [glued[1], (glued[2] + ' ' + model).trim()];
+  if (/^ID\d|^(ctok|сток|mxп|new|як)$/i.test(brand) || /\d/.test(brand) && !model) [brand, model] = nameFrom(t, /\d/.test(brand) && /^(SPT|ID)/.test(brand) ? brand : '');
+  if (/\d/.test(brand) && !/\p{Ll}/u.test(brand) && !model) [brand, model] = ['', brand];  // у дописі лише модель
+  if (brand === 'El' && /^Fresco/.test(model)) [brand, model] = ['El Fresco', model.replace(/^Fresco\s*/, '')];
+  brand = BRAND_FIX[brand.toLowerCase()] || brand;
   if (!id || !price || !(brand || model)) return null;
   const cat = categoryOf(p, t), low = t.toLowerCase();
   const photos = [...new Set([...(p.images || []), ...(p.extra || [])])];
@@ -98,6 +106,8 @@ export function toProduct(p) {
     h: grab(t, /висота\D{0,4}(\d+(?:[.,]\d)?)/i), w: grab(t, /ширина\D{0,4}(\d+(?:[.,]\d)?)/i), d: grab(t, /глибина\D{0,4}(\d+(?:[.,]\d)?)/i),
     cooling, diag: grab(t, /(\d{2,3})\s*(?:дюйм|″|")/i), sets: grab(t, /(\d{1,2})\s*комплект/i),
     heatpump: /тепловий насос/.test(low), warranty: warrantyOf(t),
+    fuel: /газ|автопідпал/.test(low) ? (/електр|духовка електр|електродухов/.test(low) ? 'combi' : 'gas') : /електр|склокерам|індукц|інфрачерв/.test(low) ? 'electric' : '',
+    induction: /індукц/.test(low), grill: /гриль\s*(є|так)/.test(low), smart: /smart/i.test(t),
   };
 }
 export const off = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
@@ -106,5 +116,37 @@ export async function load(root) {
   const r = await fetch(new URL('products.json', root), {cache: 'no-cache'}); const d = await r.json(), seen = new Set(), list = [];
   for (const raw of d.products || []) { const p = toProduct(raw); if (p && !seen.has(p.id)) { seen.add(p.id); list.push(p); } }
   list.sort((a, b) => (b.date > a.date) - (b.date < a.date));
+  // Один бренд — одне написання (Ardo/ARDO → найчастіше).
+  const spell = new Map(); for (const p of list) { const k = p.brand.toLowerCase(), m = spell.get(k) || new Map(); m.set(p.brand, (m.get(p.brand) || 0) + 1); spell.set(k, m); }
+  for (const p of list) { const m = spell.get(p.brand.toLowerCase()); p.brand = [...m].sort((a, b) => b[1] - a[1])[0][0]; }
   return {list, updated: d.updated || ''};
+}
+
+// Підрозділи категорій: id, назва uk/ru, умова.
+export const SUBS = {
+  washers: [['narrow', ['Вузькі, до 45 см', 'Узкие, до 45 см'], p => p.d && p.d <= 45], ['big', ['Від 8 кг', 'От 8 кг'], p => p.kg >= 8], ['fast', ['Віджим від 1400', 'Отжим от 1400'], p => p.rpm >= 1400]],
+  fridges: [['nofrost', ['No Frost', 'No Frost'], p => p.cooling === 'nofrost'], ['drip', ['Крапельні', 'Капельные'], p => p.cooling === 'drip'], ['tall', ['Високі, від 180 см', 'Высокие, от 180 см'], p => p.h >= 180], ['small', ['Невеликі, до 1 м', 'Небольшие, до 1 м'], p => p.h && p.h < 100], ['wide', ['Широкі, від 70 см', 'Широкие, от 70 см'], p => p.w >= 70]],
+  freezers: [['tall', ['Високі', 'Высокие'], p => p.h >= 100], ['low', ['Низькі, до 1 м', 'Низкие, до 1 м'], p => p.h && p.h < 100], ['nofrost', ['No Frost', 'No Frost'], p => p.cooling === 'nofrost']],
+  stoves: [['gas', ['Газові', 'Газовые'], p => p.fuel === 'gas'], ['combi', ['Комбіновані', 'Комбинированные'], p => p.fuel === 'combi'], ['electric', ['Електричні', 'Электрические'], p => p.fuel === 'electric'], ['narrow', ['Вузькі, до 50 см', 'Узкие, до 50 см'], p => p.w && p.w <= 50]],
+  hobs: [['gas', ['Газові', 'Газовые'], p => p.fuel === 'gas'], ['induction', ['Індукційні', 'Индукционные'], p => p.induction], ['electric', ['Електричні', 'Электрические'], p => p.fuel === 'electric' && !p.induction]],
+  ovens: [['grill', ['З грилем', 'С грилем'], p => p.grill], ['gas', ['Газові', 'Газовые'], p => p.fuel === 'gas']],
+  dishwashers: [['narrow', ['Вузькі, 45 см', 'Узкие, 45 см'], p => p.w && p.w <= 45], ['full', ['Повнорозмірні, 60 см', 'Полноразмерные, 60 см'], p => p.w >= 55]],
+  dryers: [['heatpump', ['З тепловим насосом', 'С тепловым насосом'], p => p.heatpump], ['big', ['Від 8 кг', 'От 8 кг'], p => p.kg >= 8]],
+};
+
+// Пошук: усі слова запиту мають знайтися в описі товару. Знає російські й українські назви та бренди кирилицею.
+const ALIAS = {бош: 'bosch', сименс: 'siemens', сіменс: 'siemens', самсунг: 'samsung', лж: 'lg', электролюкс: 'electrolux', електролюкс: 'electrolux', аег: 'aeg', миле: 'miele', міле: 'miele',
+  горенье: 'gorenje', гореньє: 'gorenje', беко: 'beko', индезит: 'indesit', індезит: 'indesit', вирпул: 'whirlpool', вірпул: 'whirlpool', ханса: 'hansa', аристон: 'ariston',
+  либхер: 'liebherr', лібхер: 'liebherr', хайсенс: 'hisense', хісенс: 'hisense', занусси: 'zanussi', занусі: 'zanussi', канди: 'candy', кенді: 'candy', шарп: 'sharp', саеко: 'saeco', делонги: 'delonghi', бу: 'бу', б: 'бу'};
+export const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[ʼ’']/g, '').replace(/[^0-9a-zа-яіїєґ]+/gi, ' ').trim();
+export function indexText(p) {
+  const c = CAT[p.cat];
+  return norm([p.id, p.brand, p.model, String(p.model).replace(/[\s\-\/]/g, ''), ...c.name, ...c.one, p.was ? 'знижка скидка розпродаж распродажа' : '',
+    p.isNew ? 'нова новая новый new' : 'бу вживана б/у', p.cooling === 'nofrost' ? 'no frost нофрост' : p.cooling === 'drip' ? 'крапельна капельная' : '',
+    p.fuel === 'gas' ? 'газова газовая' : p.fuel === 'electric' ? 'електрична электрическая' : p.fuel === 'combi' ? 'комбінована комбинированная' : '', p.induction ? 'індукційна индукционная' : '',
+    p.kg ? p.kg + 'кг' : '', p.heatpump ? 'тепловий насос тепловой насос' : ''].join(' '));
+}
+export function matches(idx, q) {
+  const words = norm(q).split(' ').filter(Boolean).map(w => ALIAS[w] || w);
+  return words.every(w => idx.includes(w.length > 4 ? w.slice(0, -1) : w));
 }
