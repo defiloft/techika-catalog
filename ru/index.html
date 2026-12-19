@@ -534,6 +534,35 @@ mark{box-shadow:inset 0 -.42em #1a56f033}
   .cartbtn,.catbtn{width:52px;height:52px}.lsum{height:52px;padding:0 18px}
   .nyrib+.top,.top{padding-top:14px}
 }
+/* ===== Дизайн Андрія, крок 2: великий темний банер із найбільшою знижкою ===== */
+.bfslides:has(.hero){margin-top:2px;margin-bottom:20px}
+.bfslides:has(.hero) .bftrack{border-radius:22px;box-shadow:0 10px 30px #0f16302e}
+.bfs.hero{position:relative;overflow:hidden;align-items:stretch;min-height:210px;padding:0;background:#151a24;background-image:radial-gradient(120% 140% at 0% 0%,#232a38 0,#121620 60%)}
+.hero .hph{position:absolute;top:0;right:0;bottom:0;width:52%;background:#2a2f38}
+.hero .hph img,.hero .hph svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141923 0%,#14192399 22%,#14192300 55%),linear-gradient(0deg,#14192366,#14192300 40%)}
+.hero .hpct{position:absolute;top:14px;right:14px;z-index:2;padding:4px 12px;border-radius:999px;background:var(--marker);color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 14px #1a56f066}
+.hero .htxt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:62%;padding:20px 18px 34px}
+.hero .up{color:#aab2c0;letter-spacing:.08em}
+.hero b{font-size:22px;font-weight:700;line-height:1.15;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .hprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:4px}
+.hero .hprice strong{font-size:22px;font-weight:700;color:#fff;white-space:nowrap}
+.hero .hprice s{font-size:14px;color:#ffffff80;margin:0;white-space:nowrap}
+.hero .hbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--marker);color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 18px #1a56f055}
+.bfs.hero:hover .hbtn{background:#1346cc}
+.bfslides:has(.hero) .bfdots{position:absolute;left:0;right:0;bottom:12px;margin:0;z-index:3;pointer-events:none}
+.bfslides:has(.hero) .bfdots i{width:8px;height:8px;background:#ffffff59}.bfslides:has(.hero) .bfdots i.on{width:8px;background:var(--marker);box-shadow:0 0 0 2px #ffffff40}
+@media(min-width:960px){
+  .bfs.hero{min-height:280px}
+  .hero .hph{width:50%}
+  .hero .htxt{width:58%;padding:36px 48px 46px;gap:6px}
+  .hero .up{font-size:14px}
+  .hero b{font-size:42px;letter-spacing:-.01em}
+  .hero .hprice strong{font-size:36px}.hero .hprice s{font-size:22px}
+  .hero .hbtn{min-height:50px;padding:0 26px;font-size:16px;margin-top:16px}
+  .hero .hpct{top:22px;right:22px;padding:6px 18px;font-size:28px}
+  .bfslides:has(.hero) .bfdots{bottom:18px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
@@ -1629,6 +1658,12 @@ function promo() {
         codeSlide(),
         ...cats.map(([c, xs], i) => `<button type="button" class="bfs${i ? '' : ' blue'}" data-cat="sale"><span class="big" aria-hidden="true">−${Math.max(...xs.map(pct))}%</span><span><span class="up">${esc(CAT[c].name)}</span><b>${goods(xs.length)} со скидкой</b><small>Только до ${until}</small></span></button>`)].filter(Boolean);
     return slidesHTML(slides, 'Black Friday');
+  }
+  // Великий темний банер (дизайн Андрія): 4 товари з найбільшою знижкою, фото праворуч.
+  if (top) {
+    const hpic = p => p.photos[0] ? `<img src="${esc(p.photos[0])}" alt="" decoding="async" draggable="false" data-cat="${p.cat}">` : illustration(p.cat, '');
+    const best = [...sale].sort((a, b) => pct(b) - pct(a)).slice(0, 4);
+    return slidesHTML(best.map((p, i) => `<a class="bfs hero" href="${esc(toURL(S, p.id))}" data-open="${esc(p.id)}"><span class="hph">${hpic(p)}</span><span class="hpct">−${pct(p)}%</span><span class="htxt">${i ? `<span class="up">${esc(CAT[p.cat]?.name || '')}</span>` : '<span class="up">Самая большая скидка</span>'}<b>${esc(nameOf(p))}</b><span class="hprice"><strong>${money(p.price)} ${SHOP.currency}</strong><s>${money(p.oldPrice)} ${SHOP.currency}</s></span><span class="hbtn">Подробнее <span aria-hidden="true">→</span></span></span></a>`), 'Самые большие скидки');
   }
   // Новорічний час: зелений слайд із ялинкою і відліком до Нового року + найбільша знижка + код.
   if (NY && top) {
