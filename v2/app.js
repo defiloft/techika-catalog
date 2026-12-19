@@ -1,5 +1,5 @@
 // Новий сайт «Техніка з Європи», написаний з нуля (грудень 2026). Одна сторінка, дві мови, плавні переходи.
-import {SHOP, CATS, CAT, SUBS, SALE_ICON, off, load, indexText, matches} from './data.js';
+import {SHOP, CATS, CAT, SUBS, SALE_ICON, off, load, norm, indexText, matches} from './data.js';
 import {T} from './i18n.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -24,7 +24,7 @@ const EMPTY_F = {pmin: 0, pmax: 0, brands: [], cond: [], kg: 0, war: 0, wmax: 0,
 let V = fromURL();
 function fromURL() {
   const u = new URLSearchParams(location.search), n = k => +u.get(k) || 0, pr = (u.get('price') || '').split('-');
-  return {cat: u.get('cat') || '', sub: u.get('sub') || '', q: u.get('q') || '', sort: u.get('sort') || '',
+  return {cat: u.get('cat') || '', sub: u.get('sub') || '', q: u.get('q') || '', sort: u.get('sort') || '', p: u.get('p') || '',
     f: {...EMPTY_F, pmin: +pr[0] || 0, pmax: +pr[1] || 0, brands: (u.get('brand') || '').split(',').filter(Boolean), cond: (u.get('cond') || '').split(',').filter(Boolean),
       kg: n('kg'), war: n('war'), wmax: n('w'), dmax: n('d'), hmax: n('h')}};
 }
@@ -49,6 +49,9 @@ const IC = {
   recycle: 'M7 7.5 9.5 3.5l2.6 4M5 12l-2 3.5h5M19 12l2 3.5h-5M9.5 3.5 6 9.5M14 20.5h-7l-1.5-2.5M21 15.5l-3.5 5h-3.5M15.5 7.5 18 12',
   shield: 'M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6zM8.8 12l2.2 2.2 4.2-4.4', phone: 'M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.3 20 4 13.7 3.5 5.6A1.5 1.5 0 0 1 5 4z',
   heart: 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z', arrow: 'M5 12h14M13 6l6 6-6 6', down: 'M6 9l6 6 6-6', left: 'M19 12H5M11 6l-6 6 6 6',
+  share: 'M12 15V4M8 8l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7', copy: 'M9 9h10v10H9zM5 15V5h10', right: 'M9 6l6 6-6 6',
+  pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', clock: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 7.5V12l3 2',
+  tg: 'M21 4 3 11l6 2.2M21 4l-3 16-9-6.8M21 4 9 13.2V19l3-3.4', viber: 'M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-5L8 20v-3.5H7A3.5 3.5 0 0 1 3.5 13V7A3.5 3.5 0 0 1 7 3.5zM9 7.5c0 3 2.5 5.5 5.5 5.5M12.5 7.5a2 2 0 0 1 2 2',
   logo: 'M4 9h12v12H4zM4 12h12M6.5 10.5h2M10 16.5a2.5 2.5 0 1 1 0 .01M18 4h3v17h-3zM18 9h3M19.5 6v1.5M19.5 11v2M7 7l1-3h4l1 3',
 };
 const catIcon = (id, s) => svg(id === 'sale' ? SALE_ICON : CAT[id].icon, s);
@@ -84,7 +87,7 @@ function hero(list) {
   return `<section class="hero" aria-roledescription="carousel"><div class="slides">${list.map((p, i) => `<article class="slide${i === SLIDE ? ' on' : ''}" aria-hidden="${i !== SLIDE}">
       <div class="htxt"><p class="kicker">${t('biggest')}</p><h2>${esc(name(p))}</h2>
         <p class="hprice"><b>${money(p.price)} ${t('cur')}</b><s>${money(p.was)} ${t('cur')}</s></p>
-        <button type="button" class="dark" data-soon>${t('more')} ${svg(IC.arrow, 18, 2)}</button></div>
+        <button type="button" class="dark" data-p="${esc(p.id)}">${t('more')} ${svg(IC.arrow, 18, 2)}</button></div>
       <div class="hpic pic">${img(p, '', i === 0)}</div><span class="hoff">−${off(p)}%</span></article>`).join('')}</div>
     ${list.length > 1 ? `<div class="dots">${list.map((_, i) => `<button type="button" data-slide="${i}" aria-label="${i + 1}"${i === SLIDE ? ' class="on"' : ''}></button>`).join('')}</div>` : ''}</section>`;
 }
@@ -181,6 +184,78 @@ function listView() {
       : `<div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('nothing')}</h2><p>${t('nothingHint')}</p>${nf || V.sub ? `<button type="button" class="blue" data-reset>${t('resetAll')}</button>` : `<button type="button" class="blue" data-cat="all">${t('allGoods')}</button>`}</div>`}</section>`;
 }
 
+/* ---------- сторінка товару ---------- */
+const fmtWar = w => w.unit === 'd' ? t('days', w.n) : w.unit === 'm' ? t('months', w.n) : t('years', w.n);
+const codePrice = p => SHOP.code && !p.was && new Date() <= new Date(SHOP.codeUntil + 'T23:59:59') ? p.price * (1 - SHOP.codePct / 100) : 0;
+const pageURL = p => location.origin + urlOf({p: p.id, f: EMPTY_F});
+const msgText = p => `${t('msg', name(p), p.id, money(p.price).replace(/\u202f/g, ' '))}\n${pageURL(p)}${codePrice(p) ? `\n${SHOP.code}` : ''}`;
+const tgLink = p => `https://t.me/${SHOP.tg}?text=${encodeURIComponent(msgText(p))}`;
+const viberLink = p => `viber://chat?number=%2B${SHOP.viber}&draft=${encodeURIComponent(msgText(p))}`;
+function specs(p) {
+  const rows = [[t('sCat'), L(CAT[p.cat]?.one || CAT.other.one)], [t('sBrand'), p.brand], [t('sModel'), p.model],
+    [t('cond'), p.stock ? t('stock') : t(p.isNew ? 'condNew' : 'condUsed')],
+    [t('sSize'), p.h || p.w || p.d ? `${[p.h, p.w, p.d].map(x => x || '—').join(' × ')} ${t('cm')}` : ''],
+    [t('sKg'), p.kg && `${p.kg} ${t('kg')}`], [t('sRpm'), p.rpm && `${p.rpm} ${t('rpm')}`],
+    [t('sCool'), p.cooling === 'nofrost' ? 'No Frost' : p.cooling === 'drip' ? t('drip') : ''],
+    [t('sFuel'), ['stoves', 'hobs', 'ovens'].includes(p.cat) ? (p.induction ? t('induction') : p.fuel ? t(p.fuel) : '') : ''],
+    [t('grill'), p.grill && t('yes')], [t('sHeat'), p.heatpump && t('heat')], [t('sDiag'), p.diag && `${p.diag}${t('inch')}`], [t('sSets'), p.sets],
+    ['Smart TV', p.cat === 'tv' && p.smart && t('yes')], [t('warranty'), p.warranty && fmtWar(p.warranty)], ['ID', p.id]];
+  return rows.filter(r => r[1]).map(([k, v]) => `<div class="srow"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+// Рядки допису, яких немає в характеристиках (особливості, комплектація тощо).
+const KNOWN = /^(id\s*\d|.*ціна|.*грн|.*сток|.*\bnew\b|вул|.*гаранті|товар з|.*кг\s*завантаж|.*оберт|висота|ширина|глибина|.*крапельн|.*no\s*frost|.*ноу\s*фрост|гриль\s*(є|так))/i;
+function postLines(p) {
+  const nm = norm(name(p));
+  return p.text.split('\n').map(l => l.replace(/[^\p{L}\p{N}\s.,:;()%\/+×x"″-]/gu, '').replace(/\s+/g, ' ').trim())
+    .filter(l => l.length > 2 && !KNOWN.test(l) && norm(l) !== nm && !nm.includes(norm(l)) && !norm(l).includes(nm || '\u0000')).slice(0, 12);
+}
+let PI = 0;
+function gallery(p) {
+  const ph = p.photos.length ? p.photos : [''], n = ph.length;
+  return `<div class="gallery"><div class="gal" tabindex="0" aria-label="${esc(name(p))}">${ph.map((u, i) => `<div class="gpic pic">${u ? `<img src="${esc(src(u))}" alt="${esc(t('photo', i + 1, n))}"${i ? ' loading="lazy"' : ' class="ok vt" fetchpriority="high"'} decoding="async" onload="this.classList.add('ok')" onerror="this.closest('.pic')?.classList.add('nophoto');this.remove()">` : ''}</div>`).join('')}</div>
+    ${off(p) ? `<span class="off big">−${off(p)}%</span>` : ''}
+    ${n > 1 ? `<button type="button" class="circle gnav prev" data-gal="-1" aria-label="${t('prev')}">${svg(IC.left, 20, 2)}</button><button type="button" class="circle gnav next" data-gal="1" aria-label="${t('next')}">${svg(IC.arrow, 20, 2)}</button>
+      <div class="gdots">${ph.map((_, i) => `<span${i ? '' : ' class="on"'}></span>`).join('')}</div>` : ''}</div>
+    ${n > 1 ? `<div class="thumbs">${ph.map((u, i) => `<button type="button" class="thumb pic${i ? '' : ' on'}" data-thumb="${i}" aria-label="${esc(t('photo', i + 1, n))}"><img src="${esc(src(u))}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('')}</div>` : ''}`;
+}
+function productView() {
+  const p = ALL.find(x => x.id === V.p);
+  const crumb = (c, last) => `<nav class="crumbs"><a href="${toURLfor({})}" data-go="home">${t('home')}</a>${svg(IC.right, 14, 2)}${c ? `<a href="${toURLfor({cat: c})}" data-cat="${c}">${esc(L(CAT[c].name))}</a>${svg(IC.right, 14, 2)}` : ''}<span>${esc(last)}</span></nav>`;
+  if (!p) return `<section class="list">${crumb('', V.p)}<div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('gone')}</h2><p>${t('goneHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div></section>`;
+  const cp = codePrice(p), lines = postLines(p), fav = isFav(p.id), cart = inCart(p.id);
+  const sim = ALL.filter(x => x.id !== p.id && x.cat === p.cat).map(x => [x, Math.abs(Math.log(x.price / p.price)) - (x.brand === p.brand ? .15 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, 10).map(x => x[0]);
+  return `<section class="product">${crumb(p.cat !== 'other' ? p.cat : '', name(p))}
+    <div class="pgrid"><div class="pleft">${gallery(p)}</div>
+    <div class="pright">
+      <div class="ptags"><button type="button" class="idchip" data-copy="${esc(p.id)}" aria-label="ID ${esc(p.id)}">ID ${esc(p.id)} ${svg(IC.copy, 15, 2)}</button>
+        <span class="tag${p.isNew || p.stock ? ' new' : ''}">${p.stock ? 'Сток' : t(p.isNew ? 'condNew' : 'condUsed')}</span>${p.warranty ? `<span class="tag">${svg(IC.shield, 15, 2)}${fmtWar(p.warranty)}</span>` : ''}</div>
+      <h1 class="ptitle">${esc(name(p))}</h1><p class="pcat">${esc(L(CAT[p.cat].one))}</p>
+      <div class="pprice"><b>${money(p.price)} ${t('cur')}</b>${p.was ? `<s>${money(p.was)} ${t('cur')}</s><span class="save">${t('save', money(p.was - p.price))}</span>` : ''}</div>
+      ${cp ? `<p class="pcode">${svg(SALE_ICON, 16, 2)}${t('withCode', esc(SHOP.code), money(cp))}</p>` : ''}
+      <div class="pbuy"><button type="button" class="blue buy${cart ? ' on' : ''}" data-cart="${esc(p.id)}" aria-pressed="${cart}">${svg(IC.cart, 20)}<span class="lbl">${cart ? t('inCart') : t('toCart')}</span></button>
+        <button type="button" class="circle heart big${fav ? ' on' : ''}" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? t('favOn') : t('fav')}">${svg(IC.heart, 22, 1.8)}</button>
+        <button type="button" class="circle big" data-share aria-label="${t('share')}">${svg(IC.share, 22, 1.8)}</button></div>
+      <div class="ask"><h2>${t('ask')}</h2><p>${t('askHint')}</p>
+        <div class="msgs"><a class="msg tg" href="${esc(tgLink(p))}" target="_blank" rel="noopener" data-msg>${svg(IC.tg, 20, 1.8)}Telegram</a><a class="msg vb" href="${esc(viberLink(p))}" data-msg>${svg(IC.viber, 20, 1.8)}Viber</a></div></div>
+      <ul class="perks">
+        <li>${svg(IC.pin, 22)}<div><b>${t('pickup')}</b><span>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}, ${esc(L(SHOP.metro))}</span><span>${svg(IC.clock, 14, 2)} ${SHOP.hours}, ${t('everyday')}</span></div></li>
+        <li>${svg(IC.truck, 22)}<div><b>${t('ship')}</b><span>${t('shipHint')}</span></div></li>
+        ${p.warranty ? `<li>${svg(IC.shield, 22)}<div><b>${t('warranty')} ${fmtWar(p.warranty)}</b><span>${t('warHint')}</span></div></li>` : ''}
+      </ul>
+    </div></div>
+    <div class="pinfo"><section class="box"><h2>${t('specs')}</h2><dl class="specs">${specs(p)}</dl></section>
+      ${lines.length ? `<section class="box"><h2>${t('fromPost')}</h2><ul class="post">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : ''}</div>
+  </section>` + shelf(t('similar'), sim, p.cat !== 'other' ? `<a class="more" href="${toURLfor({cat: p.cat})}" data-cat="${p.cat}">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>` : '');
+}
+function galleryWire() {
+  const g = $('.gal'); if (!g) return;
+  g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); if (i === PI) return; PI = i;
+    document.querySelectorAll('.gdots span').forEach((d, k) => d.classList.toggle('on', k === i));
+    document.querySelectorAll('.thumb').forEach((d, k) => d.classList.toggle('on', k === i)); }, {passive: true});
+}
+const galTo = i => { const g = $('.gal'); if (!g) return; const n = g.children.length; i = (i + n) % n; g.scrollTo({left: i * g.clientWidth, behavior: CALM ? 'auto' : 'smooth'}); };
+async function copy(s) { try { await navigator.clipboard.writeText(s); return true; } catch { return false; } }
+
 /* ---------- шторка фільтрів (чернетка D, застосовується кнопкою) ---------- */
 let D = null;
 const PRICES = [[0, 5000], [5000, 10000], [10000, 20000], [20000, 0]];
@@ -217,12 +292,14 @@ const skeleton = () => `<div class="hero sk"></div><div class="tiles">${'<span c
 /* ---------- малювання ---------- */
 function render() {
   document.documentElement.lang = LANG;
-  document.title = `${t('shop')} — ${t('slogan').replace('!', '')}`;
+  const pp = V.p && ALL.find(x => x.id === V.p);
+  document.title = pp ? `${name(pp)} — ${money(pp.price)} ${t('cur')} | ${t('shop')}` : `${t('shop')} — ${t('slogan').replace('!', '')}`;
   const focus = document.activeElement?.id === 'q', caret = focus ? $('#q').selectionStart : 0;
   $('#note').textContent = t('preview');
   $('#strip').innerHTML = SHOP.code ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
   $('#top').innerHTML = header();
-  $('#main').innerHTML = !READY ? skeleton() : V.cat || V.q ? listView() : homeView();
+  $('#main').innerHTML = !READY ? skeleton() : V.p ? productView() : V.cat || V.q ? listView() : homeView();
+  PI = 0; galleryWire();
   if (D && !$('#sheet').hidden) drawSheet();
   if (focus) { const q = $('#q'); q.focus(); q.setSelectionRange(caret, caret); }
   history.replaceState(history.state, '', toURL());
@@ -244,16 +321,18 @@ function reveal() {
 /* ---------- дії ---------- */
 let toastT;
 function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2400); }
-function go(v, push = true) { smooth(() => { V = {cat: '', sub: '', q: '', sort: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
+function go(v, push = true) { smooth(() => { V = {cat: '', sub: '', q: '', sort: '', p: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
 const refine = patch => smooth(() => { V = {...V, ...patch}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); });
 function setLang(l) { if (l === LANG) return; smooth(() => { LANG = l; store.set('lang', l); render(); }); }
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems]');
+  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg]');
   const lm = $('.langlist'); if (lm && !lm.hidden && !e.target.closest('.langsel')) lm.hidden = true;
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  const d = a.dataset; e.preventDefault();
+  const d = a.dataset;
+  if (d.msg != null) { copy(msgText(ALL.find(x => x.id === V.p))); return; }  // посилання відкривається само, текст ще й у буфері
+  e.preventDefault();
   if (d.close != null) return closeSheet();
   if (d.filters != null) return openSheet();
   if (d.apply != null) { const v = D; closeSheet(); return refine({f: v.f}); }
@@ -272,7 +351,14 @@ document.addEventListener('click', e => {
   if (d.go === 'home') return go({});
   if (d.go === 'all') return go({cat: 'all'});
   if (d.cat) return go({cat: d.cat});
-  if (d.p) return toast(t('soon'));
+  if (d.p) { if (d.p === V.p) return; const im = a.closest('.card,.slide')?.querySelector('img');  // фото «перелітає» з картки на сторінку товару
+    document.querySelectorAll('.vt').forEach(x => x.classList.remove('vt')); if (im) im.style.viewTransitionName = 'ph'; return go({p: d.p}); }
+  if (d.gal) return galTo(PI + +d.gal);
+  if (d.thumb) return galTo(+d.thumb);
+  if (d.copy) { copy(d.copy).then(ok => ok && toast(t('idCopy'))); return; }
+  if (d.share != null) { const p = ALL.find(x => x.id === V.p), url = pageURL(p);
+    if (navigator.share) { navigator.share({title: name(p), text: `${name(p)} — ${money(p.price)} ${t('cur')}`, url}).catch(() => {}); return; }
+    copy(url).then(ok => ok && toast(t('linkCopied'))); return; }
   if (d.slide) { showSlide(+d.slide); HOLD = Date.now() + 8000; return; }
   if (d.moreitems != null) { LIMIT += 24; return keepScroll(render); }
   if (d.fav) { const on = !isFav(d.fav); FAV = on ? [...FAV, d.fav] : FAV.filter(x => x !== d.fav); store.set('fav', FAV);
@@ -280,7 +366,8 @@ document.addEventListener('click', e => {
     return toast(on ? t('favAdded') : t('favRemoved')); }
   if (d.cart) { const p = ALL.find(x => x.id === d.cart); if (!p) return; const on = !inCart(p.id);
     CART = on ? [...CART, {id: p.id, n: name(p), pr: p.price}] : CART.filter(x => x.id !== p.id); store.set('cart', CART);
-    document.querySelectorAll(`[data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? t('inCart') : t('toCart')); });
+    document.querySelectorAll(`[data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      const lb = b.querySelector('.lbl'); if (lb) lb.textContent = on ? t('inCart') : t('toCart'); else b.setAttribute('aria-label', on ? t('inCart') : t('toCart')); });
     const bd = $('.badge'); bd.hidden = !CART.length; bd.textContent = CART.length; bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop');
     return toast(on ? t('added') : t('removed')); }
   if (d.soon != null) return toast(t('soon'));
@@ -293,7 +380,8 @@ document.addEventListener('input', e => {
   if (e.target.id !== 'q') return; clearTimeout(qT);
   qT = setTimeout(() => { const q = e.target.value.trim(); V = {...V, q}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); }, 180); });
 document.addEventListener('change', e => { if (e.target.id === 'sort') refine({sort: e.target.value}); });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#sheet').hidden) closeSheet(); else if ($('.langlist') && !$('.langlist').hidden) $('.langlist').hidden = true; });
+document.addEventListener('keydown', e => { if (V.p && $('#sheet').hidden && !/INPUT|SELECT/.test(document.activeElement?.tagName) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return galTo(PI + (e.key === 'ArrowLeft' ? -1 : 1));
+  if (e.key !== 'Escape') return; if (!$('#sheet').hidden) closeSheet(); else if ($('.langlist') && !$('.langlist').hidden) $('.langlist').hidden = true; });
 addEventListener('popstate', () => smooth(() => { V = fromURL(); render(); }));
 
 // Банер гортається сам кожні 6 с; пауза, коли людина торкнулась чи навела мишу.
