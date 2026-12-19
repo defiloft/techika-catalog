@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
+<script>/* Заставка з ромбом — лише при першому відкритті сайту за відвідування */try{if(sessionStorage.getItem('intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('intro','1')}catch(e){document.documentElement.classList.add('seen')}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#121212">
 <title>Бытовая техника из Европы бу — Киев, доставка по Украине | Техника из Европы</title>
@@ -644,6 +645,44 @@ mark{box-shadow:inset 0 -.42em #ffffff33}
 /* новорічне */
 .nyrib{background:#0d1f16;border-bottom:1px solid #ffffff1a}
 .nyrib .kcode{background:#ffd34d}
+/* ===== Анімації (як на vintage.agency, але легкі): заставка з ромбом при першому вході, лінії фону «малюються», заголовки й картки з'являються під час прокрутки, кнопки заливаються білим під курсором.
+   Заставка не заважає натискати (pointer-events:none) і показується раз за відвідування. Хто вимкнув анімації в системі — не бачить нічого з цього. ===== */
+html{background-image:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent calc(25% - .5px),#ffffff0b calc(25% - .5px) calc(25% + .5px),transparent calc(25% + .5px) calc(50% - .5px),#ffffff0b calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px) calc(75% - .5px),#ffffff0b calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px));transform-origin:50% 0;animation:vlines 1.6s cubic-bezier(.7,0,.2,1) .2s both}
+@keyframes vlines{from{transform:scaleY(0)}to{transform:none}}
+/* заставка */
+body:after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cstyle%3E.d%7Bstroke-dasharray:180;stroke-dashoffset:180;animation:d .7s cubic-bezier(.7,0,.3,1) forwards%7D.l%7Bstroke-dasharray:50;stroke-dashoffset:50;animation:d .5s .45s ease-out forwards%7D@keyframes d%7Bto%7Bstroke-dashoffset:0%7D%7D%3C/style%3E%3Cpath class='d' d='M60 18 92 50 60 82 28 50Z' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath class='l' d='M60 100V150' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 50% 50%/120px 160px no-repeat;animation:veil .5s ease 1.05s forwards}
+@keyframes veil{to{opacity:0;visibility:hidden}}
+html.seen body:after{display:none}
+/* шапка на вході */
+.header .logolink,.header .shop,.header .hright{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.header .shop{animation-delay:.08s}.header .hright{animation-delay:.16s}
+html:not(.seen) .header .logolink,html:not(.seen) .header .shop,html:not(.seen) .header .hright{animation-delay:1.2s}
+html:not(.seen) .header .shop{animation-delay:1.28s}html:not(.seen) .header .hright{animation-delay:1.36s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* поява під час прокрутки (клас .rv ставить скрипт; без скрипта все видно одразу) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+.shead2.rv{transform:none}
+.shead2.rv h2{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1) .05s}
+.shead2.rv.in h2{clip-path:inset(0)}
+.shead2:after{transform-origin:0 50%;transition:transform .9s cubic-bezier(.7,0,.2,1) .4s}
+.shead2.rv:not(.in):after{transform:scaleX(0)}
+/* фото в картці трохи наближається під курсором */
+.frame img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+ .card>a:hover .frame img{transform:scale(1.05)}
+ /* кнопки з рамкою заливаються білим зліва направо */
+ .ghost,.chip:not([aria-pressed=true]),.header .langbtn,.catbtn:not([aria-expanded=true]),.cartbtn,.tile,.buy,.fcats nav a,.copy,.kticket .kcopy{background-image:linear-gradient(#fff,#fff);background-repeat:no-repeat;background-size:0 100%;background-position:0 0;transition:background-size .35s cubic-bezier(.7,0,.2,1),color .25s,border-color .25s}
+ .ghost:hover,.chip:not([aria-pressed=true]):hover,.header .langbtn:hover,.catbtn:not([aria-expanded=true]):hover,.cartbtn:hover,.fcats nav a:hover,.copy:hover,.kticket .kcopy:hover{background-size:100% 100%;color:var(--ink);border-color:#fff}
+ .chip:not([aria-pressed=true]):hover svg,.chip:not([aria-pressed=true]):hover .cnt{color:var(--ink)}
+ .tile:hover,.buy:hover{background-size:100% 100%;color:var(--ink)}.tile:hover svg,.buy:hover small{color:var(--ink)}.tile:hover .cnt{color:#121212a8}
+ .buy:hover .bico{border-color:var(--ink);color:var(--ink)}.buy:hover .go{background:var(--ink);color:#fff}
+ .tile.sale,.chip.buyc,.chip.more:not([aria-pressed=true]){background-image:linear-gradient(#fff,#fff)}
+ .tile.sale:hover svg,.chip.buyc:hover svg{color:var(--sale)}.chip.buyc:hover svg{color:#1f8a4c}
+ .primary{transition:background-color .25s,letter-spacing .35s}.primary:hover{letter-spacing:.16em}
+}
+@media(prefers-reduced-motion:reduce){body:after{display:none}.rv{opacity:1;transform:none}.shead2.rv h2{clip-path:none}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
      кліки на месенджери — як події «click-telegram» / «click-viber». -->
@@ -1885,5 +1924,13 @@ fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({pr
   const p = new URLSearchParams(location.search).get('p'); if (p && BY.has(p)) showProduct(p);
 });
 </script>
+<script>/* Поява блоків під час прокрутки (як на vintage.agency). Картки малює скрипт каталогу, тому стежимо і за новими. */
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var SEL='.shead2,.card,.tile,.buy,.fcard,.bfslides,.allbtn,.morebtn,.wish,.empty';
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+function scan(root){(root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(function(el){if(el.classList.contains('rv'))return;var li=el.parentElement,i=li&&li.parentElement?Array.prototype.indexOf.call(li.parentElement.children,li):0;el.style.setProperty('--rd',Math.min(Math.max(i,0)%6,5)*.06+'s');el.classList.add('rv');io.observe(el)})}
+scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches(SEL))scan(n.parentNode||document);else scan(n)}})})}).observe(document.body,{childList:true,subtree:true});
+/* запасний варіант: якщо щось не спрацювало, через 4 с показуємо все, що вже на екрані */
+setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},4000)})();</script>
 </body>
 </html>
