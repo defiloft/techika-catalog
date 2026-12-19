@@ -563,6 +563,14 @@ mark{box-shadow:inset 0 -.42em #1a56f033}
   .hero .hpct{top:22px;right:22px;padding:6px 18px;font-size:28px}
   .bfslides:has(.hero) .bfdots{bottom:18px}
 }
+/* ===== Дизайн Андрія, крок 3: плитки категорій ===== */
+.tiles{padding-top:2px;padding-bottom:6px}
+.tile{border:0;border-radius:18px;box-shadow:var(--shadow);transition:box-shadow .15s,transform .15s}
+.tile:hover{box-shadow:0 6px 18px #1b2a4a1f;transform:translateY(-1px)}
+.tile b{font-weight:500}
+.tile.sale{background:#e6eeff;box-shadow:inset 0 0 0 1.5px #c9d8ff,var(--shadow)}.tile.sale svg,.tile.sale b{color:var(--marker)}
+@media(min-width:960px){.tile{min-height:100px;padding:16px 12px 14px 14px}.tile svg{width:32px;height:32px}.tile b{font-size:13px;letter-spacing:-.01em}.tiles{gap:10px}}
+@media(max-width:959px){.tile{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
