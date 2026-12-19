@@ -72,12 +72,13 @@ function header() {
       <div class="acts">
         <div class="langsel"><button type="button" class="chip lang" data-langmenu aria-haspopup="true" aria-label="${t('lang')}">${LANG === 'ru' ? 'RU' : 'UA'}${svg(IC.down, 14, 2.2)}</button>
           <div class="langlist" role="menu" hidden><button type="button" role="menuitem" data-lang="uk" aria-current="${LANG === 'uk'}">UA · Українська</button><button type="button" role="menuitem" data-lang="ru" aria-current="${LANG === 'ru'}">RU · Русский</button></div></div>
-        <button type="button" class="circle" data-soon aria-label="${t('cart')}">${svg(IC.cart, 22)}<span class="badge"${n ? '' : ' hidden'}>${n}</span></button>
+        <button type="button" class="circle hfav${V.cat === 'fav' ? ' on' : ''}" data-go="fav" aria-label="${t('favs')}">${svg(IC.heart, 22, 1.8)}<span class="fdot"${FAV.length ? '' : ' hidden'}></span></button>
+        <button type="button" class="circle" data-cartopen aria-label="${t('cart')}">${svg(IC.cart, 22)}<span class="badge"${n ? '' : ' hidden'}>${n}</span></button>
         <button type="button" class="circle" data-go="all" aria-label="${t('menu')}">${svg(IC.grid, 22)}</button>
       </div>
     </div>
     <nav class="pills">${[['about', IC.home], ['delivery', IC.truck], ['buyback', IC.recycle], ['warranty', IC.shield], ['contacts', IC.phone]]
-      .map(([k, ic], i) => `<button type="button" class="pill${i ? '' : ' on'}" data-soon>${svg(ic, 20)}${t(k)}</button>`).join('')}</nav>`;
+      .map(([k, ic], i) => `<button type="button" class="pill${i ? '' : ' on'}" data-info="${k}">${svg(ic, 20)}${t(k)}</button>`).join('')}</nav>`;
 }
 
 /* ---------- банер: найбільші знижки ---------- */
@@ -129,7 +130,7 @@ function homeView() {
 }
 /* ---------- каталог: відбір, сортування, фільтри ---------- */
 let IDX = new Map();
-const inScope = (p, v) => v.cat === 'sale' ? !!p.was : !v.cat || v.cat === 'all' || p.cat === v.cat;
+const inScope = (p, v) => v.cat === 'fav' ? FAV.includes(p.id) : v.cat === 'sale' ? !!p.was : !v.cat || v.cat === 'all' || p.cat === v.cat;
 const subOf = (v, id) => (SUBS[v.cat] || []).find(x => x[0] === id);
 function pass(p, v, skip = '') {
   const f = v.f;
@@ -150,7 +151,7 @@ function results(v = V) {
   return s ? l.slice().sort(s) : l;
 }
 const nFilters = f => (f.pmin || f.pmax ? 1 : 0) + f.brands.length + f.cond.length + !!f.kg + !!f.war + !!f.wmax + !!f.dmax + !!f.hmax;
-const isAppliance = c => !['tv', 'coffee', 'treadmills', 'bikes', 'ellipticals', 'sale', 'all', ''].includes(c);
+const isAppliance = c => !['tv', 'coffee', 'treadmills', 'bikes', 'ellipticals', 'sale', 'all', 'fav', ''].includes(c);
 
 // Активні фільтри — кружечки з хрестиком.
 function activeChips(v) {
@@ -167,7 +168,7 @@ function activeChips(v) {
 }
 let ACT = [];
 function listView() {
-  const l = results(), title = V.q && !V.cat ? t('results', V.q) : V.cat === 'sale' ? t('sale') : CAT[V.cat] ? L(CAT[V.cat].name) : t('allGoods');
+  const l = results(), title = V.q && !V.cat ? t('results', V.q) : V.cat === 'fav' ? t('favs') : V.cat === 'sale' ? t('sale') : CAT[V.cat] ? L(CAT[V.cat].name) : t('allGoods');
   const subs = (SUBS[V.cat] || []).map(([id, nm, fn]) => [id, L(nm), ALL.filter(p => pass(p, V, 'sub') && fn(p)).length]).filter(x => x[2]);
   const nAll = ALL.filter(p => pass(p, V, 'sub')).length;
   ACT = activeChips(V); const nf = nFilters(V.f);
@@ -181,6 +182,7 @@ function listView() {
         .map(([k, n]) => `<option value="${k}"${V.sort === k ? ' selected' : ''}>${t(n)}</option>`).join('')}</select>${svg(IC.down, 16, 2)}</label></div>
     ${ACT.length ? `<div class="active">${ACT.map(([lbl], i) => `<button type="button" class="achip" data-rm="${i}">${esc(lbl)}${svg('M6 6l12 12M18 6 6 18', 14, 2.2)}</button>`).join('')}<button type="button" class="link" data-reset>${t('resetAll')}</button></div>` : ''}
     ${l.length ? `<div class="grid">${l.slice(0, LIMIT).map(card).join('')}</div>${l.length > LIMIT ? `<div class="center"><button type="button" class="ghost" data-moreitems>${t('loadMore')} · ${Math.min(24, l.length - LIMIT)}</button></div>` : ''}`
+      : V.cat === 'fav' && !V.q && !nf ? `<div class="empty">${svg(IC.heart, 44, 1.5)}<h2>${t('favEmpty')}</h2><p>${t('favHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div>`
       : `<div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('nothing')}</h2><p>${t('nothingHint')}</p>${nf || V.sub ? `<button type="button" class="blue" data-reset>${t('resetAll')}</button>` : `<button type="button" class="blue" data-cat="all">${t('allGoods')}</button>`}</div>`}</section>`;
 }
 
@@ -281,8 +283,57 @@ function sheetHTML() {
     </div>
     <footer class="pfoot"><button type="button" class="ghost" data-dreset>${t('reset')}</button><button type="button" class="blue" data-apply${n ? '' : ' disabled'}>${t('show', n)}</button></footer></aside>`;
 }
-function drawSheet() { const sh = $('#sheet'), st = sh.querySelector('.pbody')?.scrollTop || 0; sh.innerHTML = sheetHTML(); sh.querySelector('.pbody').scrollTop = st; }
-function openSheet() { D = structuredClone(V); const sh = $('#sheet'); sh.hidden = false; drawSheet(); document.documentElement.classList.add('lock'); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open'))); }
+/* ---------- кошик ---------- */
+const codeOn = () => SHOP.code && new Date() <= new Date(SHOP.codeUntil + 'T23:59:59');
+const fmtPhone = n => `+${n.slice(0, 3)} (${n.slice(3, 5)}) ${n.slice(5, 8)} ${n.slice(8, 10)} ${n.slice(10)}`;
+function cartCalc() {
+  const items = CART.map(x => ({x, p: ALL.find(p => p.id === x.id)})), live = items.filter(i => i.p);
+  const sum = live.reduce((a, i) => a + i.p.price, 0), disc = codeOn() ? Math.round(live.filter(i => !i.p.was).reduce((a, i) => a + i.p.price, 0) * SHOP.codePct / 100) : 0;
+  return {items, live, sum, disc, total: sum - disc};
+}
+function orderText() {
+  const c = cartCalc(), cur = t('cur'), plain = n => money(n).replace(/\u202f/g, ' ');
+  return [t('orderMsg'), ...c.live.map((i, k) => `${k + 1}. ${name(i.p)}, ID ${i.p.id} — ${plain(i.p.price)} ${cur}`),
+    `${t('sumMsg')}: ${plain(c.sum)} ${cur}${c.disc ? ` (${SHOP.code}: ${plain(c.total)} ${cur})` : ''}`].join('\n');
+}
+const msgBtns = (text, attr = '') => `<div class="msgs"><a class="msg tg" href="${esc(`https://t.me/${SHOP.tg}?text=${encodeURIComponent(text)}`)}" target="_blank" rel="noopener" ${attr}>${svg(IC.tg, 20, 1.8)}Telegram</a><a class="msg vb" href="${esc(`viber://chat?number=%2B${SHOP.viber}&draft=${encodeURIComponent(text)}`)}" ${attr}>${svg(IC.viber, 20, 1.8)}Viber</a></div>`;
+const head = title => `<div class="shade" data-close></div><aside class="panel" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <header class="phead"><h2>${esc(title)}</h2><button type="button" class="circle sm" data-close aria-label="${t('close')}">${svg('M6 6l12 12M18 6 6 18', 18, 2)}</button></header>`;
+function cartHTML() {
+  const c = cartCalc(), cur = t('cur');
+  if (!c.items.length) return head(t('cart')) + `<div class="pbody"><div class="empty">${svg(IC.cart, 44, 1.5)}<h2>${t('cartEmpty')}</h2><p>${t('cartHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div></div></aside>`;
+  return head(`${t('cart')} · ${c.items.length}`) + `<div class="pbody"><ul class="citems">${c.items.map(({x, p}) => `<li class="citem${p ? '' : ' gone'}">
+      ${p ? `<a class="cpic pic" href="${toURLfor({p: p.id})}" data-p="${esc(p.id)}">${img(p)}</a>` : `<span class="cpic pic"></span>`}
+      <div class="cinfo">${p ? `<a href="${toURLfor({p: p.id})}" data-p="${esc(p.id)}">${esc(name(p))}</a>` : `<span>${esc(x.n)}</span>`}<small>ID ${esc(x.id)}</small>
+        <p class="price">${p ? `<b>${money(p.price)} ${cur}</b>${p.was ? `<s>${money(p.was)} ${cur}</s>` : ''}` : `<b>${t('sold')}</b>`}</p></div>
+      <button type="button" class="circle sm" data-cart="${esc(x.id)}" aria-label="${t('remove')}">${svg('M6 6l12 12M18 6 6 18', 16, 2)}</button></li>`).join('')}</ul>
+    <dl class="sums"><div><dt>${t('sum')}</dt><dd>${money(c.sum)} ${cur}</dd></div>${c.disc ? `<div class="disc"><dt>${t('codeOff', esc(SHOP.code))}</dt><dd>−${money(c.disc)} ${cur}</dd></div>` : ''}
+      <div class="tot"><dt>${t('total')}</dt><dd>${money(c.total)} ${cur}</dd></div></dl>
+    ${c.disc ? `<p class="hint">${t('codeNote', SHOP.codePct, esc(SHOP.code))}</p>` : ''}</div>
+    <footer class="pfoot col"><b>${t('order')}</b><span class="hint">${t('orderHint')}</span>${c.live.length ? msgBtns(orderText(), 'data-order') : ''}</footer></aside>`;
+}
+/* ---------- шторки з інформацією ---------- */
+const paras = k => t(k).map(x => `<p>${esc(x)}</p>`).join('');
+const contactsBlock = () => `<ul class="perks">
+    <li>${svg(IC.phone, 22)}<div><b><a href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a></b><span>${t('call')}</span></div></li>
+    <li>${svg(IC.pin, 22)}<div><b>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}</b><span>${esc(L(SHOP.metro))}</span><span>${svg(IC.clock, 14, 2)} ${SHOP.hours}, ${t('everyday')}</span>
+      <a class="link" href="https://maps.google.com/?q=${encodeURIComponent('Київ, вулиця Вадима Гетьмана, 1')}" target="_blank" rel="noopener">${t('map')} ↗</a></div></li></ul>`;
+function infoHTML(k) {
+  const hi = 'Добрий день!', body = {
+    about: () => `<div class="facts">${[0, 2, 4].map(i => `<div><b>${t('facts')[i]}</b><span>${t('facts')[i + 1]}</span></div>`).join('')}</div>${paras('aboutP')}${contactsBlock()}`,
+    delivery: () => `${paras('deliveryP')}<ul class="perks"><li>${svg(IC.pin, 22)}<div><b>${t('pickup')}</b><span>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}</span></div></li><li>${svg(IC.truck, 22)}<div><b>${t('ship')}</b><span>${t('shipHint')}</span></div></li></ul>`,
+    buyback: () => paras('buybackP'),
+    warranty: () => paras('warrantyP'),
+    contacts: () => contactsBlock(),
+    code: () => `<div class="bigcode"><span>${esc(SHOP.code)}</span><button type="button" class="ghost" data-copycode>${svg(IC.copy, 18, 2)}${t('copyCode')}</button></div><p>${t('codeText', SHOP.codePct, SHOP.codeUntil.split('-').reverse().slice(0, 2).join('.'))}</p>`,
+  }[k];
+  const title = {about: t('aboutT'), code: t('codeTitle')}[k] || t(k), msg = k === 'buyback' ? t('buybackMsg') : LANG === 'ru' ? 'Здравствуйте!' : hi;
+  return head(title) + `<div class="pbody info">${body()}</div><footer class="pfoot col"><b>${t('write')}</b>${msgBtns(msg)}</footer></aside>`;
+}
+let SHEET = 'filters';
+function drawSheet() { const sh = $('#sheet'), st = sh.querySelector('.pbody')?.scrollTop || 0;
+  sh.innerHTML = SHEET === 'filters' ? sheetHTML() : SHEET === 'cart' ? cartHTML() : infoHTML(SHEET); sh.querySelector('.pbody').scrollTop = st; }
+function openSheet(kind = 'filters') { SHEET = kind; if (kind === 'filters') D = structuredClone(V); const sh = $('#sheet'); sh.hidden = false; drawSheet(); document.documentElement.classList.add('lock'); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open'))); }
 function closeSheet() { const sh = $('#sheet'); sh.classList.remove('open'); document.documentElement.classList.remove('lock'); setTimeout(() => { if (!sh.classList.contains('open')) sh.hidden = true; }, 320); }
 const draft = patch => { D = {...D, f: {...D.f, ...patch}}; drawSheet(); };
 const toggle = (a, x) => a.includes(x) ? a.filter(y => y !== x) : [...a, x];
@@ -296,11 +347,11 @@ function render() {
   document.title = pp ? `${name(pp)} — ${money(pp.price)} ${t('cur')} | ${t('shop')}` : `${t('shop')} — ${t('slogan').replace('!', '')}`;
   const focus = document.activeElement?.id === 'q', caret = focus ? $('#q').selectionStart : 0;
   $('#note').textContent = t('preview');
-  $('#strip').innerHTML = SHOP.code ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
+  $('#strip').innerHTML = codeOn() ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
   $('#top').innerHTML = header();
   $('#main').innerHTML = !READY ? skeleton() : V.p ? productView() : V.cat || V.q ? listView() : homeView();
   PI = 0; galleryWire();
-  if (D && !$('#sheet').hidden) drawSheet();
+  if (!$('#sheet').hidden) drawSheet();
   if (focus) { const q = $('#q'); q.focus(); q.setSelectionRange(caret, caret); }
   history.replaceState(history.state, '', toURL());
   reveal();
@@ -327,13 +378,18 @@ function setLang(l) { if (l === LANG) return; smooth(() => { LANG = l; store.set
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg]');
+  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg],[data-info],[data-cartopen],[data-order],[data-copycode],[data-strip]');
   const lm = $('.langlist'); if (lm && !lm.hidden && !e.target.closest('.langsel')) lm.hidden = true;
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const d = a.dataset;
+  if (d.order != null) { copy(orderText()); return; }
   if (d.msg != null) { copy(msgText(ALL.find(x => x.id === V.p))); return; }  // посилання відкривається само, текст ще й у буфері
   e.preventDefault();
   if (d.close != null) return closeSheet();
+  if (d.info) return openSheet(d.info);
+  if (d.strip != null) return openSheet('code');
+  if (d.cartopen != null) return openSheet('cart');
+  if (d.copycode != null) { copy(SHOP.code).then(ok => ok && toast(t('codeCopied'))); return; }
   if (d.filters != null) return openSheet();
   if (d.apply != null) { const v = D; closeSheet(); return refine({f: v.f}); }
   if (d.dreset != null) return draft({...EMPTY_F});
@@ -350,6 +406,8 @@ document.addEventListener('click', e => {
   if (d.lang) return setLang(d.lang);
   if (d.go === 'home') return go({});
   if (d.go === 'all') return go({cat: 'all'});
+  if (d.go === 'fav') return go({cat: 'fav'});
+  if (!$('#sheet').hidden && (d.cat || d.p)) closeSheet();
   if (d.cat) return go({cat: d.cat});
   if (d.p) { if (d.p === V.p) return; const im = a.closest('.card,.slide')?.querySelector('img');  // фото «перелітає» з картки на сторінку товару
     document.querySelectorAll('.vt').forEach(x => x.classList.remove('vt')); if (im) im.style.viewTransitionName = 'ph'; return go({p: d.p}); }
@@ -361,12 +419,14 @@ document.addEventListener('click', e => {
     copy(url).then(ok => ok && toast(t('linkCopied'))); return; }
   if (d.slide) { showSlide(+d.slide); HOLD = Date.now() + 8000; return; }
   if (d.moreitems != null) { LIMIT += 24; return keepScroll(render); }
-  if (d.fav) { const on = !isFav(d.fav); FAV = on ? [...FAV, d.fav] : FAV.filter(x => x !== d.fav); store.set('fav', FAV);
+  if (d.fav) { const on = !isFav(d.fav); FAV = on ? [...FAV, d.fav] : FAV.filter(x => x !== d.fav); store.set('fav', FAV); $('.fdot').hidden = !FAV.length;
     document.querySelectorAll(`[data-fav="${CSS.escape(d.fav)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
+    if (V.cat === 'fav' && !V.p) keepScroll(render);
     return toast(on ? t('favAdded') : t('favRemoved')); }
-  if (d.cart) { const p = ALL.find(x => x.id === d.cart); if (!p) return; const on = !inCart(p.id);
+  if (d.cart) { const p = ALL.find(x => x.id === d.cart) || {id: d.cart}; const on = !inCart(p.id); if (on && !p.price) return;
     CART = on ? [...CART, {id: p.id, n: name(p), pr: p.price}] : CART.filter(x => x.id !== p.id); store.set('cart', CART);
-    document.querySelectorAll(`[data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    if (SHEET === 'cart' && !$('#sheet').hidden) drawSheet();
+    document.querySelectorAll(`.wrap [data-cart="${CSS.escape(p.id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
       const lb = b.querySelector('.lbl'); if (lb) lb.textContent = on ? t('inCart') : t('toCart'); else b.setAttribute('aria-label', on ? t('inCart') : t('toCart')); });
     const bd = $('.badge'); bd.hidden = !CART.length; bd.textContent = CART.length; bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop');
     return toast(on ? t('added') : t('removed')); }
