@@ -17,6 +17,8 @@ const t = (k, ...a) => { const v = T[k][ru() ? 1 : 0]; return typeof v === 'func
 const catName = (id, short) => id === 'sale' ? t('sale') : ru() ? (short ? RU.SHORT : RU.NAME)[id] || CAT[id]?.name : (short ? CAT[id]?.short : CAT[id]?.name) || '';
 const kind = p => p.model ? '' : p.washdry ? (ru() ? 'Стирально-сушильная машина' : 'Прально-сушильна машина') : ru() ? RU.ONE[p.cat] || '' : CAT[p.cat]?.one || '';
 const pname = p => [kind(p), p.brand, p.model].filter(Boolean).join(' ');
+// Для повідомлень: завжди з типом товару («Пральна машина Bosch …»).
+const fullName = p => kind(p) ? pname(p) : [p.washdry ? (ru() ? 'Стирально-сушильная машина' : 'Прально-сушильна машина') : ru() ? RU.ONE[p.cat] : CAT[p.cat]?.one, pname(p)].filter(Boolean).join(' ');
 const chip = c => ru() ? RU.tr(c) : c;
 const w = s => ru() ? RUW[s] || s : s;  // назви груп/підкатегорій із core.js
 const pct = p => Math.round((1 - p.price / p.oldPrice) * 100);
@@ -113,22 +115,22 @@ function card(p, eager) {
 /* ---------- частини сторінки ---------- */
 function header() {
   const n = CART.length;
-  return `${SHOP.codePct ? `<button type="button" class="strip" data-soon>🎄 <b>−${SHOP.codePct}% ${t('stripA')}</b> ${t('stripB')} <span class="kcode">${esc(SHOP.code)}</span> <span aria-hidden="true">›</span></button>` : ''}
+  return `${SHOP.codePct ? `<button type="button" class="strip" data-sh="code">🎄 <b>−${SHOP.codePct}% ${t('stripA')}</b> ${t('stripB')} <span class="kcode">${esc(SHOP.code)}</span> <span aria-hidden="true">›</span></button>` : ''}
   <div class="top">
     <a class="brand" href="./" data-home aria-label="${t('home')}">${LOGO}<span class="shop">${t('shop')} <span class="tag">${t('tagline')}</span></span></a>
     <label class="search"><span class="vh">${t('searchLabel')}</span>${ICON.search}<input id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
     <div class="hbtns">
       <div class="lang" role="group" aria-label="${t('langLabel')}"><button type="button" data-lang="uk" aria-pressed="${!ru()}">UA</button><button type="button" data-lang="ru" aria-pressed="${ru()}">RU</button></div>
-      <button type="button" class="round" data-soon aria-label="${t('cart')}">${ICON.cart}<span class="badge"${n ? '' : ' hidden'}>${n}</span></button>
+      <button type="button" class="round" data-sh="cart" aria-label="${t('cart')}">${ICON.cart}<span class="badge"${n ? '' : ' hidden'}>${n}</span></button>
       <button type="button" class="round" data-showall aria-label="${t('cats')}">${ICON.grid}</button>
     </div>
   </div>
   <nav class="pills" aria-label="${t('about')}">
-    <button type="button" class="pill main" data-soon>${ICON.home}${t('about')}</button>
-    <button type="button" class="pill" data-soon>${ICON.truck}${t('delivery')}</button>
-    <button type="button" class="pill green" data-soon>${ICON.recycle}${t('buyback')}</button>
-    <button type="button" class="pill" data-soon>${ICON.shield}${t('warranty')}</button>
-    <button type="button" class="pill" data-soon>${ICON.phone}${t('contacts')}</button>
+    <button type="button" class="pill main" data-sh="about">${ICON.home}${t('about')}</button>
+    <button type="button" class="pill" data-sh="delivery">${ICON.truck}${t('delivery')}</button>
+    <button type="button" class="pill green" data-sh="buy">${ICON.recycle}${t('buyback')}</button>
+    <button type="button" class="pill" data-sh="warranty">${ICON.shield}${t('warranty')}</button>
+    <button type="button" class="pill" data-sh="contacts">${ICON.phone}${t('contacts')}</button>
   </nav>`;
 }
 function hero(sale) {
@@ -147,6 +149,7 @@ function homeView() {
   const shelf = (title, items, btn) => items.length ? `<section class="shelf"><div class="shead"><h2>${title}</h2>${btn}</div><ul class="row">${items.slice(0, 10).map(p => `<li>${card(p)}</li>`).join('')}</ul></section>` : '';
   return hero(sale)
     + `<ul class="tiles">${SALES ? tile('sale', SALEICON, 'sale') : ''}${cats.map(id => tile(id, icon(id, 30))).join('')}</ul>`
+    + (SHOP.buyback ? `<button type="button" class="buy" data-sh="buy"><span class="bico">${ICON.recycle}</span><span><b>${t('buyTitle')}</b><small>${t('buyShort')}</small></span><span class="go">${t('more')} ${ICON.arrow}</span></button>` : '')
     + shelf(t('shelfSale'), sale, `<button type="button" class="link" data-cat="sale">${t('all')} ${SALES} ${ICON.arrow}</button>`)
     + shelf(t('shelfNew'), ALL, `<button type="button" class="link" data-showall>${t('all')} ${ICON.arrow}</button>`)
     + `<button type="button" class="btn primary wide" data-showall>${t('showAll', ALL.length)}</button>`;
@@ -222,7 +225,8 @@ const offTxt = () => SHOP.codePct ? `−${SHOP.codePct}%` : `−${SHOP.codeOff} 
 const tgLink = s => `https://t.me/${SHOP.tg}?text=${encodeURIComponent(s)}`;
 const pageLink = p => location.origin + location.pathname + '?' + (ru() ? 'lang=ru&' : '') + 'p=' + encodeURIComponent(p.id);
 const codeLine = p => !SHOP.code ? '' : '\n' + (onSale(p) ? t('msgCodeOnly', SHOP.code) : t('msgCode', SHOP.code, offTxt()));
-const msg = p => `${t('msgHi', p.id, pname(p), p.price && money(p.price))} ${pageLink(p)}` + codeLine(p);
+const codeLine0 = (ok = true) => !SHOP.code ? '' : '\n' + (ok ? t('msgCode', SHOP.code, offTxt()) : t('msgCodeOnly', SHOP.code));
+const msg = p => `${t('msgHi', p.id, fullName(p), p.price && money(p.price))} ${pageLink(p)}` + codeLine(p);
 const sr = s => ru() ? SPEC_RU[s] || RU.tr(s) : s;
 function ownSpecs(p) {
   return [['Стан', p.isNew ? 'Нова' : 'Бу'], [p.dkg ? 'Завантаження прання' : 'Завантаження', p.kg && `${p.kg} кг`], ['Завантаження сушіння', p.dkg && `${p.dkg} кг`], ['Віджим', p.rpm && `${p.rpm} об/хв`],
@@ -289,8 +293,8 @@ function productView() {
         ${kind(p) ? '' : `<p class="pcat">${esc(catName(p.cat))}</p>`}
         ${p.price ? `<div class="pprice">${price(p.price, 'xl')}${onSale(p) ? `<s>${money(p.oldPrice)} ${t('cur')}</s><span class="save">${t('save', money(p.oldPrice - p.price))}</span>` : ''}</div>` : ''}
         <div class="idrow"><b>ID ${esc(p.id)}</b><button type="button" class="link" data-copy="${esc(p.id)}">${t('copy')}</button>${p.reserved ? `<span class="tagx hold">${t('reserved')}</span>` : `<span class="tagx ok">${t('inStock')}</span>`}<button type="button" class="link" data-share>${t('share')}</button></div>
-        ${SHOP.code ? `<div class="kpon${onSale(p) ? ' no' : ''}"><b>${onSale(p) ? t('codeNo', SHOP.code) : t('codeOk', SHOP.code, offTxt())}</b><small>${onSale(p) ? t('codeNoSub') : t('codeOkSub')}</small></div>` : ''}
-        ${p.reserved ? `<p class="notice">${t('holdNote')} <a class="link" href="${esc(tgLink(t('msgHold', p.id, pname(p)) + ' ' + pageLink(p)))}" target="_blank" rel="noopener" data-track="click-telegram">${t('holdBtn')} →</a></p>` : ''}
+        ${SHOP.code ? `<button type="button" class="kpon${onSale(p) ? ' no' : ''}" data-sh="code"><b>${onSale(p) ? t('codeNo', SHOP.code) : t('codeOk', SHOP.code, offTxt())}</b><small>${onSale(p) ? t('codeNoSub') : t('codeOkSub')}</small></button>` : ''}
+        ${p.reserved ? `<p class="notice">${t('holdNote')} <a class="link" href="${esc(tgLink(t('msgHold', p.id, fullName(p)) + ' ' + pageLink(p)))}" target="_blank" rel="noopener" data-track="click-telegram">${t('holdBtn')} →</a></p>` : ''}
         <div class="pbtns"><button type="button" class="btn ${on ? 'ghost' : 'primary'}" data-cart="${esc(p.id)}">${ICON.cart}${on ? t('inCart') : t('addCart')}</button>
           <a class="btn tg" href="${esc(tgLink(msg(p)))}" target="_blank" rel="noopener" data-track="click-telegram">${TG}Telegram</a>
           <a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-viber data-track="click-viber">${VB}Viber</a></div>
@@ -315,6 +319,73 @@ addEventListener('popstate', () => { S = fromURL(); P = new URLSearchParams(loca
 const track = (path, p) => { try { window.goatcounter?.count?.({path, title: p ? `ID ${p.id} ${pname(p)}` : '', event: true}); } catch {} };
 async function copyTxt(s) { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } }
 
+/* ---------- шторки: кошик, код знижки, викуп, про нас, доставка, гарантія, контакти ---------- */
+let SH = null;
+const IC = {
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  card: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h4"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  x: '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg>',
+};
+const fmtPhone = n => n.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 ($2) $3 $4 $5');
+const saveCart = () => { try { localStorage.setItem('cart', JSON.stringify(CART)); } catch {} const y = scrollY; render(); scrollTo(0, y); };
+const cartLive = () => CART.map(x => BYID(x.id)).filter(Boolean);
+const offOf = base => SHOP.codePct ? Math.round(base * SHOP.codePct / 100) : Math.min(SHOP.codeOff, base);
+const goods = n => t('count', n);
+const cartMsg = () => { const l = cartLive(), sum = l.reduce((a, p) => a + (p.price || 0), 0);
+  return t('cartMsg', l.map((p, i) => `${i + 1}. ID ${p.id} — ${fullName(p)}${p.price ? ` — ${money(p.price)} ${t('cur')}` : ''}\n${pageLink(p)}`).join('\n'), goods(l.length) + (sum ? `, ${money(sum)} ${t('cur')}` : '')) + codeLine0(l.some(p => !onSale(p))); };
+const tillTxt = () => { const d = (SHOP.nyCode?.until || '').split('-'); return d.length === 3 ? `${+d[2]} ${t('months')[d[1] - 1]}` : ''; };
+const kcode = () => `<span class="kcode">${esc(SHOP.code)}</span>`;
+const irow = (ic, a, b) => `<div class="irow">${ic}<span>${a}${b ? `<small>${b}</small>` : ''}</span></div>`;
+const msgBtns = (text, viberAttr = '') => `<a class="btn tg" href="${esc(tgLink(text))}" target="_blank" rel="noopener" data-track="click-telegram">${TG}Telegram</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber"${viberAttr}>${VB}Viber</a>`;
+const telLine = lbl => `<p class="ilead">${lbl} <a class="btel" href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a></p>`;
+const where = () => irow(IC.pin, t('addrShort'), `${t('metro')} · <a class="link" href="${esc(SHOP.mapUrl)}" target="_blank" rel="noopener">${t('route')}</a>`) + irow(IC.clock, t('hours'));
+function infoHTML(k) {
+  if (k === 'cart') {
+    const live = cartLive(), sum = live.reduce((a, p) => a + (p.price || 0), 0);
+    if (!CART.length) return [t('cartTitle', 0), `<div class="cempty">${ICON.cart}<b>${t('cartEmpty')}</b><p>${t('cartEmptyHint')}</p></div>`, `<button type="button" class="btn primary" data-shclose>${t('toCatalog')}</button>`];
+    const base = live.filter(p => !onSale(p)).reduce((a, p) => a + (p.price || 0), 0), off = SHOP.code ? offOf(base) : 0;
+    const items = CART.map(x => { const p = BYID(x.id);
+      return `<li${p ? '' : ' class="gone"'}>${p ? `<button type="button" class="th" data-cview="${esc(x.id)}">${p.photos[0] ? `<img src="${esc(src(p.photos[0]))}" alt="" loading="lazy">` : illustration(p.cat, '')}</button>` : '<span class="th"></span>'}
+        <button type="button" class="nm" ${p ? `data-cview="${esc(x.id)}"` : 'disabled'}><b>${esc(p ? pname(p) : x.n)}</b><small>${p ? `ID ${esc(x.id)}${p.reserved ? ' · ' + t('hold') : ''}` : t('sold')}</small></button>
+        ${p?.price ? `<span class="pr">${money(p.price)} ${t('cur')}</span>` : ''}<button type="button" class="round sm" data-crm="${esc(x.id)}" aria-label="${t('remove')}">${IC.x}</button></li>`; }).join('');
+    const note = SHOP.code && live.some(onSale) ? `<p class="cnote">${t('codeNotSale')}</p>` : '';
+    const tot = !sum ? '' : !off ? `<div class="ctotal"><span>${t('total')}</span><b>${money(sum)} ${t('cur')}</b></div>` + note
+      : note + `<div class="crow"><span>${t('codeLine', kcode())}</span><span>−${money(off)} ${t('cur')}</span></div><div class="ctotal"><span>${t('totalCode')}</span><span><s>${money(sum)}</s> <b>${money(Math.max(sum - off, 0))} ${t('cur')}</b></span></div>`;
+    const ok = live.length;
+    return [t('cartTitle', CART.length), `<ul class="citems">${items}</ul>${tot}<p class="chint">${t('cartHint')}</p><button type="button" class="link cclear" data-cclear>${t('cartClear')}</button>`,
+      `<a class="btn tg grow" href="${ok ? esc(tgLink(cartMsg())) : '#'}" target="_blank" rel="noopener" data-csend="telegram"${ok ? '' : ' aria-disabled="true"'}>${TG}${t('sendTg')}</a><a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-csend="viber">${VB}Viber</a>`];
+  }
+  if (k === 'code') return [t('codeTitle'), `<div class="kticket"><small>${t('codeFrom')}</small>${kcode()}<span class="kv">${offTxt()}</span><button type="button" class="link" data-kcopy>${t('copyCode')}</button></div>
+    <ol class="ksteps"><li>${t('codeS1')}</li><li>${t('codeS2')}</li><li>${SHOP.codePct ? t('codeS3pct', SHOP.codePct, tillTxt()) : t('codeS3uah', SHOP.codeOff)}</li></ol>
+    <p class="bno"><small>${t('attention')}</small>${t('codeNoSale')}</p><p class="ilead">${t('addrShort')} · ${t('hours')}</p>`, msgBtns(t('hello') + codeLine0(), ' data-kviber')];
+  if (k === 'buy') return [t('buyback'), `<p class="ilead">${t('buyLead')}</p><ul class="blist">${t('buyItems').map(x => `<li>${x}</li>`).join('')}</ul><p class="bno"><small>${t('attention')}</small>${t('buyNo')}</p>${telLine(t('orCall'))}`, msgBtns(t('buyAsk'))];
+  if (k === 'about') return [t('about'), `<div class="istats"><div><b>${t('st1')}</b><small>${t('st1s')}</small></div><div><b>${t('st2')}</b><small>${t('st2s')}</small></div><div><b>${t('st3')}</b><small>${t('st3s')}</small></div></div>
+    <section class="isec"><p>${t('aboutP1')}</p><p>${t('aboutP2')}</p>${where()}</section>${telLine(t('phoneLbl'))}`, msgBtns(t('hello') + ' ')];
+  if (k === 'delivery') return [t('delivery'), `<section class="isec">${irow(ICON.truck, t('dl1'), t('dl1s'))}${irow(IC.card, t('dl2'), t('dl2s'))}${irow(IC.doc, t('dl3'))}${irow(IC.pin, t('dl4'), t('dl4s'))}</section>${telLine(t('phoneLbl'))}`, msgBtns(t('dlAsk'))];
+  if (k === 'warranty') return [t('warranty'), `<section class="isec">${irow(ICON.shield, t('wr1'), t('wr1s'))}${irow(IC.doc, t('wr2'), t('wr2s'))}${irow(IC.chat, t('wr3'), t('wr3s'))}</section>${telLine(t('phoneLbl'))}`, msgBtns(t('hello') + ' ')];
+  return [t('contacts'), `<section class="isec">${irow(ICON.phone, `<a class="btel" href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a>`, t('phoneS'))}
+    ${irow(IC.chat, `<a href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${fmtPhone(SHOP.viber)}</a>`, 'Viber')}
+    ${irow(IC.chat, `<a href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">@${SHOP.tg}</a>`, 'Telegram')}${where()}</section>`, msgBtns(t('hello') + ' ')];
+}
+function renderInfo() {
+  const sh = $('#isheet'); if (sh.hidden || !SH) return;
+  const st = sh.querySelector('.fbody')?.scrollTop || 0, [title, body, foot] = infoHTML(SH);
+  sh.innerHTML = `<div class="backdrop" data-shclose></div><div class="panel" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <header class="phead"><h2>${esc(title)}</h2><button type="button" class="round sm" data-shclose aria-label="${t('close')}">×</button></header>
+    <div class="fbody ibody">${body}</div><footer class="pfoot">${foot}</footer></div>`;
+  sh.querySelector('.fbody').scrollTop = st;
+}
+const openInfo = k => { SH = k; track(k === 'code' ? 'code-open' : 'sheet-' + k); const sh = $('#isheet'); sh.hidden = false; document.body.classList.add('locked'); renderInfo(); requestAnimationFrame(() => sh.classList.add('shown')); };
+const closeInfo = () => { const sh = $('#isheet'); SH = null; sh.classList.remove('shown'); document.body.classList.remove('locked'); setTimeout(() => { if (!SH) sh.hidden = true; }, 220); };
+function cartBar() {
+  const b = $('#cartbar'), n = CART.length, sum = cartLive().reduce((a, p) => a + (p.price || 0), 0);
+  b.hidden = !n || !LOADED; document.body.classList.toggle('has-cart', !b.hidden);
+  b.innerHTML = `${ICON.cart}<span>${goods(n)}${sum ? ` · ${money(sum)} ${t('cur')}` : ''}</span><span class="go">${t('checkout')} →</span>`;
+}
+
 function render() {
   document.documentElement.lang = L;
   document.title = `${t('shop')} | ${t('tagline').replace('!', '')}`;
@@ -324,7 +395,7 @@ function render() {
   $('#main').innerHTML = !LOADED ? `<p class="loading">${t('loading')}</p>` : P ? productView() : home() ? homeView() : listView();
   if (P && LOADED) initGallery();
   $('#note').textContent = t('preview');
-  renderSheet();
+  renderSheet(); renderInfo(); cartBar();
   syncURL2();
 }
 
@@ -382,14 +453,22 @@ const go = patch => { P = null; Object.assign(S, patch); LIMIT = 20; render(); s
 document.addEventListener('click', e => {
   const pa = e.target.closest('a[href*="p="]');
   if (pa && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0 && !pa.target) { const id = new URL(pa.href).searchParams.get('p'); if (id) { e.preventDefault(); return openProduct(id); } }
-  const b = e.target.closest('[data-pback],[data-g],[data-copy],[data-share],[data-viber],[data-track],[data-lang],[data-home],[data-cat],[data-showall],[data-more],[data-cart],[data-soon],[data-sub],[data-fopen],[data-fclose],[data-freset],[data-fapply],[data-rm],[data-resetall],[data-fcat],[data-fp],[data-fb],[data-fc],[data-fk],[data-fw]');
+  const b = e.target.closest('[data-kviber],[data-sh],[data-shclose],[data-crm],[data-cclear],[data-csend],[data-kcopy],[data-cview],[data-pback],[data-g],[data-copy],[data-share],[data-viber],[data-track],[data-lang],[data-home],[data-cat],[data-showall],[data-more],[data-cart],[data-soon],[data-sub],[data-fopen],[data-fclose],[data-freset],[data-fapply],[data-rm],[data-resetall],[data-fcat],[data-fp],[data-fb],[data-fc],[data-fk],[data-fw]');
   if (!b) return;
   const d = b.dataset;
   if (d.lang) return setLang(d.lang);
   if (d.track) track(d.track, BYID(P));
   if (b.hasAttribute('data-viber')) { const p = BYID(P); if (p) copyTxt(msg(p)).then(ok => ok && toast(t('viberCopied'))); return; }
+  if (d.csend) { if (!cartLive().length) { e.preventDefault(); return; } track('click-' + d.csend); if (d.csend === 'viber') copyTxt(cartMsg()).then(ok => ok && toast(t('listCopied'))); return; }
+  if (b.hasAttribute('data-kviber')) { copyTxt(t('hello') + codeLine0()).then(ok => ok && toast(t('codeCopiedViber'))); return; }
   if (b.tagName === 'A') return;
   e.preventDefault();
+  if (d.sh) return openInfo(d.sh);
+  if (b.hasAttribute('data-shclose')) return closeInfo();
+  if (d.crm) { CART = CART.filter(x => x.id !== d.crm); return saveCart(); }
+  if (b.hasAttribute('data-cclear')) { CART = []; return saveCart(); }
+  if (d.cview) { closeInfo(); return openProduct(d.cview); }
+  if (b.hasAttribute('data-kcopy')) { copyTxt(SHOP.code).then(ok => ok && toast(t('copied'))); return; }
   if (b.hasAttribute('data-pback')) { if (history.state?.p) return history.back(); P = null; render(); return; }
   if (d.g) { const tr = $('.gtrack'); return tr.scrollBy({left: +d.g * tr.clientWidth, behavior: 'smooth'}); }
   if (d.copy) { copyTxt(d.copy).then(ok => ok && (b.textContent = t('copied'))); return; }
@@ -414,8 +493,8 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-more')) { LIMIT += 20; return render(); }
   if (d.cart) {
     const p = ALL.find(x => x.id === d.cart); if (!p) return;
-    if (inCart(p.id)) CART = CART.filter(x => x.id !== p.id); else { CART.push({id: p.id, n: pname(p), pr: p.price || 0}); toast(t('added')); }
-    try { localStorage.setItem('cart', JSON.stringify(CART)); } catch {}
+    if (inCart(p.id)) { CART = CART.filter(x => x.id !== p.id); toast(t('removed')); } else { CART.push({id: p.id, n: fullName(p), pr: p.price || 0}); toast(t('added')); track('cart-add', p); }
+    saveCart();
     const y = scrollY; render(); scrollTo(0, y); return;
   }
   if (b.hasAttribute('data-soon')) toast(t('soon'));
@@ -425,7 +504,7 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-fn]')) draft({narrow: e.target.checked});
   if (e.target.matches('[data-f]')) renderSheet();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fsheet').hidden) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#isheet').hidden) closeInfo(); else if (!$('#fsheet').hidden) closeSheet(); });
 let qT;
 document.addEventListener('input', e => {
   const f = e.target.dataset?.f;
