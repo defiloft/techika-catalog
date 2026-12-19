@@ -1,7 +1,7 @@
 // Новий сайт каталогу (крок 1): дві мови на одній сторінці, шапка, головна, список товарів.
 // Дані й розбір дописів — у core.js (глобальні SHOP, CATS, CAT, parse, search…), російські назви й переклад — ../scripts/ru.mjs.
 import * as RU from '../scripts/ru.mjs';
-import {T, RUW} from './i18n.js';
+import {T, RUW, SPEC_RU} from './i18n.js';
 
 /* ---------- мова ---------- */
 let L = (() => {
@@ -21,8 +21,7 @@ const chip = c => ru() ? RU.tr(c) : c;
 const w = s => ru() ? RUW[s] || s : s;  // назви груп/підкатегорій із core.js
 const pct = p => Math.round((1 - p.price / p.oldPrice) * 100);
 const src = u => /^https?:/.test(u) ? u : '../' + u;
-// Сторінку товару переносимо на кроці 3 — поки що відкриваємо товар на нинішньому сайті.
-const plink = p => (ru() ? '/ru/' : '/') + '?p=' + encodeURIComponent(p.id);
+const plink = p => '?' + (ru() ? 'lang=ru&' : '') + 'p=' + encodeURIComponent(p.id);
 
 /* ---------- стан і URL ---------- */
 let ALL = [], CNT = new Map(), SALES = 0, LIMIT = 20, LOADED = false, BRANDS = [], PMAX = 50000;
@@ -39,15 +38,16 @@ function fromURL() {
   const so = u.get('sort'); s.sort = ['new', 'cheap', 'expensive'].includes(so) ? so : undefined;
   return s;
 }
-let S = fromURL();
-function syncURL() {
+let S = fromURL(), P = new URLSearchParams(location.search).get('p');
+function urlNow() {
   const u = new URLSearchParams(), r = (a, b) => a == null && b == null ? '' : `${a ?? ''}-${b ?? ''}`, set = (k, v) => v && u.set(k, v);
   set('lang', ru() && 'ru'); set('q', S.q.trim()); set('cat', S.cat); set('sub', S.sub); set('all', S.all && !S.cat && '1');
   set('price', r(S.pmin, S.pmax)); set('brand', S.brands.join(',')); set('cond', S.cond.join(','));
   if (S.cat === 'washers') { set('kg', S.kg && String(S.kg)); set('narrow', S.narrow && '1'); }
-  set('w', r(S.wmin, S.wmax)); set('h', r(S.hmin, S.hmax)); set('d', r(S.dmin, S.dmax)); set('war', S.war && String(S.war)); set('sort', S.sort);
-  const q = u.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
+  set('w', r(S.wmin, S.wmax)); set('h', r(S.hmin, S.hmax)); set('d', r(S.dmin, S.dmax)); set('war', S.war && String(S.war)); set('sort', S.sort); set('p', P);
+  const q = u.toString(); return location.pathname + (q ? '?' + q : '');
 }
+const syncURL2 = () => history.replaceState(history.state, '', urlNow());
 /* ---------- фільтрація ---------- */
 const inCat = (p, c) => c === 'sale' ? !!p.oldPrice : p.cat === c;
 function pass(p, s, hits, skip) {
@@ -214,16 +214,118 @@ const openSheet = () => { D = JSON.parse(JSON.stringify(S)); $('#fsheet').hidden
 const closeSheet = () => { $('#fsheet').classList.remove('shown'); document.body.classList.remove('locked'); setTimeout(() => { $('#fsheet').hidden = true; }, 220); };
 const draft = patch => { D = {...D, ...patch}; renderSheet(); };
 const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+/* ---------- сторінка товару ---------- */
+let WEB = new Map();
+const BYID = id => ALL.find(x => x.id === id);
+const onSale = p => !!(p.oldPrice && p.price);
+const offTxt = () => SHOP.codePct ? `−${SHOP.codePct}%` : `−${SHOP.codeOff} грн`;
+const tgLink = s => `https://t.me/${SHOP.tg}?text=${encodeURIComponent(s)}`;
+const pageLink = p => location.origin + location.pathname + '?' + (ru() ? 'lang=ru&' : '') + 'p=' + encodeURIComponent(p.id);
+const codeLine = p => !SHOP.code ? '' : '\n' + (onSale(p) ? t('msgCodeOnly', SHOP.code) : t('msgCode', SHOP.code, offTxt()));
+const msg = p => `${t('msgHi', p.id, pname(p), p.price && money(p.price))} ${pageLink(p)}` + codeLine(p);
+const sr = s => ru() ? SPEC_RU[s] || RU.tr(s) : s;
+function ownSpecs(p) {
+  return [['Стан', p.isNew ? 'Нова' : 'Бу'], [p.dkg ? 'Завантаження прання' : 'Завантаження', p.kg && `${p.kg} кг`], ['Завантаження сушіння', p.dkg && `${p.dkg} кг`], ['Віджим', p.rpm && `${p.rpm} об/хв`],
+    ['Тип завантаження', p.load && (p.load === 'front' ? 'Фронтальне' : 'Вертикальне')], ['Система охолодження', p.cooling],
+    ['Місткість', p.sets && `до ${p.sets} комплектів`], ['Діагональ', p.diag && `${p.diag}″`],
+    ['Тип плити', {gas: 'Газова', electric: 'Електрична', combi: 'Комбінована'}[p.stove]],
+    ['Тип', p.cat === 'hobs' && (p.gas ? 'Газова' : /індукц/i.test(p.text) ? 'Індукційна' : 'Електрична')],
+    ['Тип', {heatpump: 'Тепловий (тепловий насос)', heater: 'Теновий'}[p.dry]], ...(p.feats || []),
+    ['Висота', p.height && `${p.height} см`], ['Ширина', p.width && `${p.width} см`], ['Глибина', p.depth && `${p.depth} см`]].filter(r => r[1]);
+}
+// Характеристики моделі з інтернету (../specs-web.json): лише те, чого немає в дописі.
+const WSPEC = [['energy', 'Клас енергоспоживання', 'Класс энергопотребления'], ['kwh', 'Споживання енергії', 'Потребление энергии', 'кВт·год/рік', 'кВт·ч/год'],
+  ['kwhc', 'Енергія за цикл', 'Энергия за цикл', 'кВт·год', 'кВт·ч'], ['vol', 'Загальний об’єм', 'Общий объём', 'л'], ['volf', 'Холодильна камера', 'Холодильная камера', 'л'],
+  ['volz', 'Морозильна камера', 'Морозильная камера', 'л'], ['ovol', 'Об’єм духовки', 'Объём духовки', 'л'], ['defrost', 'Розморожування', 'Разморозка'],
+  ['climate', 'Кліматичний клас', 'Климатический класс'], ['frz', 'Заморожування', 'Заморозка', 'кг/добу', 'кг/сутки'], ['auton', 'Тримає холод без світла', 'Держит холод без света', 'год', 'ч', 'до '],
+  ['prog', 'Програм', 'Программ'], ['wclass', 'Клас прання', 'Класс стирки'], ['sclass', 'Клас віджиму', 'Класс отжима'], ['cond', 'Клас конденсації', 'Класс конденсации'],
+  ['water', 'Витрата води за цикл', 'Расход воды за цикл', 'л'], ['noise', 'Рівень шуму', 'Уровень шума', 'дБ'], ['noises', 'Шум під час віджиму', 'Шум при отжиме', 'дБ'],
+  ['clean', 'Очищення', 'Очистка'], ['tmax', 'Макс. температура', 'Макс. температура', '°C'], ['power', 'Потужність', 'Мощность', 'Вт'], ['bar', 'Тиск помпи', 'Давление помпы', 'бар'],
+  ['tank', 'Резервуар для води', 'Резервуар для воды', 'л'], ['air', 'Продуктивність', 'Производительность', 'м³/год', 'м³/ч'], ['res', 'Роздільна здатність', 'Разрешение'],
+  ['hz', 'Частота оновлення', 'Частота обновления', 'Гц'], ['hdr', 'HDR', 'HDR'], ['os', 'Smart TV', 'Smart TV'], ['sound', 'Звук', 'Звук'], ['hdmi', 'HDMI', 'HDMI'],
+  ['height', 'Висота', 'Высота', 'см'], ['width', 'Ширина', 'Ширина', 'см'], ['depth', 'Глибина', 'Глубина', 'см'], ['size', 'Габарити (Д×Ш×В)', 'Габариты (Д×Ш×В)', 'см'],
+  ['tvsize', 'Розміри без підставки (Ш×В×Г)', 'Размеры без подставки (Ш×В×Г)', 'см'], ['weight', 'Вага', 'Вес', 'кг'], ['maxu', 'Макс. вага користувача', 'Макс. вес пользователя', 'кг', 'кг', 'до '],
+  ['fly', 'Вага маховика', 'Вес маховика', 'кг'], ['stride', 'Довжина кроку', 'Длина шага', 'см'], ['speed', 'Макс. швидкість', 'Макс. скорость', 'км/год', 'км/ч'],
+  ['motor', 'Двигун', 'Двигатель'], ['feat', 'Особливості', 'Особенности']];
+const WOWN = {height: p => p.height, width: p => p.width, depth: p => p.depth, size: p => p.height || p.width,
+  maxu: p => /вага користувача/i.test(p.text), fly: p => /маховик/i.test(p.text), stride: p => /довжина кроку/i.test(p.text), speed: p => /км\s*\/?\s*год/i.test(p.text)};
+const K = s => String(s || '').toUpperCase().replace(/[^0-9A-ZА-ЯІЇЄҐ]/g, '');
+function webOf(p) {
+  const b = K(p.brand), full = b + K(p.model); if (WEB.has(full)) return WEB.get(full);
+  for (const m of [String(p.model || '').replace(/\/[A-Z0-9]{1,3}$/i, ''), String(p.model || '').split(/\s+/).pop()]) { const x = WEB.get(b + K(m)); if (x) return x; }
+  let best = null, bl = 0; for (const k of WEB.keys()) if (k.length > bl && k.length >= b.length + 6 && k.startsWith(b) && full.startsWith(k)) { best = k; bl = k.length; }
+  return best && WEB.get(best);
+}
+function webSpecs(p, ownUk) {
+  const x = webOf(p); if (!x) return null;
+  const have = new Set(ownUk.map(r => r.toLowerCase()));
+  const rows = WSPEC.filter(([k, uk]) => x.s[k] != null && !have.has(uk.toLowerCase()) && !(WOWN[k] && WOWN[k](p)) && !(k === 'defrost' && p.cooling) && !(k === 'air' && /м³/.test(p.text || '')))
+    .map(([k, uk, rus, u, ur, pre]) => { let v = x.s[k]; v = Array.isArray(v) ? v[ru() ? 1 : 0] : String(v); const unit = ru() ? (ur ?? u) : u; return [ru() ? rus : uk, `${pre || ''}${v}${unit ? ' ' + unit : ''}`]; });
+  return rows.length ? {rows, site: x.site, src: x.src} : null;
+}
+function similarOf(p) {
+  const subs = (SUBS[p.cat] || []).filter(x => x[2](p)), same = x => subs.filter(s => s[2](x)).length - (SUBS[p.cat] || []).filter(s => !s[2](p) && s[2](x)).length;
+  const gap = x => p.price && x.price ? Math.abs(Math.log(x.price / p.price)) : 9;
+  return ALL.filter(x => x.cat === p.cat && x.key !== p.key).map(x => [x, gap(x) - same(x) * .35 + (x.reserved ? .5 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, 10).map(a => a[0]);
+}
+const TG = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.1.4-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM9.6 14.4l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2z"/></svg>';
+const VB = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 8 2.6 8 7.5S17 18 12 18c-.8 0-1.6-.1-2.4-.3L6 20v-3.4C4.6 15.3 4 13.2 4 10.5 4 5.6 7 3 12 3z"/><path d="M9.5 8.5c.3 1.8 2.2 3.7 4 4M12.5 7.5a2.5 2.5 0 0 1 2.5 2.5"/></svg>';
+function productView() {
+  const p = BYID(P);
+  if (!p) return `<div class="empty"><h2>${t('notFound')}</h2><button type="button" class="btn primary" data-home>${t('back')}</button></div>`;
+  const n = Math.max(p.photos.length, 1), ownUk = ownSpecs(p), own = ownUk.map(([k, v]) => [sr(k), sr(String(v))]);
+  const web = webSpecs(p, ownUk.map(r => r[0]));
+  const sim = similarOf(p), on = inCart(p.id);
+  const ph = i => p.photos[i] ? `<img src="${esc(src(p.photos[i]))}" alt="${esc(pname(p))}, ${i + 1}" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false">` : illustration(p.cat, '');
+  return `<article class="prod">
+    <button type="button" class="link pback" data-pback>${t('back').replace(/^← /, '← ')}</button>
+    <div class="pgrid">
+      <div class="gal"><div class="gtrack">${Array.from({length: n}, (_, i) => `<div class="gslide">${ph(i)}</div>`).join('')}</div>
+        ${n > 1 ? `<div class="dots" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+        <button type="button" class="gnav prev" data-g="-1" aria-label="${t('prev')}" disabled>‹</button><button type="button" class="gnav next" data-g="1" aria-label="${t('next')}">›</button>` : ''}
+        ${onSale(p) ? `<span class="off big">−${pct(p)}%</span>` : ''}</div>
+      <div class="pinfo">
+        <h1 class="ptitle">${kind(p) ? esc(kind(p)) + ' ' : ''}<b>${esc(p.brand)}</b> ${esc(p.model)}</h1>
+        ${kind(p) ? '' : `<p class="pcat">${esc(catName(p.cat))}</p>`}
+        ${p.price ? `<div class="pprice">${price(p.price, 'xl')}${onSale(p) ? `<s>${money(p.oldPrice)} ${t('cur')}</s><span class="save">${t('save', money(p.oldPrice - p.price))}</span>` : ''}</div>` : ''}
+        <div class="idrow"><b>ID ${esc(p.id)}</b><button type="button" class="link" data-copy="${esc(p.id)}">${t('copy')}</button>${p.reserved ? `<span class="tagx hold">${t('reserved')}</span>` : `<span class="tagx ok">${t('inStock')}</span>`}<button type="button" class="link" data-share>${t('share')}</button></div>
+        ${SHOP.code ? `<div class="kpon${onSale(p) ? ' no' : ''}"><b>${onSale(p) ? t('codeNo', SHOP.code) : t('codeOk', SHOP.code, offTxt())}</b><small>${onSale(p) ? t('codeNoSub') : t('codeOkSub')}</small></div>` : ''}
+        ${p.reserved ? `<p class="notice">${t('holdNote')} <a class="link" href="${esc(tgLink(t('msgHold', p.id, pname(p)) + ' ' + pageLink(p)))}" target="_blank" rel="noopener" data-track="click-telegram">${t('holdBtn')} →</a></p>` : ''}
+        <div class="pbtns"><button type="button" class="btn ${on ? 'ghost' : 'primary'}" data-cart="${esc(p.id)}">${ICON.cart}${on ? t('inCart') : t('addCart')}</button>
+          <a class="btn tg" href="${esc(tgLink(msg(p)))}" target="_blank" rel="noopener" data-track="click-telegram">${TG}Telegram</a>
+          <a class="btn vb" href="viber://chat?number=%2B${SHOP.viber}" data-viber data-track="click-viber">${VB}Viber</a></div>
+        <section class="pblock"><h2>${t('specs')}</h2><dl class="specs">${own.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${web ? `<h3 class="mfh">${t('maker')}</h3><dl class="specs">${web.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="src">${esc(t('makerNote', web.site, !p.isNew))} <a class="link" href="${esc(web.src)}" target="_blank" rel="noopener nofollow">↗</a></p>` : ''}</section>
+        <section class="pblock info">${ICON.shield}<div><h3>${t('warTitle', p.warrantyText && (ru() ? RU.tr(p.warrantyText) : p.warrantyText))}</h3><p>${t('warText')}</p></div></section>
+        <section class="pblock info">${ICON.truck}<div><h3>${t('delTitle')}</h3><p>${t('delText')}</p></div></section>
+        <section class="pblock info">${ICON.home}<div><h3>${t('whereTitle')}</h3><p>${esc(t('addr'))}</p><a class="link" href="${esc(SHOP.mapUrl)}" target="_blank" rel="noopener">${t('map')}</a></div></section>
+      </div>
+    </div>
+    ${sim.length ? `<section class="shelf"><div class="shead"><h2>${t('similar')}</h2></div><ul class="row">${sim.map(x => `<li>${card(x)}</li>`).join('')}</ul></section>` : ''}
+  </article>`;
+}
+function initGallery() {
+  const tr = $('.gtrack'); if (!tr) return;
+  tr.onscroll = () => { const i = Math.round(tr.scrollLeft / tr.clientWidth), n = tr.children.length;
+    document.querySelectorAll('.gal .dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    const pv = $('.gnav.prev'), nx = $('.gnav.next'); if (pv) { pv.disabled = i === 0; nx.disabled = i >= n - 1; } };
+}
+const openProduct = id => { P = id; history.pushState({p: id}, '', urlNow()); render(); scrollTo({top: 0}); };
+addEventListener('popstate', () => { S = fromURL(); P = new URLSearchParams(location.search).get('p'); render(); });
+const track = (path, p) => { try { window.goatcounter?.count?.({path, title: p ? `ID ${p.id} ${pname(p)}` : '', event: true}); } catch {} };
+async function copyTxt(s) { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } }
+
 function render() {
   document.documentElement.lang = L;
   document.title = `${t('shop')} | ${t('tagline').replace('!', '')}`;
   const q = document.activeElement?.id === 'q';
   $('#head').innerHTML = header();
   if (q) { const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
-  $('#main').innerHTML = !LOADED ? `<p class="loading">${t('loading')}</p>` : home() ? homeView() : listView();
+  $('#main').innerHTML = !LOADED ? `<p class="loading">${t('loading')}</p>` : P ? productView() : home() ? homeView() : listView();
+  if (P && LOADED) initGallery();
   $('#note').textContent = t('preview');
   renderSheet();
-  syncURL();
+  syncURL2();
 }
 
 /* ---------- зміна мови: текст стоїть на місці, плавно проявляються лише змінені літери ---------- */
@@ -276,13 +378,23 @@ function setLang(next) {
 
 /* ---------- події ---------- */
 const toast = s => { const e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
-const go = patch => { Object.assign(S, patch); LIMIT = 20; render(); scrollTo({top: 0}); };
+const go = patch => { P = null; Object.assign(S, patch); LIMIT = 20; render(); scrollTo({top: 0}); };
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-lang],[data-home],[data-cat],[data-showall],[data-more],[data-cart],[data-soon],[data-sub],[data-fopen],[data-fclose],[data-freset],[data-fapply],[data-rm],[data-resetall],[data-fcat],[data-fp],[data-fb],[data-fc],[data-fk],[data-fw]');
+  const pa = e.target.closest('a[href*="p="]');
+  if (pa && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0 && !pa.target) { const id = new URL(pa.href).searchParams.get('p'); if (id) { e.preventDefault(); return openProduct(id); } }
+  const b = e.target.closest('[data-pback],[data-g],[data-copy],[data-share],[data-viber],[data-track],[data-lang],[data-home],[data-cat],[data-showall],[data-more],[data-cart],[data-soon],[data-sub],[data-fopen],[data-fclose],[data-freset],[data-fapply],[data-rm],[data-resetall],[data-fcat],[data-fp],[data-fb],[data-fc],[data-fk],[data-fw]');
   if (!b) return;
   const d = b.dataset;
   if (d.lang) return setLang(d.lang);
+  if (d.track) track(d.track, BYID(P));
+  if (b.hasAttribute('data-viber')) { const p = BYID(P); if (p) copyTxt(msg(p)).then(ok => ok && toast(t('viberCopied'))); return; }
+  if (b.tagName === 'A') return;
   e.preventDefault();
+  if (b.hasAttribute('data-pback')) { if (history.state?.p) return history.back(); P = null; render(); return; }
+  if (d.g) { const tr = $('.gtrack'); return tr.scrollBy({left: +d.g * tr.clientWidth, behavior: 'smooth'}); }
+  if (d.copy) { copyTxt(d.copy).then(ok => ok && (b.textContent = t('copied'))); return; }
+  if (b.hasAttribute('data-share')) { const p = BYID(P), url = pageLink(p); track('click-share', p);
+    if (navigator.share) { navigator.share({title: pname(p), url}).catch(() => {}); return; } copyTxt(url).then(ok => ok && toast(t('linkCopied'))); return; }
   if (d.fcat != null) return draft({cat: d.fcat || null, sub: null});
   if (d.fp) { const r = PRESETS.find(x => x.id === d.fp), on = D.pmin === r.min && D.pmax === r.max; return draft(on ? {pmin: undefined, pmax: undefined} : {pmin: r.min, pmax: r.max}); }
   if (d.fb) return draft({brands: toggle(D.brands, d.fb)});
@@ -326,7 +438,8 @@ document.addEventListener('scroll', e => { const tr = e.target; if (!tr.classLis
 
 /* ---------- дані ---------- */
 render();
-fetch('../products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({products: []})).then(d => {
+const webP = fetch('../specs-web.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
+fetch('../products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({products: []})).then(d => webP.then(() => d)).then(d => {
   const ids = new Set();
   ALL = (d.products || []).map(parse).filter(p => p && !ids.has(p.id) && ids.add(p.id));
   CNT = new Map(); for (const p of ALL) CNT.set(p.cat, (CNT.get(p.cat) || 0) + 1);
