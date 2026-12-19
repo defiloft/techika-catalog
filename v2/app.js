@@ -256,6 +256,13 @@ function galleryWire() {
     document.querySelectorAll('.thumb').forEach((d, k) => d.classList.toggle('on', k === i)); }, {passive: true});
 }
 const galTo = i => { const g = $('.gal'); if (!g) return; const n = g.children.length; i = (i + n) % n; g.scrollTo({left: i * g.clientWidth, behavior: CALM ? 'auto' : 'smooth'}); };
+// Telegram на комп’ютері: t.me у деяких мережах не відкривається, тож відкриваємо застосунок напряму (tg://resolve).
+const DESK = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !matchMedia('(pointer:coarse)').matches;
+function tgDesktop(e, a) {
+  if (!DESK || !a.href.startsWith('https://t.me/')) return;
+  const u = new URL(a.href), txt = u.searchParams.get('text'); e.preventDefault();
+  location.href = `tg://resolve?domain=${u.pathname.split('/')[1]}${txt ? '&text=' + encodeURIComponent(txt) : ''}`;
+}
 async function copy(s) { try { await navigator.clipboard.writeText(s); return true; } catch { return false; } }
 
 /* ---------- шторка фільтрів (чернетка D, застосовується кнопкою) ---------- */
@@ -338,6 +345,32 @@ function closeSheet() { const sh = $('#sheet'); sh.classList.remove('open'); doc
 const draft = patch => { D = {...D, f: {...D.f, ...patch}}; drawSheet(); };
 const toggle = (a, x) => a.includes(x) ? a.filter(y => y !== x) : [...a, x];
 
+/* ---------- підвал ---------- */
+function footer() {
+  const cats = CATS.map(c => c.id).filter(id => id !== 'other' && ALL.some(p => p.cat === id)).slice(0, 8);
+  return `<div class="fin">
+    <div class="fbrand"><a class="brand" href="${toURLfor({})}" data-go="home"><span class="mark">${svg(IC.logo, 40, 1.5)}</span><span class="bt"><span class="bname">${t('shop')}</span><span class="slogan">${t('slogan')}</span></span></a>
+      <p>${t('footAbout')}</p>${msgBtns(LANG === 'ru' ? 'Здравствуйте!' : 'Добрий день!')}</div>
+    <nav class="fcol"><h3>${t('catalog')}</h3><a href="${toURLfor({cat: 'sale'})}" data-cat="sale">${t('sale')}</a>${cats.map(id => `<a href="${toURLfor({cat: id})}" data-cat="${id}">${esc(L(CAT[id].name))}</a>`).join('')}<a href="${toURLfor({cat: 'all'})}" data-cat="all">${t('allGoods')}</a></nav>
+    <nav class="fcol"><h3>${t('buyers')}</h3>${['about', 'delivery', 'buyback', 'warranty', 'contacts'].map(k => `<button type="button" data-info="${k}">${t(k)}</button>`).join('')}${codeOn() ? `<button type="button" data-info="code">${t('codeT')}</button>` : ''}<a href="${toURLfor({cat: 'fav'})}" data-go="fav">${t('favs')}</a></nav>
+    <div class="fcol"><h3>${t('contacts')}</h3><a class="fphone" href="tel:+${SHOP.phone}">${fmtPhone(SHOP.phone)}</a>
+      <span>${esc(L(SHOP.city))}, ${esc(L(SHOP.address))}</span><span>${esc(L(SHOP.metro))}</span><span>${SHOP.hours}, ${t('everyday')}</span>
+      <a class="link" href="https://maps.google.com/?q=${encodeURIComponent('Київ, вулиця Вадима Гетьмана, 1')}" target="_blank" rel="noopener">${t('map')} ↗</a></div>
+  </div>
+  <div class="fbot"><span>${t('rights', new Date().getFullYear())}</span>
+    <span class="flang"><button type="button" data-lang="uk" aria-current="${LANG === 'uk'}">UA</button><button type="button" data-lang="ru" aria-current="${LANG === 'ru'}">RU</button></span>
+    <button type="button" class="link" data-up>${t('up')} ↑</button></div>`;
+}
+
+/* ---------- статистика (GoatCounter): поки сайт у /v2/, усе пишеться з позначкою v2 ---------- */
+const PRE = location.pathname.includes('/v2/') ? 'v2-' : '';
+function count(path, title = '', event = false) { try { window.goatcounter?.count?.({path: PRE + path, title, event}); } catch {} }
+if (!/^(localhost|127\.)/.test(location.hostname)) {
+  window.goatcounter = {no_onload: true, allow_local: false};
+  const sc = document.createElement('script'); sc.async = true; sc.dataset.goatcounter = 'https://techika-catalog.goatcounter.com/count'; sc.src = 'https://gc.zgo.at/count.js';
+  sc.onload = () => count(V.p ? 'p-' + V.p : '/'); document.head.append(sc);
+}
+
 const skeleton = () => `<div class="hero sk"></div><div class="tiles">${'<span class="tile sk"></span>'.repeat(9)}</div><div class="row">${'<span class="card sk"></span>'.repeat(5)}</div>`;
 
 /* ---------- малювання ---------- */
@@ -349,6 +382,7 @@ function render() {
   $('#note').textContent = t('preview');
   $('#strip').innerHTML = codeOn() ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
   $('#top').innerHTML = header();
+  $('#foot').innerHTML = READY ? footer() : '';
   $('#main').innerHTML = !READY ? skeleton() : V.p ? productView() : V.cat || V.q ? listView() : homeView();
   PI = 0; galleryWire();
   if (!$('#sheet').hidden) drawSheet();
@@ -372,20 +406,22 @@ function reveal() {
 /* ---------- дії ---------- */
 let toastT;
 function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2400); }
-function go(v, push = true) { smooth(() => { V = {cat: '', sub: '', q: '', sort: '', p: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
+function go(v, push = true) { count(v.p ? 'p-' + v.p : v.cat ? 'cat-' + v.cat : '/', v.p ? `ID ${v.p}` : ''); smooth(() => { V = {cat: '', sub: '', q: '', sort: '', p: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
 const refine = patch => smooth(() => { V = {...V, ...patch}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); });
 function setLang(l) { if (l === LANG) return; smooth(() => { LANG = l; store.set('lang', l); render(); }); }
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg],[data-info],[data-cartopen],[data-order],[data-copycode],[data-strip]');
+  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems],[data-gal],[data-thumb],[data-copy],[data-share],[data-msg],[data-info],[data-cartopen],[data-order],[data-copycode],[data-strip],[data-up],a.msg');
   const lm = $('.langlist'); if (lm && !lm.hidden && !e.target.closest('.langsel')) lm.hidden = true;
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const d = a.dataset;
-  if (d.order != null) { copy(orderText()); return; }
-  if (d.msg != null) { copy(msgText(ALL.find(x => x.id === V.p))); return; }  // посилання відкривається само, текст ще й у буфері
+  if (d.order != null) { copy(orderText()); count('click-order-' + (a.classList.contains('tg') ? 'tg' : 'viber'), `${CART.length} шт.`, true); return tgDesktop(e, a); }
+  if (a.matches('a.msg') && d.msg == null) { count('click-' + (a.classList.contains('tg') ? 'tg' : 'viber'), '', true); return tgDesktop(e, a); }
+  if (d.msg != null) { const pm = ALL.find(x => x.id === V.p); copy(msgText(pm)); count('click-' + (a.classList.contains('tg') ? 'tg' : 'viber'), `ID ${pm.id} ${name(pm)}`, true); return tgDesktop(e, a); }
   e.preventDefault();
   if (d.close != null) return closeSheet();
+  if (d.up != null) return scrollTo({top: 0, behavior: CALM ? 'auto' : 'smooth'});
   if (d.info) return openSheet(d.info);
   if (d.strip != null) return openSheet('code');
   if (d.cartopen != null) return openSheet('cart');
