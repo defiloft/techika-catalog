@@ -1,5 +1,5 @@
 // Новий сайт «Техніка з Європи», написаний з нуля (грудень 2026). Одна сторінка, дві мови, плавні переходи.
-import {SHOP, CATS, CAT, SALE_ICON, off, load} from './data.js';
+import {SHOP, CATS, CAT, SUBS, SALE_ICON, off, load, indexText, matches} from './data.js';
 import {T} from './i18n.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -19,10 +19,25 @@ const L = pair => pair[R()];
 
 let ALL = [], READY = false, LIMIT = 24;
 let CART = store.get('cart', []).filter(x => x && x.id), FAV = store.get('fav', []);
+// Стан сторінки = адреса: ?cat=&sub=&q=&sort=&price=&brand=&cond=&kg=&war=&w=&d=&h=
+const EMPTY_F = {pmin: 0, pmax: 0, brands: [], cond: [], kg: 0, war: 0, wmax: 0, dmax: 0, hmax: 0};
 let V = fromURL();
-function fromURL() { const u = new URLSearchParams(location.search); return {cat: u.get('cat') || '', q: u.get('q') || ''}; }
-function toURL() { const u = new URLSearchParams(); if (LANG === 'ru') u.set('lang', 'ru'); if (V.cat) u.set('cat', V.cat); if (V.q) u.set('q', V.q);
-  const s = u.toString(); return location.pathname + (s ? '?' + s : ''); }
+function fromURL() {
+  const u = new URLSearchParams(location.search), n = k => +u.get(k) || 0, pr = (u.get('price') || '').split('-');
+  return {cat: u.get('cat') || '', sub: u.get('sub') || '', q: u.get('q') || '', sort: u.get('sort') || '',
+    f: {...EMPTY_F, pmin: +pr[0] || 0, pmax: +pr[1] || 0, brands: (u.get('brand') || '').split(',').filter(Boolean), cond: (u.get('cond') || '').split(',').filter(Boolean),
+      kg: n('kg'), war: n('war'), wmax: n('w'), dmax: n('d'), hmax: n('h')}};
+}
+function urlOf(v) {
+  const u = new URLSearchParams(), set = (k, x) => x && u.set(k, x), f = v.f || EMPTY_F;
+  if (LANG === 'ru') u.set('lang', 'ru');
+  set('cat', v.cat); set('sub', v.sub); set('q', v.q); set('sort', v.sort); set('p', v.p);
+  set('price', (f.pmin || f.pmax) && `${f.pmin || ''}-${f.pmax || ''}`); set('brand', f.brands.join(',')); set('cond', f.cond.join(','));
+  set('kg', f.kg); set('war', f.war); set('w', f.wmax); set('d', f.dmax); set('h', f.hmax);
+  const s = u.toString(); return location.pathname + (s ? '?' + s : '');
+}
+const toURL = () => urlOf(V);
+const toURLfor = v => urlOf({f: EMPTY_F, ...v});
 
 /* ---------- іконки ---------- */
 const svg = (d, s = 24, w = 1.7) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -61,7 +76,6 @@ function header() {
     <nav class="pills">${[['about', IC.home], ['delivery', IC.truck], ['buyback', IC.recycle], ['warranty', IC.shield], ['contacts', IC.phone]]
       .map(([k, ic], i) => `<button type="button" class="pill${i ? '' : ' on'}" data-soon>${svg(ic, 20)}${t(k)}</button>`).join('')}</nav>`;
 }
-const toURLfor = v => { const u = new URLSearchParams(); if (LANG === 'ru') u.set('lang', 'ru'); for (const [k, x] of Object.entries(v)) if (x) u.set(k, x); const s = u.toString(); return location.pathname + (s ? '?' + s : ''); };
 
 /* ---------- банер: найбільші знижки ---------- */
 let SLIDE = 0;
@@ -110,20 +124,94 @@ function homeView() {
     + shelf(t('fresh'), ALL.slice(0, 10), `<a class="more" href="${toURLfor({cat: 'all'})}" data-cat="all">${t('allGoods')} ${svg(IC.arrow, 18, 2)}</a>`)
     + `<div class="center"><button type="button" class="blue" data-cat="all">${t('showAll', ALL.length)}</button></div>`;
 }
-const norm = s => s.toLowerCase().replace(/[^0-9a-zа-яіїєґ]/gi, '');
-function results() {
-  let l = V.cat === 'sale' ? ALL.filter(p => p.was).sort((a, b) => off(b) - off(a)) : V.cat && V.cat !== 'all' ? ALL.filter(p => p.cat === V.cat) : ALL;
-  const q = norm(V.q);
-  if (q) l = l.filter(p => norm(`${p.id} ${p.brand} ${p.model} ${L(CAT[p.cat].name)} ${L(CAT[p.cat].one)}`).includes(q));
-  return l;
+/* ---------- каталог: відбір, сортування, фільтри ---------- */
+let IDX = new Map();
+const inScope = (p, v) => v.cat === 'sale' ? !!p.was : !v.cat || v.cat === 'all' || p.cat === v.cat;
+const subOf = (v, id) => (SUBS[v.cat] || []).find(x => x[0] === id);
+function pass(p, v, skip = '') {
+  const f = v.f;
+  if (!inScope(p, v)) return false;
+  if (v.sub && skip !== 'sub') { const s = subOf(v, v.sub); if (s && !s[2](p)) return false; }
+  if (v.q && !matches(IDX.get(p.id), v.q)) return false;
+  if (f.pmin && p.price < f.pmin || f.pmax && p.price > f.pmax) return false;
+  if (skip !== 'brand' && f.brands.length && !f.brands.includes(p.brand)) return false;
+  if (skip !== 'cond' && f.cond.length && !f.cond.includes(p.isNew ? 'new' : 'used')) return false;
+  if (f.kg && !(p.kg >= f.kg)) return false;
+  if (f.war && !((p.warranty?.months || 0) >= f.war)) return false;
+  if (f.wmax && !(p.w && p.w <= f.wmax) || f.dmax && !(p.d && p.d <= f.dmax) || f.hmax && !(p.h && p.h <= f.hmax)) return false;
+  return true;
 }
+const SORTS = {new: null, cheap: (a, b) => a.price - b.price, dear: (a, b) => b.price - a.price, off: (a, b) => off(b) - off(a)};
+function results(v = V) {
+  const l = ALL.filter(p => pass(p, v)), s = SORTS[v.sort] || (v.cat === 'sale' && !v.sort ? SORTS.off : null);
+  return s ? l.slice().sort(s) : l;
+}
+const nFilters = f => (f.pmin || f.pmax ? 1 : 0) + f.brands.length + f.cond.length + !!f.kg + !!f.war + !!f.wmax + !!f.dmax + !!f.hmax;
+const isAppliance = c => !['tv', 'coffee', 'treadmills', 'bikes', 'ellipticals', 'sale', 'all', ''].includes(c);
+
+// Активні фільтри — кружечки з хрестиком.
+function activeChips(v) {
+  const f = v.f, out = [], cur = t('cur');
+  if (f.pmin || f.pmax) out.push([f.pmin && f.pmax ? `${money(f.pmin)}–${money(f.pmax)} ${cur}` : f.pmin ? `${t('from')} ${money(f.pmin)} ${cur}` : `${t('to')} ${money(f.pmax)} ${cur}`, {pmin: 0, pmax: 0}]);
+  for (const b of f.brands) out.push([b, {brands: f.brands.filter(x => x !== b)}]);
+  for (const c of f.cond) out.push([t(c === 'new' ? 'condNew' : 'condUsed'), {cond: f.cond.filter(x => x !== c)}]);
+  if (f.kg) out.push([t('kgFrom', f.kg), {kg: 0}]);
+  if (f.war) out.push([t('warFrom', f.war), {war: 0}]);
+  if (f.wmax) out.push([`${t('width')} ≤ ${f.wmax} ${t('cm')}`, {wmax: 0}]);
+  if (f.dmax) out.push([`${t('depth')} ≤ ${f.dmax} ${t('cm')}`, {dmax: 0}]);
+  if (f.hmax) out.push([`${t('height')} ≤ ${f.hmax} ${t('cm')}`, {hmax: 0}]);
+  return out;
+}
+let ACT = [];
 function listView() {
-  const l = results(), title = V.q ? t('results', V.q) : V.cat === 'sale' ? t('sale') : CAT[V.cat] ? L(CAT[V.cat].name) : t('allGoods');
-  return `<section class="list"><a class="backlink" href="${toURLfor({})}" data-go="home">${svg(IC.left, 18, 2)}${t('back')}</a>
-    <header class="lhead"><h1>${esc(title)}</h1><span>${t('found', l.length)}</span></header>
-    ${l.length ? `<div class="grid">${l.slice(0, LIMIT).map(card).join('')}</div>${l.length > LIMIT ? `<div class="center"><button type="button" class="ghost" data-moreitems>${t('loadMore')}</button></div>` : ''}`
-      : `<div class="empty"><h2>${t('nothing')}</h2><p>${t('nothingHint')}</p><button type="button" class="blue" data-cat="all">${t('allGoods')}</button></div>`}</section>`;
+  const l = results(), title = V.q && !V.cat ? t('results', V.q) : V.cat === 'sale' ? t('sale') : CAT[V.cat] ? L(CAT[V.cat].name) : t('allGoods');
+  const subs = (SUBS[V.cat] || []).map(([id, nm, fn]) => [id, L(nm), ALL.filter(p => pass(p, V, 'sub') && fn(p)).length]).filter(x => x[2]);
+  const nAll = ALL.filter(p => pass(p, V, 'sub')).length;
+  ACT = activeChips(V); const nf = nFilters(V.f);
+  return `<section class="list">
+    <nav class="crumbs"><a href="${toURLfor({})}" data-go="home">${t('home')}</a>${svg('M9 6l6 6-6 6', 14, 2)}<span>${esc(title)}</span></nav>
+    <header class="lhead"><h1>${esc(title)}</h1><span class="cnt">${t('found', l.length)}</span></header>
+    ${V.q && V.cat ? `<p class="qnote">${t('results', esc(V.q))} <button type="button" class="link" data-clearq>${t('clear')}</button></p>` : ''}
+    ${subs.length ? `<div class="subs">${[['', t('all'), nAll], ...subs].map(([id, nm, n]) => `<button type="button" class="sub${V.sub === id ? ' on' : ''}" data-sub="${id}">${esc(nm)}<small>${n}</small></button>`).join('')}</div>` : ''}
+    <div class="tools"><button type="button" class="fbtn${nf ? ' on' : ''}" data-filters>${svg('M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4', 20, 2)}${t('filters')}${nf ? `<b>${nf}</b>` : ''}</button>
+      <label class="sort"><span class="vh">${t('sortBy')}</span><select id="sort">${[['', V.cat === 'sale' ? 'sortOff' : 'sortNew'], ['cheap', 'sortCheap'], ['dear', 'sortDear'], ...(V.cat === 'sale' ? [] : [['off', 'sortOff']])]
+        .map(([k, n]) => `<option value="${k}"${V.sort === k ? ' selected' : ''}>${t(n)}</option>`).join('')}</select>${svg(IC.down, 16, 2)}</label></div>
+    ${ACT.length ? `<div class="active">${ACT.map(([lbl], i) => `<button type="button" class="achip" data-rm="${i}">${esc(lbl)}${svg('M6 6l12 12M18 6 6 18', 14, 2.2)}</button>`).join('')}<button type="button" class="link" data-reset>${t('resetAll')}</button></div>` : ''}
+    ${l.length ? `<div class="grid">${l.slice(0, LIMIT).map(card).join('')}</div>${l.length > LIMIT ? `<div class="center"><button type="button" class="ghost" data-moreitems>${t('loadMore')} · ${Math.min(24, l.length - LIMIT)}</button></div>` : ''}`
+      : `<div class="empty">${svg(IC.search, 44, 1.5)}<h2>${t('nothing')}</h2><p>${t('nothingHint')}</p>${nf || V.sub ? `<button type="button" class="blue" data-reset>${t('resetAll')}</button>` : `<button type="button" class="blue" data-cat="all">${t('allGoods')}</button>`}</div>`}</section>`;
 }
+
+/* ---------- шторка фільтрів (чернетка D, застосовується кнопкою) ---------- */
+let D = null;
+const PRICES = [[0, 5000], [5000, 10000], [10000, 20000], [20000, 0]];
+function sheetHTML() {
+  const base = ALL.filter(p => inScope(p, D) && (!D.q || matches(IDX.get(p.id), D.q)));
+  const n = ALL.filter(p => pass(p, D)).length, f = D.f, cur = t('cur');
+  const bcount = new Map(); for (const p of ALL.filter(p => p.brand && pass(p, D, 'brand'))) bcount.set(p.brand, (bcount.get(p.brand) || 0) + 1);
+  const brands = [...new Set([...bcount.keys(), ...f.brands])].sort((a, b) => (bcount.get(b) || 0) - (bcount.get(a) || 0)).slice(0, 18);
+  const ccount = k => ALL.filter(p => pass(p, D, 'cond') && (k === 'new') === p.isNew).length;
+  const chip = (on, label, attr, cnt) => `<button type="button" class="fchip${on ? ' on' : ''}" ${attr} aria-pressed="${on}">${esc(label)}${cnt != null ? `<small>${cnt}</small>` : ''}</button>`;
+  const num = (k, ph) => `<label class="field"><input inputmode="numeric" data-num="${k}" value="${f[k] ? money(f[k]) : ''}" placeholder="${ph}"></label>`;
+  const showKg = D.cat === 'washers' || D.cat === 'dryers', showDims = isAppliance(D.cat);
+  return `<div class="shade" data-close></div><aside class="panel" role="dialog" aria-modal="true" aria-label="${t('filters')}">
+    <header class="phead"><h2>${t('filters')}</h2><button type="button" class="circle sm" data-close aria-label="${t('close')}">${svg('M6 6l12 12M18 6 6 18', 18, 2)}</button></header>
+    <div class="pbody">
+      <section><h3>${t('price')}</h3><div class="frow">${PRICES.map(([a, b]) => chip(f.pmin === a && f.pmax === b, a && b ? `${money(a)}–${money(b)}` : a ? `${t('from')} ${money(a)}` : `${t('to')} ${money(b)}`, `data-price="${a}-${b}"`)).join('')}</div>
+        <div class="two">${num('pmin', `${t('from')}, ${cur}`)}${num('pmax', `${t('to')}, ${cur}`)}</div></section>
+      <section><h3>${t('cond')}</h3><div class="frow">${chip(f.cond.includes('used'), t('condUsed'), 'data-cond="used"', ccount('used'))}${chip(f.cond.includes('new'), t('condNew'), 'data-cond="new"', ccount('new'))}</div></section>
+      ${brands.length > 1 ? `<section><h3>${t('brand')}</h3><div class="frow">${brands.map(b => chip(f.brands.includes(b), b, `data-brand="${esc(b)}"`, bcount.get(b) || 0)).join('')}</div></section>` : ''}
+      ${showKg ? `<section><h3>${t('load')}</h3><div class="frow">${[0, 6, 7, 8, 9].map(k => chip(f.kg === k, k ? t('kgFrom', k) : t('any'), `data-kg="${k}"`)).join('')}</div></section>` : ''}
+      ${showDims ? `<section><h3>${t('size')}</h3><p class="hint">${t('sizeHint')}</p><div class="three">${num('hmax', t('height'))}${num('wmax', t('width'))}${num('dmax', t('depth'))}</div></section>` : ''}
+      <section><h3>${t('warranty')}</h3><div class="frow">${[0, 3, 6, 12].map(m => chip(f.war === m, m ? t('warFrom', m) : t('any'), `data-war="${m}"`)).join('')}</div></section>
+    </div>
+    <footer class="pfoot"><button type="button" class="ghost" data-dreset>${t('reset')}</button><button type="button" class="blue" data-apply${n ? '' : ' disabled'}>${t('show', n)}</button></footer></aside>`;
+}
+function drawSheet() { const sh = $('#sheet'), st = sh.querySelector('.pbody')?.scrollTop || 0; sh.innerHTML = sheetHTML(); sh.querySelector('.pbody').scrollTop = st; }
+function openSheet() { D = structuredClone(V); const sh = $('#sheet'); sh.hidden = false; drawSheet(); document.documentElement.classList.add('lock'); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open'))); }
+function closeSheet() { const sh = $('#sheet'); sh.classList.remove('open'); document.documentElement.classList.remove('lock'); setTimeout(() => { if (!sh.classList.contains('open')) sh.hidden = true; }, 320); }
+const draft = patch => { D = {...D, f: {...D.f, ...patch}}; drawSheet(); };
+const toggle = (a, x) => a.includes(x) ? a.filter(y => y !== x) : [...a, x];
+
 const skeleton = () => `<div class="hero sk"></div><div class="tiles">${'<span class="tile sk"></span>'.repeat(9)}</div><div class="row">${'<span class="card sk"></span>'.repeat(5)}</div>`;
 
 /* ---------- малювання ---------- */
@@ -135,6 +223,7 @@ function render() {
   $('#strip').innerHTML = SHOP.code ? `🎄 <b>${t('stripA', SHOP.codePct)}</b> ${t('stripB')} <span class="code">${esc(SHOP.code)}</span>` : '';
   $('#top').innerHTML = header();
   $('#main').innerHTML = !READY ? skeleton() : V.cat || V.q ? listView() : homeView();
+  if (D && !$('#sheet').hidden) drawSheet();
   if (focus) { const q = $('#q'); q.focus(); q.setSelectionRange(caret, caret); }
   history.replaceState(history.state, '', toURL());
   reveal();
@@ -155,15 +244,29 @@ function reveal() {
 /* ---------- дії ---------- */
 let toastT;
 function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2400); }
-function go(v) { smooth(() => { V = {cat: '', q: '', ...v}; LIMIT = 24; history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
+function go(v, push = true) { smooth(() => { V = {cat: '', sub: '', q: '', sort: '', ...v, f: v.f || EMPTY_F}; LIMIT = 24; if (push) history.pushState({}, '', toURL()); render(); scrollTo({top: 0}); }); }
+const refine = patch => smooth(() => { V = {...V, ...patch}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); });
 function setLang(l) { if (l === LANG) return; smooth(() => { LANG = l; store.set('lang', l); render(); }); }
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems]');
+  const a = e.target.closest('[data-close],[data-filters],[data-apply],[data-dreset],[data-price],[data-cond],[data-brand],[data-kg],[data-war],[data-sub],[data-rm],[data-reset],[data-clearq],[data-go],[data-cat],[data-p],[data-lang],[data-langmenu],[data-fav],[data-cart],[data-slide],[data-soon],[data-moreitems]');
   const lm = $('.langlist'); if (lm && !lm.hidden && !e.target.closest('.langsel')) lm.hidden = true;
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const d = a.dataset; e.preventDefault();
+  if (d.close != null) return closeSheet();
+  if (d.filters != null) return openSheet();
+  if (d.apply != null) { const v = D; closeSheet(); return refine({f: v.f}); }
+  if (d.dreset != null) return draft({...EMPTY_F});
+  if (d.price) { const [a, b] = d.price.split('-').map(Number); return draft(D.f.pmin === a && D.f.pmax === b ? {pmin: 0, pmax: 0} : {pmin: a, pmax: b}); }
+  if (d.cond) return draft({cond: toggle(D.f.cond, d.cond)});
+  if (d.brand) return draft({brands: toggle(D.f.brands, d.brand)});
+  if (d.kg != null) return draft({kg: +d.kg});
+  if (d.war != null) return draft({war: +d.war});
+  if (d.sub != null) return refine({sub: d.sub});
+  if (d.rm != null) return refine({f: {...V.f, ...ACT[+d.rm][1]}});
+  if (d.reset != null) return refine({sub: '', f: EMPTY_F});
+  if (d.clearq != null) { $('#q').value = ''; return refine({q: ''}); }
   if (d.langmenu != null) { const m = $('.langlist'); m.hidden = !m.hidden; return; }
   if (d.lang) return setLang(d.lang);
   if (d.go === 'home') return go({});
@@ -183,8 +286,14 @@ document.addEventListener('click', e => {
   if (d.soon != null) return toast(t('soon'));
 });
 let qT;
-document.addEventListener('input', e => { if (e.target.id !== 'q') return; clearTimeout(qT); qT = setTimeout(() => { V = {...V, q: e.target.value.trim()}; LIMIT = 24; render(); }, 200); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.langlist') && !$('.langlist').hidden) $('.langlist').hidden = true; });
+document.addEventListener('input', e => {
+  const k = e.target.dataset?.num;
+  if (k) { const v = +e.target.value.replace(/\D/g, '') || 0; D.f[k] = v; if (k[0] === 'p' && v) e.target.value = money(v);
+    const n = ALL.filter(p => pass(p, D)).length, b = $('[data-apply]'); b.textContent = t('show', n); b.disabled = !n; return; }
+  if (e.target.id !== 'q') return; clearTimeout(qT);
+  qT = setTimeout(() => { const q = e.target.value.trim(); V = {...V, q}; LIMIT = 24; history.replaceState({}, '', toURL()); render(); }, 180); });
+document.addEventListener('change', e => { if (e.target.id === 'sort') refine({sort: e.target.value}); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#sheet').hidden) closeSheet(); else if ($('.langlist') && !$('.langlist').hidden) $('.langlist').hidden = true; });
 addEventListener('popstate', () => smooth(() => { V = fromURL(); render(); }));
 
 // Банер гортається сам кожні 6 с; пауза, коли людина торкнулась чи навела мишу.
@@ -198,4 +307,4 @@ document.addEventListener('touchend', e => { if (sx == null) return; const dx = 
 
 /* ---------- старт ---------- */
 render();
-load(ROOT).then(d => { ALL = d.list; READY = true; smooth(render); }).catch(() => { READY = true; render(); });
+load(ROOT).then(d => { ALL = d.list; IDX = new Map(ALL.map(p => [p.id, indexText(p)])); READY = true; smooth(render); }).catch(() => { READY = true; render(); });
