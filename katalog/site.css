@@ -55,25 +55,3 @@ h2{margin:26px 0 0;font-size:19px}
 .about p{margin:0 0 8px;color:var(--concrete)}
 .about p:last-child{margin-bottom:0}
 .nyrib{margin:0;padding:8px 12px;background:#0d4a2e;color:#fff;font-size:14px;line-height:1.35;text-align:center}.nyrib b{color:#ffd34d}.nyrib .kcode{padding:0 6px;border-radius:6px;background:#ffd34d;color:#1d1d1d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.04em;white-space:nowrap}
-/* ===== Темний мінімалізм (як головна): чорне тло, білий текст, гострі кути, заголовки великими літерами ===== */
-:root{--wall:#121212;--soft:#1f1f1f;--body:#171717;--concrete:#9a9a9a;--floor:#f2f2f2;--marker:#fff;--ink:#121212;--line:#ffffff24;--sale:#ff4b2e;color-scheme:dark}
-html{background:#121212}
-a{color:#fff}
-.shop,h1,h2,.about h2,.footer .ask{font-family:"Montserrat","Onest",system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-.shop{font-size:17px;color:#fff}.shop span{font:700 11px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.22em;color:var(--concrete);margin-left:4px}
-@media(max-width:639px){.shop span{margin:5px 0 0}}
-.pinfo h1 span{font-weight:500;text-transform:none}
-.btn,.tiles a,.hlang a,.off{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
-.btn,.tiles a,.hlang a,.card,.ph,.photos img,.desc,.about,.off{border-radius:0}
-.btn,.tiles a,.hlang a{background:transparent;border-color:#ffffff59;color:#fff}
-.primary{background:#fff;border-color:#fff;color:var(--ink)}
-.tg{background:var(--tg);border-color:var(--tg);color:#fff}.vb{border-color:#7360f2;color:#fff}
-.card{background:#171717;border-color:#ffffff14;padding:0 0 12px}
-.price{display:inline-block;align-self:flex-start;margin:10px 10px 0;padding:5px 9px 4px;background:#fff;color:var(--ink);font:700 22px/1 "Roboto Condensed","Arial Narrow",sans-serif}
-.price small{font-size:.5em;letter-spacing:.1em;text-transform:uppercase}
-.price s{color:#666}
-.price.big{margin:6px 0 4px;font-size:34px}
-.nm{margin:8px 10px 0}.sub{margin:4px 10px 0}
-.desc,.about{background:transparent;border:1px solid var(--line)}
-.footer{border-top-color:var(--line)}
-.nyrib{background:#0d1f16}.nyrib .kcode{border-radius:0}
