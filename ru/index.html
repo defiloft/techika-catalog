@@ -587,13 +587,17 @@ mark{box-shadow:inset 0 -.42em #1a56f033}
 .card .off{top:10px;right:10px;padding:4px 10px;font-size:14px}
 .compact .ctitle{font-size:14.5px}
 @media(max-width:479px){.card .sticker{font-size:19px}.card .sticker .cur{font-size:12.5px}.card .prow{margin-right:50px}.tocart{width:40px;height:40px;right:12px;top:calc((100cqw - 12px)*1.25 - 12px)}}
-/* ===== Ефектна зміна мови: змінені літери плавно проявляються на своїх місцях ===== */
+/* ===== Ефектна зміна мови: сторінка не блимає, змінені літери плавно проявляються на своїх місцях ===== */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.4s}
+::view-transition-old(root){animation:fxold .4s linear both}
+::view-transition-new(root){animation:fxnew .4s linear both}
+@keyframes fxold{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes fxnew{0%,99%{opacity:0}100%{opacity:1}}
 html.langfx .page{opacity:0}
-html.langin .page{animation:fxpage .25s ease-out both}
-@keyframes fxpage{from{opacity:.0}to{opacity:1}}
 .fxw{white-space:nowrap}
-.fxc{display:inline-block;animation:fxch .55s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fxch{from{opacity:.12;filter:blur(5px);transform:translateY(.3em)}to{opacity:1;filter:none;transform:none}}
+.fxc{animation:fxch .9s cubic-bezier(.33,0,.2,1) both}
+@keyframes fxch{from{opacity:.08;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
@@ -1733,15 +1737,22 @@ function fxSame(o, n) {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[data-lang]');
-  if (!a || FXOFF || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  try { sessionStorage.setItem('langfx', JSON.stringify(fxText().map(n => n.nodeValue))); } catch {}
+  if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  // Та сама сторінка іншою мовою: зберігаємо вибрану категорію, пошук, відкритий товар і прокрутку.
+  const u = new URL(a.getAttribute('href'), location.href); u.search = location.search; u.hash = location.hash; a.href = u.href;
+  if (FXOFF) return;
+  try { sessionStorage.setItem('langfx', JSON.stringify({t: fxText().map(n => n.nodeValue), y: scrollY})); } catch {}
 });
+// Браузер (Chrome, Edge, Safari) показує старий кадр, поки нова мова не готова, тож сторінка не «перезавантажується» на очах.
+// Для інших переходів між сторінками цей ефект не потрібен.
+addEventListener('pageswap', e => { let fx = null; try { fx = sessionStorage.getItem('langfx'); } catch {} if (e.viewTransition && !fx) e.viewTransition.skipTransition(); });
 (function fxIn() {
   if (!document.documentElement.classList.contains('langfx')) return;
-  let old = []; try { old = JSON.parse(sessionStorage.getItem('langfx')) || []; sessionStorage.removeItem('langfx'); } catch {}
+  let old = [], y0 = 0; try { const v = JSON.parse(sessionStorage.getItem('langfx')) || {}; old = v.t || []; y0 = v.y || 0; sessionStorage.removeItem('langfx'); } catch {}
   const t0 = Date.now(), H = document.documentElement;
   const go = () => {
     if (!document.querySelector('#list')?.children.length && Date.now() - t0 < 2500) return setTimeout(go, 30);
+    if (y0) scrollTo(0, y0);
     if (FXOFF) return H.classList.remove('langfx');
     const nodes = fxText(), top = nodes.length ? Math.max(0, nodes[0].parentElement.getBoundingClientRect().top) : 0;
     const spans = [];
@@ -1757,7 +1768,7 @@ document.addEventListener('click', e => {
         const w = document.createElement('span'); w.className = 'fxw';
         for (const c of part) {
           if (keep[i]) w.append(c);
-          else { const s = document.createElement('span'); s.className = 'fxc'; s.textContent = c; s.style.animationDelay = Math.round(y * 500 + Math.min(q++ * 22, 500)) + 'ms'; w.append(s); }
+          else { const s = document.createElement('span'); s.className = 'fxc'; s.textContent = c; s.style.animationDelay = Math.round(y * 600 + Math.min(q++ * 40, 900)) + 'ms'; w.append(s); }
           i += c.length;
         }
         f.append(w);
@@ -1765,8 +1776,8 @@ document.addEventListener('click', e => {
       const box = document.createElement('span'); box.className = 'fxbox'; box.append(f);
       n.replaceWith(box); spans.push([box, t]);
     });
-    H.classList.remove('langfx'); H.classList.add('langin');
-    setTimeout(() => { spans.forEach(([box, t]) => box.isConnected && box.replaceWith(t)); H.classList.remove('langin'); }, 1700);
+    H.classList.remove('langfx');
+    setTimeout(() => spans.forEach(([box, t]) => box.isConnected && box.replaceWith(t)), 3000);
   };
   go();
 })();
