@@ -53,7 +53,7 @@ const CATS = [
   {id:'sale', name:'Розпродаж', short:'Розпродаж', terms:['розпродаж','знижка','акція','уцінка']},  // не категорія товару, а добірка: усе зі старою ціною
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
-// Адреси статичних сторінок розділів для Google (генерує scripts/seo.mjs, там такий самий список).
+// Адреси статичних сторінок розділів для Google (їх збирає astro/src/lib/seo.js).
 const SLUG = {washers:'pralni-mashyny', dryers:'sushylni-mashyny', fridges:'kholodylnyky', freezers:'morozylni-kamery', dishwashers:'posudomyini-mashyny', hobs:'varylni-poverkhni', stoves:'plyty', ovens:'dukhovi-shafy', micro:'mikrokhvylovi-pechi', hoods:'vytiazhky', coffee:'kavomashyny', tvs:'televizory', treadmills:'bigovi-dorizhky', bikes:'velotrenazhery', orbitreks:'orbitreky', sale:'rozprodazh'};
 // Назва товару. Коли в дописі лише бренд, без моделі, додаємо вид техніки: «Морозильна камера Siemens», а не просто «Siemens».
 const kindOf = p => p.model ? '' : p.washdry ? 'Прально-сушильна машина' : CAT[p.cat]?.one || '';

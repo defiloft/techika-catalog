@@ -151,7 +151,7 @@ async def _fetch(invites, extract_post, want, public, deadline):
 
 
 def page_exists(pid):
-    """Сторінка товару вже є на сайті (її створює scripts/seo.mjs), тож посилання не веде в нікуди."""
+    """Сторінка товару вже є на сайті (її збирає Astro: astro/src/lib/seo.js), тож посилання не веде в нікуди."""
     return (ROOT / "tovar" / f"{pid}.html").exists()
 
 

@@ -25,7 +25,7 @@ for (const [uk, ru] of pairs) {
   }
   if (!hit) missed.push(uk);
 }
-const SKIP = ["var H='uk',P='ru/'", '<a href="./" data-home>Техніка з Європи <span class="tagline">Вигідно!</span>'];  // вибір мови на /new/ вимкнено; старий рядок шапки
+const SKIP = [];
 missed.splice(0, missed.length, ...missed.filter(m => !SKIP.includes(m)));
 if (missed.length) console.warn(`gen-ru: не знайшов ${missed.length} фрагм.:\n  ` + missed.join('\n  '));
 
@@ -57,6 +57,7 @@ page = page.replace("import '../styles/site.css';", "import '../../styles/site.c
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">')  // як у живому ru/: посилання таблиці — від кореня сайту
   .replace(/<title>[^<]*<\/title>/, `<title>${esc(TITLE)}</title>`)
   .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(DESC)}">`)
+  .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}ru/">`)
   .replace('content="uk_UA"', 'content="ru_UA"')
   .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(TITLE)}">`)
   .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(DESC)}">`)

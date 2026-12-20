@@ -8,10 +8,11 @@ import * as TXT from '../../../scripts/seo-text.mjs';
 import {CATS, CAT, SLUG, SHOP, parse} from './core.js';
 
 const SITE = 'https://techika.com.ua/';
-// Поки нова версія живе на /new/ — сторінки не для Google.
+// Збірка не в корінь сайту (перевірка) — сторінки не для Google.
 const PREVIEW = import.meta.env.BASE_URL !== '/';
 const ROOT = path.resolve(process.cwd(), '..');
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// Скрипти мови, Google Ads і Telegram беремо з головної сторінки (src/pages/index.astro), щоб правити в одному місці.
+const html = fs.readFileSync(path.join(ROOT, 'astro/src/pages/index.astro'), 'utf8').replaceAll('<script is:inline', '<script');
 
 export function buildPages() {
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8'));

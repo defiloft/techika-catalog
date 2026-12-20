@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-ru.mjs && astro build"
+    "build": "node scripts/gen-ru.mjs && astro build && node scripts/publish.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"
