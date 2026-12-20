@@ -451,3 +451,52 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.42em #2f45c933;bo
 @media(min-width:960px){.ny .header{padding-top:40px}.nyhat{left:-10px;top:-17px;width:36px;height:31px}.bfs.nys .nytree{right:30px;width:140px;height:156px}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.garland i:after{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- Анімації в дусі alectear.com (src/client/motion.js) ---------- */
+:root{--spring:cubic-bezier(.03,.71,.31,1.01);--glide:cubic-bezier(.62,0,0,1.01);--bounce:cubic-bezier(.34,1.56,.64,1)}
+/* «Пружні» кнопки: при натисканні трохи проседають і м’яко відскакують назад */
+.btn,.chip,.tile,.catbtn,.cartbtn,.fbtn,.tocart,.achip,.citem,.csub,.langbtn,.buy,.promo,.iconbtn,.shead2 button{transition:background-color .15s,border-color .15s,color .15s,box-shadow .2s,transform .45s var(--spring)}
+.btn:active,.chip:active,.tile:active,.catbtn:active,.cartbtn:active,.fbtn:active,.tocart:active,.achip:active,.citem:active,.csub:active,.langbtn:active,.iconbtn:active,.shead2 button:active{transform:scale(.93);transition-duration:.08s}
+.buy:active,.promo:active{transform:scale(.98);transition-duration:.08s}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px #24272b14}.tile:active{transform:scale(.95)}}
+/* Картка товару: фото м’яко наближається під курсором, картка «вдавлюється» при натисканні */
+.card{transition:transform .5s var(--spring),box-shadow .3s,border-color .2s}
+.card:active{transform:scale(.975);transition-duration:.1s}
+.frame img{transition:transform .7s var(--spring)}
+@media(hover:hover){.card:hover{border-color:#c5cbd2;box-shadow:0 10px 26px #24272b14}.card>a:hover .frame img{transform:scale(1.045)}}
+/* Фото проявляються з розмиття, коли завантажились (клас .ld ставить motion.js) */
+.motion .frame img{opacity:0;filter:blur(14px);transform:scale(1.08);transition:opacity .45s ease,filter .6s ease,transform .8s var(--spring)}
+.motion .frame img.ld{opacity:1;filter:none;transform:none}
+@media(hover:hover){.motion .card>a:hover .frame img.ld{transform:scale(1.045)}}
+/* Плаваюча таблетка внизу */
+.dock{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));z-index:41;display:flex;gap:2px;padding:5px;border-radius:999px;background:#ffffffd9;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px #24272b26,0 0 0 1px #24272b14;transform:translate(-50%,140%);opacity:0;transition:transform .7s var(--spring),opacity .3s}
+.dock[hidden]{display:none}
+.dock.in{transform:translate(-50%,0);opacity:1}
+.dock button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--floor);font-weight:600;font-size:14.5px;white-space:nowrap;transition:color .3s .05s,transform .45s var(--spring)}
+.dock button:active{transform:scale(.92);transition-duration:.08s}
+.dock button.on{color:#fff}
+.dock-hl{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:999px;background:var(--marker);box-shadow:0 4px 12px #2f45c94d;transition:transform .5s var(--glide),width .5s var(--glide)}
+.dock-n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--sale);color:#fff;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.dock-n[hidden]{display:none}
+.dock :focus-visible{outline-offset:-2px}
+@media(max-width:379px){.dock button{padding:0 12px;gap:6px;font-size:14px}}
+.cartbar{display:none!important}  /* кошик тепер у таблетці */
+.page{padding-bottom:calc(96px + var(--safe-b))}
+#toast{bottom:calc(86px + var(--safe-b))}
+.dockpop{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:41;width:min(360px,calc(100% - 2*var(--gutter)));padding:14px;border-radius:22px;background:var(--body);box-shadow:0 16px 40px #24272b2e,0 0 0 1px #24272b12;transform:translate(-50%,16px) scale(.92);transform-origin:50% 100%;opacity:0;transition:transform .35s var(--spring),opacity .2s}
+.dockpop[hidden]{display:none}
+.dockpop.in{transform:translate(-50%,0) scale(1);opacity:1}
+.dockpop p{margin:0 2px 10px;font-weight:600;font-size:15px}
+/* Ярлик із ціною біля курсора */
+.ctag{position:fixed;left:0;top:0;z-index:45;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--marker);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px #2f45c940;opacity:0;scale:.6;transition:opacity .2s,scale .35s var(--spring)}
+.ctag.in{opacity:1;scale:1}
+.ctag b{font-weight:700}.ctag b+span{opacity:.85;font-weight:500}
+@media not ((hover:hover) and (pointer:fine)){.ctag{display:none}}
+/* Плавні переходи: між сторінками сайту (UA⇄RU, розділи) і при зміні категорії чи фільтрів */
+@view-transition{navigation:auto}
+#list{view-transition-name:list}
+::view-transition-old(list){animation:.16s ease both vt-out}
+::view-transition-new(list){animation:.42s var(--spring) both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.motion .frame img{opacity:1;filter:none;transform:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
