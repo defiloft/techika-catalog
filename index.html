@@ -32,7 +32,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Шрифти не затримують першу появу сторінки: поки вантажаться, текст показується системним шрифтом. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap"></noscript>
 <style>
 :root{--wall:#dde5ef;--soft:#eef0f2;--body:#fff;--concrete:#5b6169;--floor:#24272b;--marker:#2f45c9;--ok:#1f8a4c;--hold:#c98a12;--line:#d9dde2;--sale:#d2361f;--sale-bg:#fdecea;--photo-wall:#e3e6ea;--photo-floor:#3a3f45;--tg:#229ed9;--vb:#7360f2;
  --font-ui:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-marker:"Caveat","Segoe Print",cursive;
@@ -834,6 +837,10 @@ const tidy = t => t
   .replace(/(?<=[а-яіїєґ])i/gi, c => c === 'i' ? 'і' : 'І')                 // «місяцi» з латинською i
   .replace(/(\d\s*)ф?[cс]м(?![a-zа-яіїєґ])/gi, '$1см')                    // «53 cм» (латинська c), «52 фсм»
   .replace(/[а-яіїєґ]+/gi, w => { const r = TYPOS[w.toLowerCase()]; return !r ? w : w[0] === w[0].toLowerCase() && r[0] === r[0].toLowerCase() ? r : r[0].toUpperCase() + r.slice(1); });
+// Одиниці пишуть як завгодно: «см», «cм» (латинська c), «cm», описка «фсм», або без одиниць у кінці рядка («Глибина 51»).
+// Плюс описки й скорочення з реальних дописів: «Виста», «Шириша», «Глиьина», «Глиб.». Шаблони готуємо один раз, а не для кожного товару.
+const DIM = (() => { const U = '[^\\d\\n]{0,14}?(\\d{2,3}(?:[.,]\\d)?)[.,]?\\s*(?:ф?[сc][мm]|(?=[^\\S\\n]*(?:\\n|$)))', W = '(?:ширина|шириша|шир\\.)';
+  return {h: new RegExp('(?:висота|виста|вис\\.)' + U, 'i'), w: new RegExp(W + U, 'i'), d: new RegExp('(?:глибина|глиьина|глиб\\.?)' + U, 'i'), ws: new RegExp(W + U, 'gi')}; })();
 function parse(p) {
   const t = tidy(p.text || ''), low = t.toLowerCase();
   if (!/\bID[:\s#]*\d{4,}/i.test(t) && !p.price) return null;          // реклама, «як нас знайти»
@@ -846,13 +853,10 @@ function parse(p) {
   // Категорія: за каналом; у змішаному каналі й у каналі знижок — за назвою джерела пересилання та текстом.
   const own = CATS.filter(c => [].concat(c.ch || []).includes(p.channel)), kw = x => x && CATS.find(c => c.kw && c.kw.test(x));
   let cat = (MIXED[p.channel] || []).map(id => CAT[id]).find(c => c.kw.test(t)) || own[0] || kw(p.from) || kw(t) || byFeatures(t) || CAT.other;
-  // Одиниці пишуть як завгодно: «см», «cм» (латинська c), «cm», описка «фсм», або без одиниць у кінці рядка («Глибина 51»).
-  const UNIT = '\\s*(?:ф?[сc][мm]|(?=[^\\S\\n]*(?:\\n|$)))';
-  const cm = w => { const m = t.match(new RegExp(w + '[^\\d\\n]{0,14}?(\\d{2,3}(?:[.,]\\d)?)[.,]?' + UNIT, 'i')); return m ? num(m[1]) : undefined; };
-  // Плюс описки й скорочення з реальних дописів: «Виста», «Шириша», «Глиьина», «Глиб.».
-  let height = cm('(?:висота|виста|вис\\.)'), width = cm('(?:ширина|шириша|шир\\.)'), depth = cm('(?:глибина|глиьина|глиб\\.?)');
+  const cm = re => { const m = t.match(re); return m ? num(m[1]) : undefined; };
+  let height = cm(DIM.h), width = cm(DIM.w), depth = cm(DIM.d);
   // Описка «Ширина» двічі (ID110458: «Висота 177 / Ширина 91 / Ширина 75»): друга «ширина» після висоти й ширини — це глибина.
-  if (depth == null && height != null) { const ws = [...t.matchAll(new RegExp('(?:ширина|шириша|шир\\.)[^\\d\\n]{0,14}?(\\d{2,3}(?:[.,]\\d)?)[.,]?' + UNIT, 'gi'))]; if (ws.length === 2) depth = num(ws[1][1]); }
+  if (depth == null && height != null) { const ws = [...t.matchAll(DIM.ws)]; if (ws.length === 2) depth = num(ws[1][1]); }
   const dims = t.replace(/^.*полотн.*$/gim, '').match(/(\d{2,3})\s*[xх×*]\s*(\d{2,3})(?:\s*[xх×*]\s*(\d{2,3}))?\s*(?:см|cm)/i);
   if (dims && height == null) [height, width, depth] = [num(dims[1]), num(dims[2]), dims[3] ? num(dims[3]) : undefined];
   if (cat.id === 'ovens' && height && height < 40) cat = CAT.micro;  // мікрохвильовки приходять з каналу духових: висота 25–32 см
@@ -894,7 +898,7 @@ function parse(p) {
     id: String(p.pid || p.id), key: p.id, cat: cat.id, brand, model, price, oldPrice,
     photos: [...new Set([...(p.images || []), ...(p.extra || [])])], date: p.date || '', url: p.url, text: t,  // extra — фото з теми «Запит фото» за ID
     washdry: cat.id === 'washers' && /прально.?сушильн|завантаження\s+суш/i.test(t),  // прально-сушильна: підкатегорія в «Пральних»
-    isNew, reserved, warrantyText, warrantyMonths, dkg: num((t.match(/(\d+(?:[.,]\d)?)\s*кг\s+завантаження\s+суш/i) || [])[1] || ''), height, width, depth, feats: featsOf(t, low, cat.id),
+    isNew, reserved, warrantyText, warrantyMonths, dkg: num((t.match(/(\d+(?:[.,]\d)?)\s*кг\s+завантаження\s+суш/i) || [])[1] || ''), height, width, depth,
     kg: kg ? num(kg) : undefined, rpm, cooling, diag, sets, chips: chips.slice(0, 3),
     load: cat.id === 'washers' ? loadType(low, model, width, height) : '',
     gas: (cat.id === 'stoves' || cat.id === 'hobs') && /газ|підпал/.test(low),
@@ -959,6 +963,7 @@ const EMPTY = {q: '', cat: null, sub: null, brands: [], cond: [], load: [], narr
 // Товарів за раз (далі «Показати ще»); SHOWALL — користувач натиснув «Дивитися всі» на вітрині.
 const STEP = 20;
 let LIMIT = STEP, SHOWALL = false;
+let qT = null;  // таймер пошуку під час набору
 let S = {...EMPTY}, HITS = null, openId = null, draft = null, CATMENU = false, CNT = new Map(), SALES = 0, SUBN = new Map();
 const ints = v => v != null && v !== '' && !isNaN(+v) ? +v : undefined;
 const pair = v => { if (!v) return [undefined, undefined]; const [a, b] = v.split('-'); return [ints(a), ints(b)]; };
@@ -1036,7 +1041,7 @@ function card(p, hit, compact, eager) {
 
 function render() {
   HITS = search(S.q);
-  $('#q').value !== S.q && ($('#q').value = S.q);
+  !qT && $('#q').value !== S.q && ($('#q').value = S.q);  // поки людина друкує, поле не чіпаємо
   $('#qclear').hidden = !S.q;
   const cc = countBy(S, HITS, 'cat', p => p.cat);
   const sale = ALL.filter(p => p.oldPrice && pass(p, S, HITS, 'cat')).length;
@@ -1065,7 +1070,7 @@ function render() {
   const more = left ? `<div class="morebtn"><button type="button" class="btn ghost" data-more>Показати ще ${Math.min(STEP, left)}</button><small>Показано ${shown.length} з ${list.length}</small></div>` : '';
   $('#list').innerHTML = home ? homeA(list) : list.length
     ? `<ul class="grid">${shown.map((p, i) => `<li>${card(p, HITS?.get(p.key), false, i < 4)}</li>`).join('')}</ul>` + more + wish()
-    : `<div class="empty"><h2>${ALL.length ? 'Нічого не знайшли' : 'Каталог оновлюється'}</h2><p>${ALL.length ? 'Спробуйте інший запит або приберіть фільтри. Або напишіть, що шукаєте, — повідомимо, коли з’явиться.' : 'Товари з’являться після першого оновлення.'}</p>${ALL.length ? `<div class="row"><a class="btn tg2" href="${tgLink(wishText())}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Повідомити, коли з’явиться</a><button type="button" class="btn ghost" data-resetall>Скинути фільтри</button></div>` : ''}</div>`;
+    : `<div class="empty"><h2>${ALL.length ? 'Нічого не знайшли' : LOADERR ? 'Не вдалося завантажити каталог' : 'Каталог оновлюється'}</h2><p>${ALL.length ? 'Спробуйте інший запит або приберіть фільтри. Або напишіть, що шукаєте, — повідомимо, коли з’явиться.' : LOADERR ? 'Перевірте інтернет і оновіть сторінку.' : 'Товари з’являться після першого оновлення.'}</p>${ALL.length ? `<div class="row"><a class="btn tg2" href="${tgLink(wishText())}" target="_blank" rel="noopener" data-track="click-telegram">${TGICON}Повідомити, коли з’явиться</a><button type="button" class="btn ghost" data-resetall>Скинути фільтри</button></div>` : ''}</div>`;
 }
 /* ---------- вітрина ---------- */
 function homeA(list) {
@@ -1243,7 +1248,7 @@ function specsOf(p) {
     ['Місткість', p.sets && `до ${p.sets} комплектів`], ['Діагональ', p.diag && `${p.diag}″`],
     ['Тип плити', {gas:'Газова', electric:'Електрична', combi:'Комбінована'}[p.stove]],
     ['Тип', p.cat === 'hobs' && (p.gas ? 'Газова' : /індукц/i.test(p.text) ? 'Індукційна' : 'Електрична')],
-    ['Тип', {heatpump:'Тепловий (тепловий насос)', heater:'Теновий'}[p.dry]], ...(p.feats || []),
+    ['Тип', {heatpump:'Тепловий (тепловий насос)', heater:'Теновий'}[p.dry]], ...featsOf(p.text, p.text.toLowerCase(), p.cat),  // рахуємо лише для відкритого товару, а не для всіх 800 під час завантаження
     ['Висота', p.height && `${p.height} см`], ['Ширина', p.width && `${p.width} см`], ['Глибина', p.depth && `${p.depth} см`]].filter(r => r[1]);
 }
 /* Характеристики моделі з інтернету (specs-web.json): лише те, чого немає в дописі. Допис завжди головніший.
@@ -1401,8 +1406,9 @@ addEventListener('popstate', () => {
 
 /* ---------- події сторінки ---------- */
 $('#qclear').innerHTML = X(14);
-$('#q').addEventListener('input', e => setState({...S, q: e.target.value}));
-$('#qclear').onclick = () => { setState({...S, q: ''}); $('#q').focus(); };
+// Пошук: перемальовуємо список, коли людина на мить зупинилась, а не на кожну літеру (на слабких телефонах не гальмує набір).
+$('#q').addEventListener('input', e => { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { qT = null; setState({...S, q: v}); }, v ? 180 : 0); });
+$('#qclear').onclick = () => { clearTimeout(qT); qT = null; setState({...S, q: ''}); $('#q').focus(); };
 $('#sort').onchange = e => setState({...S, sort: e.target.value === 'relevance' ? undefined : e.target.value});
 $('#catmore').onclick = () => { CATMENU = !CATMENU; $('#catmenu').hidden = !CATMENU; $('#catmore').setAttribute('aria-expanded', CATMENU); };
 $('#cats').onclick = e => {
@@ -1703,8 +1709,12 @@ function footer() {
   <p class="flang" role="group" aria-label="Мова сайту"><b aria-current="true">UA</b><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></p></div>`;
   $('#footer').onclick = e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track); };
 }
-const webP = fetch('specs-web.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
-fetch('products.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({products: []})).then(d => webP.then(() => d)).then(d => {
+// Дані підвантажуємо з повтором: якщо мобільний інтернет на мить зник, каталог не лишається порожнім.
+const getJSON = (u, n = 3) => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch(e => n > 1 ? new Promise(ok => setTimeout(ok, 1500)).then(() => getJSON(u, n - 1)) : Promise.reject(e));
+let LOADERR = false;
+const webP = getJSON('specs-web.json', 1).then(d => { WEB = new Map(Object.entries(d.items || {})); }).catch(() => {});
+getJSON('products.json').catch(() => { LOADERR = true; return {products: []}; }).then(d => webP.then(() => d)).then(d => {
   const seen = new Set();
   ALL = (d.products || []).map(parse).filter(p => p && !seen.has(p.id) && seen.add(p.id));
   BY = new Map(ALL.map(p => [p.id, p])); UPDATED = d.updated || '';
