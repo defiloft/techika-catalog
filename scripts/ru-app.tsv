@@ -244,3 +244,10 @@ aria-label="До Нового року"	aria-label="До Нового года"
 <span class="up">До Нового року</span><b>Код ${kcode()} — ще −${SHOP.codePct}%</b><small>Назвіть код у Telegram, Viber або в магазині. До ${nyTill()}, крім розпродажу.</small>	<span class="up">До Нового года</span><b>Код ${kcode()} — ещё −${SHOP.codePct}%</b><small>Назовите код в Telegram, Viber или в магазине. До ${nyTill()}, кроме распродажи.</small>
 <b>−${SHOP.codePct}% до Нового року</b> з кодом ${kcode()}	<b>−${SHOP.codePct}% до Нового года</b> с кодом ${kcode()}
 <li><span>Знижку ${SHOP.codePct}% віднімемо від ціни покупки. Діє до ${nyTill()} включно.</span></li>	<li><span>Скидку ${SHOP.codePct}% вычтем из цены покупки. Действует до ${nyTill()} включительно.</span></li>
+<span>Категорії</span></button>	<span>Категории</span></button>
+<span>Кошик</span><b class="dock-n"	<span>Корзина</span><b class="dock-n"
+<span>Написати</span></button>	<span>Написать</span></button>
+aria-label="Швидке меню"	aria-label="Быстрое меню"
+aria-label="Написати нам"	aria-label="Написать нам"
+<p>Напишіть нам — відповімо швидко</p>	<p>Напишите нам — ответим быстро</p>
+data-more="Детальніше"	data-more="Подробнее"
