@@ -105,3 +105,74 @@ document.addEventListener('pointermove', e => {
 }, {passive: true});
 document.addEventListener('pointerleave', () => { over = null; tag.classList.remove('in'); });
 addEventListener('scroll', () => { if (over && !over.matches(':hover')) { over = null; tag.classList.remove('in'); } }, {passive: true});
+
+/* ================= ЧЕРНЕТКА «помітні анімації» (демо-відео) ================= */
+const BIG = !CALM.matches;
+const EASE = 'cubic-bezier(.2,.9,.25,1.15)';
+// 6) Картки й плитки виїжджають по черзі, коли з’являються на екрані (і після зміни категорії).
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -40px 0px'});
+function tagReveal(scope) {
+  if (!BIG) return;
+  const groups = new Map();
+  scope.querySelectorAll('.card,.tile,.shelf .shead2,.bfslides,.allbtn').forEach(el => {
+    if (el.classList.contains('rv')) return;
+    const g = el.closest('ul,section,#list'); const n = groups.get(g) || 0; groups.set(g, n + 1);
+    el.classList.add('rv'); el.style.setProperty('--i', Math.min(n, 10)); io.observe(el);
+  });
+}
+new MutationObserver(() => tagReveal($('#list'))).observe($('#list'), {childList: true, subtree: true});
+tagReveal($('#list'));
+
+// 7) Шапка й пошук «з’їжджають» на місце при відкритті сторінки.
+if (BIG) root.classList.add('intro');
+setTimeout(() => root.classList.add('intro-go'), 30);
+
+// 8) Нахил картки за мишкою (3D).
+document.addEventListener('pointermove', e => {
+  if (!BIG || !FINE.matches) return;
+  const c = e.target.closest?.('.card'); 
+  document.querySelectorAll('.card.tilt').forEach(x => x !== c && (x.classList.remove('tilt'), x.style.removeProperty('--rx'), x.style.removeProperty('--ry')));
+  if (!c) return;
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  c.classList.add('tilt'); c.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); c.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+}, {passive: true});
+
+// 9) Фото з картки «перелітає» у вікно товару.
+const fly = (from, to, src, opt = {}) => {
+  const im = document.createElement('img'); im.src = src; im.className = 'flyimg' + (opt.round ? ' round' : '');
+  Object.assign(im.style, {left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px'});
+  document.body.appendChild(im);
+  const dx = to.left - from.left, dy = to.top - from.top, sx = to.width / from.width, sy = to.height / from.height;
+  const frames = opt.arc
+    ? [{transform: 'none', opacity: 1}, {transform: `translate(${dx * .5}px,${dy * .5 - 140}px) scale(${(1 + sx) / 2 * 1.1}) rotate(-12deg)`, opacity: 1, offset: .5}, {transform: `translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(8deg)`, opacity: .3}]
+    : [{transform: 'none', borderRadius: '16px'}, {transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`, borderRadius: '12px'}];
+  const a = im.animate(frames, {duration: opt.ms || 600, easing: opt.arc ? 'cubic-bezier(.5,0,.6,1)' : EASE, fill: 'forwards'});
+  return a.finished.then(() => im.remove());
+};
+addEventListener('click', e => {
+  if (!BIG || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const a = e.target.closest('.card>a[data-open]'); if (!a || e.target.closest('[data-cart]')) return;
+  const img = a.querySelector('.frame img'); if (!img) return;
+  const from = a.querySelector('.frame').getBoundingClientRect(), src = img.currentSrc || img.src;
+  requestAnimationFrame(() => {
+    const ps = $('#psheet'), panel = ps.querySelector('.panel'), t = ps.querySelector('.gtrack .frame'); if (!t) return;
+    panel.style.transition = 'none'; panel.style.transform = 'none'; panel.style.opacity = '1';
+    const to = t.getBoundingClientRect();
+    panel.style.transform = panel.style.opacity = ''; panel.offsetWidth; panel.style.transition = '';
+    t.style.visibility = 'hidden';
+    fly(from, to, src, {ms: 650}).then(() => { t.style.visibility = ''; });
+  });
+}, true);
+
+// 10) «Кинути в кошик»: фото летить дугою до кошика, лічильник підстрибує.
+addEventListener('click', e => {
+  if (!BIG) return;
+  const b = e.target.closest('[data-cart]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+  const img = b.closest('.card')?.querySelector('.frame img, .frame svg'); if (!img) return;
+  const r = img.getBoundingClientRect(), s = Math.min(r.width, 120);
+  const from = {left: r.left + r.width / 2 - s / 2, top: r.top + r.height / 2 - s / 2, width: s, height: s * 1.25};
+  const tgt = (!dock.hidden && dock.classList.contains('in') ? cartSeg : $('#cartopen')).getBoundingClientRect();
+  const to = {left: tgt.left + tgt.width / 2 - 14, top: tgt.top + tgt.height / 2 - 17, width: 28, height: 35};
+  if (img.tagName === 'IMG') fly(from, to, img.currentSrc || img.src, {arc: true, ms: 750, round: true});
+  setTimeout(() => { [cartSeg, $('#cartopen')].forEach(x => { x.classList.remove('bump'); x.offsetWidth; x.classList.add('bump'); }); }, 700);
+}, true);
