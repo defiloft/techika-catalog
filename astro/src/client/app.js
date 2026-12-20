@@ -597,7 +597,7 @@ function infoMore(sec) {
     : `<section class="isec">
       <div class="irow">${IC.phone}<span><a class="btel" href="tel:+${SHOP.phone}">${buyPhone()}</a><small>Телефон</small></span></div>
       <div class="irow">${IC.chat}<span><a href="viber://chat?number=%2B${SHOP.viber}" data-track="click-viber">${fmtPhone(SHOP.viber)}</a><small>Viber</small></span></div>
-      <div class="irow">${IC.chat}<span><a href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">@${SHOP.tg}</a><small>Telegram</small></span></div>
+      <div class="irow">${IC.chat}<span><a href="https://t.me/${SHOP.tg}" target="_blank" rel="noopener" data-track="click-telegram">${SHOP.tg[0] === '+' ? fmtPhone(SHOP.tg.slice(1)) : '@' + SHOP.tg}</a><small>Telegram</small></span></div>
       <div class="irow">${IC.pin}<span>м. ${SHOP.city}, ${SHOP.address}<small>${SHOP.addressHint} · <a href="${SHOP.mapUrl}" target="_blank" rel="noopener">Маршрут</a></small></span></div>
       <div class="irow">${IC.clock}<span>${SHOP.hours}</span></div></section>`;
   const ask = w ? 'Добрий день! Питання щодо гарантії: ' : 'Добрий день! ';

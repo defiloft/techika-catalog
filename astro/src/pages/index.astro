@@ -23,7 +23,7 @@ import '../styles/site.css';
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://techika.com.ua/img/og.png">
-<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380962771101","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380962771101","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/+380962771101"]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
@@ -47,8 +47,8 @@ import '../styles/site.css';
    На телефоні лишаємо t.me — там його відкриває сам застосунок. */
 (function(){var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);if(mob)return;
 window.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(!a)return;
-var u;try{u=new URL(a.href)}catch(_){return}var d=u.pathname.split('/')[1];if(!/^[A-Za-z0-9_]{4,}$/.test(d))return;
-var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?domain='+d+(t?'&text='+encodeURIComponent(t):'');});})();</script>
+var u;try{u=new URL(a.href)}catch(_){return}var d=decodeURIComponent(u.pathname.split('/')[1]),q;if(/^\+\d{7,15}$/.test(d))q='phone='+d.slice(1);else if(/^[A-Za-z0-9_]{4,}$/.test(d))q='domain='+d;else return;
+var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?'+q+(t?'&text='+encodeURIComponent(t):'');});})();</script>
 </head>
 <body>
 <div class="page">
