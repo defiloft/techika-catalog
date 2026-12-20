@@ -52,7 +52,6 @@ const DESC = 'Бу бытовая техника из Германии и Евр
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 page = page.replace("import '../styles/site.css';", "import '../../styles/site.css';")
   .replace("import '../client/app.js';", "import '../../ru/app.js';")
-  .replace("import '../client/motion.js';", "import '../../client/motion.js';")
   .replace('<a class="logolink" href="./" data-home', '<a class="logolink" href="ru/" data-home')  // з <base href="../"> «./» вело б на українську
   .replace('<html lang="uk">', '<html lang="ru">')
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">')  // як у живому ru/: посилання таблиці — від кореня сайту

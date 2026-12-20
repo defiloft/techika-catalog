@@ -77,10 +77,7 @@ function toURL(s, p) {
   const q = u.toString(); return location.pathname + (q ? '?' + q : '');
 }
 function setState(next) {
-  // Зміна категорії чи фільтрів — список м’яко змінюється (View Transitions). Поки людина друкує в пошуку — без анімації.
-  const go = () => { S = next; LIMIT = STEP; SHOWALL = false; history.replaceState(history.state, '', toURL(S, openId)); render(); };
-  if (document.startViewTransition && next.q === S.q && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go);
-  else go();
+  S = next; LIMIT = STEP; SHOWALL = false; history.replaceState(history.state, '', toURL(S, openId)); render();
 }
 
 /* ---------- фільтрація ---------- */
