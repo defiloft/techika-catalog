@@ -1,0 +1,141 @@
+---
+// Головна сторінка. Поки нова версія живе на /new/ — без індексації і без перенаправлення за мовою.
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#DDE5EF">
+<title>Побутова техніка з Європи бу — Київ, доставка по Україні | Техніка з Європи</title>
+<!-- Заголовок і опис для Google: тут під запити «бу техніка Київ», «вживана техніка з Європи», «доставка по Україні». Тексти розділів — у scripts/seo-text.mjs. -->
+<meta name="description" content="Вживана побутова техніка з Німеччини та Європи: пральні й сушильні машини, холодильники, посудомийки, плити, духовки, кавомашини, телевізори, тренажери. Перевірена, гарантія від 3 місяців до 3 років. Київ, вул. Вадима Гетьмана, 1 (м. Шулявська), щодня 10:00–19:00. Доставка по Україні.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Техніка з Європи">
+<meta property="og:title" content="Побутова техніка з Європи бу — Київ і доставка по Україні | Техніка з Європи">
+<meta property="og:description" content="Пральні машини, холодильники, посудомийки та інша вживана техніка з Європи. Перевірена, гарантія від 3 місяців до 3 років. Київ, вул. Вадима Гетьмана, 1, і доставка по Україні.">
+<meta property="og:url" content="https://techika.com.ua/">
+<meta property="og:image" content="https://techika.com.ua/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://techika.com.ua/img/og.png">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://techika.com.ua/#shop","name":"Техніка з Європи","alternateName":"Техніка з Європи | Вигідно","description":"Вживана та нова побутова техніка з Європи в Києві: пральні машини, холодильники, посудомийки, плити, тренажери. Перевірена, з гарантією.","url":"https://techika.com.ua/","image":"https://techika.com.ua/img/emblem.png","telephone":"+380962771101","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Вадима Гетьмана, 1","addressLocality":"Київ","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"},"sameAs":["https://t.me/domforttop"]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Шрифти не затримують першу появу сторінки: поки вантажаться, текст показується системним шрифтом. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700&display=swap"></noscript>
+
+<!-- Статистика відвідувань (GoatCounter, без cookie). Усі відвідування рахуються як «/»,
+     кліки на месенджери — як події «click-telegram» / «click-viber». -->
+<script is:inline>window.goatcounter = {path: () => '/'};</script>
+<script is:inline data-goatcounter="https://techika-catalog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script is:inline>/* Google Ads: конверсія «людина натиснула Telegram або Viber» (кнопки з data-track="click-telegram|click-viber" і замовлення з кошика).
+   Впишіть ADS = 'AW-…/мітка' з Google Ads → Цілі → Конверсії → тег події. Порожньо — Google Ads на сайт нічого не вантажить. */
+(function(){var ADS='';if(!ADS)return;var id=ADS.split('/')[0];window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-track="click-telegram"],[data-track="click-viber"],[data-csend]');if(a&&a.getAttribute('aria-disabled')!=='true')gtag('event','conversion',{send_to:ADS});},true);})();</script>
+<script is:inline>/* Telegram на комп’ютері: кнопки t.me відкривають застосунок Telegram напряму (tg://resolve), бо t.me у деяких мережах не відкривається.
+   На телефоні лишаємо t.me — там його відкриває сам застосунок. */
+(function(){var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);if(mob)return;
+window.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(!a)return;
+var u;try{u=new URL(a.href)}catch(_){return}var d=u.pathname.split('/')[1];if(!/^[A-Za-z0-9_]{4,}$/.test(d))return;
+var t=u.searchParams.get('text');e.preventDefault();location.href='tg://resolve?domain='+d+(t?'&text='+encodeURIComponent(t):'');});})();</script>
+</head>
+<body>
+<div class="page">
+  <header class="header"><a class="logolink" href="/new/" data-home aria-label="На головну"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="24" height="31" rx="3"/><path d="M4 19h24M8 15.5h5M22 15.5h2"/><circle cx="16" cy="31" r="7"/><path d="M12.5 31.5c1.2-1 2.3-1 3.5 0s2.3 1 3.5 0"/><rect x="31" y="5" width="13" height="38" rx="2.5"/><path d="M31 18h13M34.5 9.5v4M34.5 22v6"/></svg></a><h1 class="shop"><a href="/new/" data-home>Техніка з Європи <span class="tagline">Вигідно!</span></a></h1><div class="hright"><a class="langbtn" href="/ru/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия сайта">RU</a><button type="button" class="cartbtn" id="cartopen" aria-haspopup="dialog" aria-label="Кошик"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="cartn" hidden></span></button><button type="button" class="catbtn" id="catmore" aria-expanded="false" aria-controls="catmenu" aria-label="Категорії" title="Категорії"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button></div></header>
+  <div class="sticky">
+    <label class="search">
+      <span class="vh">Пошук по каталогу</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input id="q" type="search" placeholder="Бренд, модель або ID" enterkeyhint="search" autocomplete="off" spellcheck="false">
+      <button type="button" class="iconbtn" id="qclear" aria-label="Очистити пошук" hidden></button>
+    </label>
+  </div>
+  <nav class="scroller cats" id="cats" aria-label="Категорії"></nav>
+  <div class="catmenu" id="catmenu" role="group" aria-label="Усі категорії" hidden></div>
+  <div class="active" id="active" aria-label="Активні фільтри" hidden></div>
+  <div class="toolbar">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="tools">
+    <button type="button" class="fbtn" id="fopen" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Фільтри</span></button>
+    <label class="sort"><span class="vh">Сортування</span><select id="sort"></select>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></label>
+    </div>
+  </div>
+  <div id="list"></div>
+  <footer class="footer" id="footer"></footer>
+</div>
+
+<div class="sheet" id="fsheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Фільтри" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <header class="shead"><h2>Фільтри</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <div class="sbody" id="fbody"></div>
+    <div class="sfoot"><button type="button" class="btn ghost" id="freset">Скинути</button><button type="button" class="btn primary block" id="fapply"></button></div>
+  </div>
+</div>
+
+<div class="sheet full" id="psheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <div class="mini" id="pmini" aria-hidden="true"></div>
+    <button type="button" class="iconbtn floating" data-close aria-label="Закрити"></button>
+    <button type="button" class="iconbtn floating fshare" id="pshare" aria-label="Поділитися товаром" title="Поділитися"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button>
+    <div class="sbody" id="pbody"></div>
+    <div class="sfoot" id="pfoot"></div>
+  </div>
+</div>
+<div class="sheet" id="csheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Кошик" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <header class="shead"><h2 id="ctitle">Кошик</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <div class="sbody" id="cbody"></div>
+    <div class="sfoot" id="cfoot"></div>
+  </div>
+</div>
+<div class="sheet" id="bsheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Викуп техніки" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <header class="shead"><h2>Викуп і вивіз техніки</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <div class="sbody" id="bbody"></div>
+    <div class="sfoot" id="bfoot"></div>
+  </div>
+</div>
+<div class="sheet" id="ksheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Знижка за код із сайту" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <header class="shead"><h2>Знижка за код із сайту</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <div class="sbody" id="kbody"></div>
+    <div class="sfoot" id="kfoot"></div>
+  </div>
+</div>
+<div class="sheet" id="isheet" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Про нас" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <header class="shead"><h2 id="ititle">Про нас</h2><button type="button" class="iconbtn" data-close aria-label="Закрити"></button></header>
+    <div class="sbody" id="ibody"></div>
+    <div class="sfoot" id="ifoot"></div>
+  </div>
+</div>
+<button type="button" class="cartbar" id="cartbar" hidden></button>
+<div id="toast" role="status"></div>
+
+<script>import '../client/app.js';</script>
+</body>
+</html>
