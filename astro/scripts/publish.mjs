@@ -1,5 +1,5 @@
 // Переносить зібраний сайт (dist/) у корінь репозиторію: головні сторінки, розділи, товари, sitemap і _astro/.
-// Сторінки проданих товарів і порожніх розділів, а також старі файли _astro/ прибирає. Решту кореня (img/, products.json…) не чіпає.
+// Сторінки проданих товарів і порожніх розділів прибирає. Решту кореня (img/, products.json…) не чіпає.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,7 +16,8 @@ for (const f of built) {
   fs.mkdirSync(path.dirname(to), {recursive: true}); fs.writeFileSync(to, s); wrote++;
 }
 // Прибираємо в керованих теках те, чого в новій збірці немає.
-for (const dir of ['_astro', 'tovar', 'katalog', 'ru/tovar', 'ru/katalog'])
+// _astro/ не чистимо: браузери й GitHub до 10 хв тримають стару сторінку, і вона має знайти свій старий скрипт.
+for (const dir of ['tovar', 'katalog', 'ru/tovar', 'ru/katalog'])
   for (const f of files(path.join(ROOT, dir))) {
     const rel = path.join(dir, f);
     if (!built.has(rel)) { fs.rmSync(path.join(ROOT, rel)); removed++; }
