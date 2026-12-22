@@ -59,6 +59,76 @@
  ],
  "products": [
   {
+   "title": "ID112538",
+   "text": "ID112538\nЦіна 7999 грн \nAriston C34SG3\nАвтопідпал є\nГаз-контроль є \nГриль є\nВисота 85 см \nШирина 50 см \nГлибина 60 см \n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
+   "price": 7999,
+   "brand": "Ariston",
+   "model": "C34SG3",
+   "pid": "112538",
+   "chips": [
+    "85×50×60 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5359.jpg",
+    "img/tg/1738430878/5360.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5359",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2026-12-22T09:42:47+00:00",
+   "url": "https://t.me/c/1738430878/5359",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID112499",
+   "text": "ID112499\nЦіна 7999 грн \nZanussi ZWQ 5122\n5,5 кг завантаження \n1200 обертів \nВисота 90 см\nШирина 40 см\nГлибина 60 см \n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
+   "price": 7999,
+   "brand": "Zanussi",
+   "model": "ZWQ 5122",
+   "pid": "112499",
+   "chips": [
+    "90×40×60 см",
+    "5.5 кг",
+    "1200 об"
+   ],
+   "images": [
+    "img/tg/1696656454/5063.jpg",
+    "img/tg/1696656454/5064.jpg"
+   ],
+   "id": "pralni_sushylni_mashyny/c1696656454_5063",
+   "channel": "pralni_sushylni_mashyny",
+   "chat": 1696656454,
+   "date": "2026-12-22T09:37:54+00:00",
+   "url": "https://t.me/c/1696656454/5063",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID107780",
+   "text": "ID107780\nЦіна 19 999 грн \nНова ціна 16999 грн \nSamsung WD10T754CBH/UA\n10.5 кг завантаження прання \n7 кг завантаження сушіння \n1400 обертів \nВисота 85 см \nШирина 60 см \nГлибина 58 см\n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
+   "price": 16999,
+   "brand": "Samsung",
+   "model": "WD10T754CBH/UA",
+   "pid": "107780",
+   "chips": [
+    "85×60×58 см",
+    "10.5 кг",
+    "1400 об"
+   ],
+   "images": [
+    "img/tg/1669662209/2007.jpg",
+    "img/tg/1669662209/2008.jpg"
+   ],
+   "id": "pralni_sushylni_mashyny/c1669662209_2007",
+   "channel": "pralni_sushylni_mashyny",
+   "chat": 1669662209,
+   "date": "2026-12-22T09:31:40+00:00",
+   "url": "https://t.me/c/1669662209/2007",
+   "from": "",
+   "private": true
+  },
+  {
    "title": "ID112525",
    "text": "ID112525\nЦіна 13999 грн\nSamsung DV80F5E5HGW\nТепловий насос \n8 кг завантаження \nВисота 85 см\nШирина 60 см\nГлибина 60 см\nГарантія 3 місяці  \nВул. Вадима Гетьмана,  1",
    "price": 13999,
@@ -2718,8 +2788,8 @@
    "text": "ID103877\nЦіна 14 999 грн\nБігова доріжка Energy Fit \nТип доріжки електричний\nМаксимальна вага користувача 110кг \nМаксимальна швидкість 14 км/год \nРегулювання кута  немає\nРозміри бігового полотна 105х41 см\n14 днів гарантія\nВул. Вадима Гетьмана, 1",
    "price": 14999,
    "images": [
-    "https://cdn4.telesco.pe/file/QMbcKaEzycZz659sPNDXwHheeISWWwJ7f7sNA2kh8rvfO8imYTk3MkAYcBmaeDSZ645DN2tkm7zLJt6ZiwM8LQaE8dexwi974rk2vDW6aLEfCB--lv1OAhD1HMAUVXGjah7-rlD_YzD76jiiV8cFmBGA7bI-w7ZsF7pzzwbfaG_OcZJfBy7LRjFEW204Y01IAYB0A2yJcFTp3vSiEs9UfR7tBpQOhcXI4zqrJntqsjTzIk_mAAHe7B5_EZe_9DkdB5gCD4dWcPHju9tPFdz8oKFQm0XDt6nEcI22B-_jVoWCFjlPxs-zcTM870iIROm9nGZOhJ8FBDs0kBujpDZ9oQ.jpg",
-    "https://cdn4.telesco.pe/file/p5JGPHFWKuRvM9Jyh5y1yRHmWGCCm2r2eJgDDQ-_WKsfzrLrsJdhaDMi-PBzR4OUjpv41DeRLzmzOaCo6E11TQ1TawS-on0SS2ovcCGo9-h2PlF4xKirfxGzXQiRt4YX0OL7fdfl25yL-Sqe-LcVAy3HShLWImbxQGS4nOvjAXGukyV8E6M1KRITyB51cZCfkAiCeMvMqpcIvZMO4p5uVjBvURjxOkXfh6F01GyjNOcZqPDLzdC0Axqv7nzHlrRA0B713Yu9ORE_wKzQFMe_vmrAv4e9nCYEGlvIpfJ4yYcDr8e5YesI2l8-P09pwmqLHn4y3LpVJ6YRvm_ZQ6qQVg.jpg"
+    "https://cdn4.telesco.pe/file/KGBaGm3SP4HIdVAcYCrpEbuu4bfZpeNSrP5oiznVxP8-lvGdhoqSlY_M9l_XtaRdts85dflL1iCtVFe40OmcQWKKq2bgflF4NR4AnATEsUuVLvVumZu78__QFifYKl5hVGCNxGPbpW1WRWqX6AU-r9rxjFdQ6OAnjMQmFC7pBeJKz309lYib41158H6gVNR8_sxdAiHtF46eWLwhQCq0zhA8dMal7fS4TOpV_MaMYdNzqt9nYIhBfoLtHYy-D6lVQjze-P9-Xe9Z-bGwuxQy5mM0gobVGhpYsCmB3vnlWO5hyo86fEGGC8sOqXOy129fF21r9NCptilLk8xXO-4qFg.jpg",
+    "https://cdn4.telesco.pe/file/PKlvIpLBgmqQ4hgN-LGTkJxk38Xj0u4AHtSc61Cq8vQHxU7oRYvoazE_3O_AQJdqeOfm5ZBpmJXG6wHU83k5pVItSAImF3mcY5OKF_uoyGTlUPCuZ8zpxSueHR-wwAxA0FIenWjs_mGRszlwSJUa8ZuWzVxsvWcSf1Wec_JsZEs4p5bJLSTKvGeb7piiY6_bKqn_b4hPKesEru_6690oRrN8qaWgJihV1rb_VI3SlmU6l6PHX2PFc4EqpZNbf_9BKk9AJyfz91mAt3XdMkLYquxODCkX_HRs9dvIxEF84Ebg1zE0QrePnVL117EX6pE8pzbfhFq3Ynx-fixPRRF2yg.jpg"
    ],
    "date": "2026-12-14T09:01:51+00:00",
    "url": "https://t.me/bigovi_dorizhky/1434",
@@ -2764,7 +2834,7 @@
    "text": "ID78343\nЦіна 39 999  грн \n💥  Нова ціна 27 499 грн\n💥 ЗНИЖКА 31%\nБігова доріжка ProForm Performance 950  \nТип доріжки електричний \nМаксимальна вага користувача 135 кг \nМаксимальна швидкість 20 км/год \nРегулювання куту нахилу автоматичне до 10 градусів  \nРозмір бігового полотна 139х50 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 27499,
    "images": [
-    "https://cdn4.telesco.pe/file/SifMhiKSUZMg1hGE6-axirSPVe4fBOjzKSoPAhnpkUhixOI3xmu2-Yab286if54btl_S8VlBmJ1Yc4Xxo3V1x5g1b2OoN-ktgdRrFHwTJqE3dlAcY7RtttEYKDUtv4rNmnjSHioEuDa9AA2y8W08ezfJAtvE4Yp8pbps6jIyfiSveaYPQjE4UP_ltPROUy_IMAA8kAUsJ7q0Ympv4pMdgkXkW741efmX9IQtwGbJyRITrnUAvmkvcDrfg_F99JmO36h-TE12oLbMdNJtxSs6ZJE6TuQdXIKvUxwLEBTK_EASNZ5qN5IlJf-x-hhDgWyDjuzkRrPjOudIajad-2jbDw.jpg",
+    "https://cdn4.telesco.pe/file/I768V0G_d6N15XuqYEHLmoRXLzhyqMk9wzW5NdYMOVPovCECe-Lo_3whaaVV1G7ZFDygEXk1Kq7m8OjfJZeDGGOut3oy4iHUt0FRqh5e7Nl8A-IoijgZXjyllCWW__RhIeK9JPG432b8GHvRORzZezYXx8tWLNsCfI6OKzNOq90xLCDOe7SlwQkv_kjTDSotpn_rNRpKHXnx8DbsPii6PTCp6VU0yArwq7_BAXesVRK6aPqTOqX2sLuoXT15qbaW7ATeOfF0KBjnsQIkaf5fpCkbI4E3yoi0HKxPL_YmoA0jXv4i9qn1N746uilJBBAZbHzGRR5pcxRJOWqx0Xra9Q.jpg",
     "https://cdn4.telesco.pe/file/nSW-2j1JdetWdNiAPLCFa-K7SX34QmqKh-F6n_eECBlke4MuWOfs6NomGuhHbTtjES0kGbBaxG_Tw8jkBQWS9K8_VuK9HwdOpkiG2e6XWWGtS6pM2EvKOvzVu3NvfkLqOb-InGfh4anEI_a_7vCzLh6NvXuYgw3d8kzfRUiPJFOIUnirsdSdSgD7VI2wjpm4qAA3Gjwqh_0v6_9WomZDV6fyDHM0BkogaVZlNATf5wZgBI6jnxNlWzkjSViP2IMdoue1j9IiBcTTJ-qADvXj7jPRHd8ihiMSY3HwfwKtwCbt1fBYElcRXU82Rq8o7ltt8_ZhRpYBjcMwnMdLfM3eZw.jpg",
     "https://cdn4.telesco.pe/file/Bq3X4cohlndawqGvdgOpk8lc6NjXmRdVvwINPrM-dQTsM4uFiOUxhfQ2S_EEqFimyc19Kjk6CWV6cWzLacfj7mnnt_FnftjxVhh1YMu3Q_qmPZW2c-RpTxdASevaIFotb9q3Yi1BNTQ6SkmoInHNBlCzJ1BNq1efkYW4Dj1Gg01_ots_5Me2fy6vuqXv8UujMq_ePWr9x8mhlrU5fTB_QQ2ip8Gt7SN9Ehg6xryL2yM4gJnficdtWerWEWj-cXYJE_ENcjYqQO5BTqV4oWm03TUSzMWi9gLWziVVoRQCTZVL1BE4lJCoUyV9FKLKzY7lodFAXdVe_VIQpU_USkWkgQ.jpg"
    ],
@@ -3736,7 +3806,7 @@
    "text": "ID81388\n💥 NEW 💥\nЦіна 19 999 грн\nНова ціна 13 499  грн\nЗнижка 48%\nSamsung \nWW11DG6885HH\n11 кг завантаження \n1400 обертів \nВисота 85 см \nШирина 60 см \nГлибина 58 см\n3 місяці гарантія \nТехніка з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 13499,
    "images": [
-    "https://cdn4.telesco.pe/file/c6FA7Yzkp0murV4E3y_2bV-_BqZAGQ3jCGVC9m5B56HL-_2Cdh-MsbBpCZQujSXOIKYA0lHTa7j56Fcb8yvnZrHfiYO_2vkcffQbdmHU7J9zxpR2N-TkV9fQtCCQr6XgQ5TzmDPyQyAJXQJcRwdOpLB1ZVUjm5m8G9ss8RkG4EiXc5st_XcRIHskyPac2ZMuYXcNmgaVpx2bhV74FI8qDCfASZxGVy-wDY66SRJdxB5jhzlPoW0KWJMI08kw0m_Xeb_icU55wAqPCU71tukbpxWOIrGvCAh5tHCvEqHw7-IR_sti4pFQ1kPpFXR5sLhLwmm-PHUOP5B4BPnBeutOQg.jpg",
+    "https://cdn4.telesco.pe/file/uYVIzXElV4d9QYP4dgod9jRMxC6vInkcO5Biq4IqvmYMAuvl2sCIcfZ2yEPm1ngBmozciUiJJbg_zfCuk8DASo7l4M0BnrMFY8FsE8KIqh2-OZiQX1GzyvyuwNqHMP_8KNffjwR_cIAw8xWH0STaZjHcpdjf7Wv5OXQEn-Z7ubWVEKzgEBktte3D_tbOVdas9NV_0zK4tNYw1eVCRzDNK2-V00WQ7XBlWbQlXob-9pT9kYDmqnv-1ypx1ZoCU4b9KzoIOUg_BQcvbRn6wH7pz0_r95WemIgP8n0ba2DLatN2b4sn8mrm28NWdkPyi10eJOnna7pm1nT1vyZOPwlIvg.jpg",
     "https://cdn4.telesco.pe/file/WvrVvIz20HEvvtKtgR8ORr4k8o9BkghHrnVqjkM-qnP_TvgFQe0ttDax2CHUAPFyk7U-ryoWa-ik_NqSn1Rm_eikiyqR9fVFMSctRubDCG-n4Y3WQHXyWiIjYMk4sr9AM-eJeJ9k0txEmhodbUmcFEjoMrd3PpOLxLggTw7Ei_J4bAFKBxx1RnZA_YJ6OkAWiJoLnaJQ1wEEt6KutISfbUumjpLfr6G9syuxH0_7eUxUYh58cHBgAvMUeHoXCQBjzXOMhRPB3egsr_EgFdDkx9FNX4z7mnqA9GFq1318fvm3Ac0FNIXmdQBfyuGmhuu6y1eYtWeBjqs_YM9C9O0wzQ.jpg"
    ],
    "date": "2026-12-11T10:03:51+00:00",
@@ -3869,7 +3939,7 @@
    "text": "№8423\nID73440\nЦіна 19999 грн\n💫 Нова ціна 15999 грн\nLaCimbali\nМ1 Program \nЗернова кава\nРегулювання помолу є\nВисота 80 см\nШирина 35 см\nГлибина 62 см\nГарантія 3 місяці \nВул. Вадима Гетьмана, 1",
    "price": 15999,
    "images": [
-    "https://cdn4.telesco.pe/file/DyDkH4UCvCYdoaMVw9LbxXcauHHIbxctwAN7PuhNU_phRlGIgfUfP6Lbuj-tSiC0IqBLPk9ZZIgQrM8BE3MzQg-Ko9wXVI5vP0p-U8IRWDbBYY5TveP_LjkTrUeMJYsL-PtMy_DAWcLKw0oMWMxeGAMK1KD-skuPwNiEE_Mynhdjb52haNCCo7mkcxApIoJO9TcFE2uZ3quUXCDdMTHwkiEF07UZNwVJs0eVUZ_qbc13OIU0F_yh4CncR-Dh8Ymigqy_OzVva3ntOuiedbU6SwhNAVhy_18kI9EKj3Rp-FLYnzfCo4k16UTXJPxKtpBoQsfoueY3mDUJN4Jk3uNp5g.jpg"
+    "https://cdn4.telesco.pe/file/vYGCdWRgcJrzkUnDAbcyudtBOrl1eCmtTjQH-wE8mdLDXCcYRWrMnrOLcHFJQ3wYLMdZ8ImAGrRK3Vsq0tavAi03qopRQTmQcBXqDJsPnUBXNdRfslQ-RZ0lrA8UQi2Th5y3Fnxb0PwQ6Uu_RX15LABAobxjsQy3dUC5-AqSV6ZjIldbKyBFppF0noPJd6dLrNy_eb7CsaJvLQoLInD3MafbZlcMJiSKjnyh-2smB0MLKhxtYySv6ANh4OA4A-nwWqcszCPXSGPETwJVOL7FqPZHn79rTmKuY05lo7oDl6aI00CN06xorVb-NViVOdkfD9e0qYQiL8YyjhC-0gkHCQ.jpg"
    ],
    "date": "2026-12-11T10:01:21+00:00",
    "url": "https://t.me/kavomashyny/761",
@@ -4470,7 +4540,7 @@
    "text": "ID105794\nЦіна 9999 грн\nSmeg STA6143\nДо 15 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 58 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/I7_zauxApt0bF9WklsA4XRMS24jUr364Kp2VKZpqthq4--W6vxJuifBH46XPRD-dSFIo14BuV9NztmzVOMZML5xhWZVCZlfoZEDOqZ5BwHUpVKzrp8RunvSr6F6fv2dc1iw5bK5l6pm6JKm-qdQgZYfGfbKyZc32HhlMvai6tRqu3BxRkvLpD6QGhhhBhO_mpXUDImRMYFiPWyXQ3gZY6sBObVJV1HTy4s-Aq7YctOGm9dt9E2pFHyKUJpmRdGAw3YAdi8DhB2WZXKOfWgID9imLNUU780AKbfPGFSOQYqhhI_wh63Wqi87thldquiPMhIAa00bLGUac4Dv8VZ3zXQ.jpg",
+    "https://cdn4.telesco.pe/file/lQ3XUht0O8H_PeVNP2ybRcCJpkTVq3ou3Hm8giawpy-zp44tJDz1U9LR9x71r178Jup_gvruKBh7SgD5RvHHfpaf3xIL6_UkqxiQAhefI1TFX32tmx5kNYjqmLxgVc3qKYNx1kUDXsUtyptIwxComL_aReFsB0MeMluj2u_a1bn-k-N5cdrKembN-GrxcQNYmUTN-B6tQA0og0NXae74IoHX4XDM9K-onX4OlOuX4kXN3zNmsNqj5g7G58e63VCTmE-MPp_PT-aizQgcsb6Jr8EKczsvvIzSbjZPFReWoSLhe-bQsBGxF7IY-wHZckV_-u33JvtBBfe72zv4xkGclg.jpg",
     "https://cdn4.telesco.pe/file/l3sxorc4K3PSDt0S1fMnOhU9ecz2HWgARbWiaRZolR4ocUbjaAfNRvveOl451yT2yeRh0q5LpeQUyObD4mEr0GsyRY82IzerBdJizuuPOrenVBKfDHjE-NNhCJSnPJ-Hs6-WS7aDAG7iM32055ZOu_WpiKN7u4snSU8XKvgkB-1MsrkIezRT4rPVf74c9VJk8UhncnQmCWMmWptddsNmG_eVTbmpUTCydw6-do7lskxNbLsd1Pu6jrjHVFnYXmh0lESoekJLmQysY_9-c-xM162VgamQXVyl1W26ak3IBcw27-jwzvCWyLnkX57KKIwncTTPxCTTPBydsGbU29XtZA.jpg"
    ],
    "date": "2026-12-11T09:28:06+00:00",
@@ -8441,7 +8511,7 @@
    "price": 14500,
    "images": [
     "https://cdn4.telesco.pe/file/M3TO-kIuDUFg09xogilCIgITxu5ewUOor7ipTENmYY3FNCoSv0lqUXD20K3uThA9bgVWWR7n61CYulFEO8m9lGHA3JjK2RASfSrOO5XqcWHRIVM6wlAbFLN790ONwwe7tF9gfUVFH198tLyxS2byU-piGHZsDmyAJRfDTpWVemveZhkEPpnv1gkg05D5K94lZJP2QX_iQiOqghTFGd_sm8dDLRr6uWFc5VEhAWV1HpzqPQkaPkBMfhuHAcKni61K8Nj4kzSl1J-6pNsNyQrl_RsrdfsduZb7yMge1AoLoUzRBSTQPiLkznhU-kO4b1JLGgmU_Ts_RvKp3MjZaBOYxA.jpg",
-    "https://cdn4.telesco.pe/file/AxVwuFzU14Dk44SW6Q0gp4l3ognv2cWX_Z1vRFYk4giTUvMPIPbWlumr-u1dHpatPR7v75YIKP_4rCjn4CnnGZIDZepFPFHEUFs8jCDAaq4-GOoG09a3kFYLA7Sfv-x4GkamDxPBf6IVUWuGOhn-uWo5xGrWEvjL9nihBGlVYa9fPBVc088BF1L0Kg8cPgZueXEXqlDRiNd_5RLUI3dVGCctbM8tcHLz8tq96B11ZrpE0dT3GwY_RbwDrvX_FgB86hW18MGMs-3AJEafEEVQxZJClb-37F9gaFg-rC8htvmxdp8PV4qWaDHrUIIAakUp3hvbJxbnexRk-UWaQNBUQA.jpg"
+    "https://cdn4.telesco.pe/file/sganxZJrx1QCZBBSSAM1V5hy5JiyM9AR3xrZPQSnDaxsZyhXhQ1D_-VyU58FAH6E8ly0WVvX-xCQDxnXG5ZlZjbY8iRSecrn-CpekPsN7nEaMzKIOUhzmwxYctRUAtRrU9hpgrJPxzKLp7t1G0-mPoUaJute6q1qFfJs7CRKnKbwY_Pw3f7xMxWUZCw9LTy-7jIrFYX1jIaoF9vMFaAOBtNX_eWdPN0lx2HttvhqryiQ0IG_4wdL-XPkSRieYXhbppcUqSC5QUlxr6qyR1gpNHfRg0hJt3qrAWEpaQH52b9FelrZLkzY4x4DyhyliDAcULw_1hdoH8IT0uh3QAXpRg.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
    "url": "https://t.me/morozylni_kamery/6642",
@@ -8461,7 +8531,7 @@
    "price": 15499,
    "images": [
     "https://cdn4.telesco.pe/file/Cwek41XJlY9loRh3xp7sFY0-ORbKuHUs8FW4eZciprchtu-NuLxpjnEPdunahlg5_mUG8ZMLZIKN7bL070W9T97r9vl6WwnBTd2pLM_Jr1buTqUch5XMNMWywMOKMJlpgOXbIqnFDMEE93YosPpCqRwIUxfJryNjGirl8mtBzdFTje205qiMCFynt4LVutCM-ybMR0ifZ6dUnoELNdZdYudXj2655aBlXL4ZJxpvFCm-6wY57o5T63HIoLJvnK1Lc916KYDN6yyMJF_IyEC4yO_CQYzAB6qSxCBaZfo8qsqluChaRdz4GnR0EfeXLFOzoQqogkSPL9k75a7myP-wWA.jpg",
-    "https://cdn4.telesco.pe/file/YlowON0ESLxCMFZpLyWeJzdSmyyqlpHL3-c6MXY5x8fUgW4tJAcAzj6HAXRbpYHWMVIjUyWLXV6xHaXJUinzjg1BpxC1VGu2oSd62hSptF1Sn7lLHyCg2f_eZcx-CxU2LSiyy7YSkEdDOspYYEKve_ZPsEjWr5d0Heb0FxQgwRlJKZYuvTzCo7ulFqBMjzS9yrFHrbgUgRK6ZiKLSWec9PechLygyRPFuAUB0X4qHbejV2wSzJFGOWDQSx_MKYat586rJsHq198Otur8p2q3AZFaKyWCm0eqpScwOQb4heCOSFQaE_uPXiuJfWHzdCnIDS4dTRE8dMcPDeP-uoAedw.jpg"
+    "https://cdn4.telesco.pe/file/GpqYJivbSwJpQj81jHGqp-XJx4m36mP2UMMPXnMjcPgcspXzyg5Jse4FR6G9NL6F8udxveXCjY8O5liFnAt6xSDGlAkjHO1DVg13vu2VfYZ5Bhgam3EOk-C5qZOb0b3lRMQTnXX99oNfSdPeH_1a-GxHynSHk6aqM7RVwrK_kct1vWuEWjBlNyzyNOQ5C75o9UiojCOj8EYqwFUor_xhXq5601JIEDevmsZbMiNBIMFhZ6txf4joxdKPA-nodoZ6OTkwzNNyP_fMS6so8-hDsZ58-oMrJrkHbfqHR8EyDfBczhEsjdFF2Z2XfFZAK6u3LnUXhRXzPdVlrlonenCS-A.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
    "url": "https://t.me/morozylni_kamery/6648",
@@ -8480,7 +8550,7 @@
    "text": "ID104124\nЦіна 5999 грн\nAtlant MSH-154-02\nКрапельна  система охолодження\nВисота 150 см\nШирина 60 см\nГлибина 60 cм\nГарантія 3 місяцi\nВул. Вадима Гетьмана, 1",
    "price": 5999,
    "images": [
-    "https://cdn4.telesco.pe/file/e6coJbK4AjtAeSd7M97Stn32dnvdvXL7ZwQ_Fm8YqzL1qe6ZX9_WW9lSDi0BvVGa1_g4Yub1tAOmarBDw3F_KUFyUuqmk0S28swDxcl3g9VQuDOkEXcZb9DERl2a96SYWVrPWrPxcDbX3KkFfqvUUUUIsTNJIIotZiMKAnJy2o1GWA2e6MynWmsH3gMCKYzToPw5xu7zmX3T8kPYzMvs8DkdKIKhdrmrVfbaej58XOr-t36k7kN5pm7g_tIEvm8Zt4RnqJmVAGRbiwG_5mn5tJ7Tn3dfBZGfldBCFaNkP3_xiWFMdCvpk8oibFpsdS-zejAgJuuINhTX7f6a5LGuAQ.jpg",
+    "https://cdn4.telesco.pe/file/FpLoR-q7uq4pG5Hk0IXf021aiZJn5RRrh6vkZlUt6yR3i3DSYW90fqlTdkRwrmFFvT8ZOt6U0mPPmWXpEgqoVEV-yPeCmENui1C88hjmCXxHZ2S8-yAcg0E9NJ4MSPcfaRQwxRbxctTZuCNxd5tNNO1mCyAWy9RulYsa9gykNk0XZQXWcpxH5P-JZn57Bk0D9cT-dR5bA35cZqf6rbgAEE60fFpxrQOZmVFwyMr2MSQ3qAt-4jumU6HHG_zvUqxMKUB4_Qjh5QgbTz3mNbpnyq2vZNnzulqnjyRI2swb7N91yBItj3yjfjA9TTphcmaUkTzMURtE-MDroChWvg4Y5w.jpg",
     "https://cdn4.telesco.pe/file/XbzIAz06Z-bECf8X7diagfmJTp0x8hj2jJeBLSINnWmETp-ra1YA66Ec4O1seL6Y9qK37XsC3Eb4fS8LmwZPW21ggBbYEi2DhlklWNZCo4k3i3-fIqHfuzP351ZNUFSlDJ4OgjZ0XY5acKxPbV03tJBWElji3wBIl-VPKkOTIH2aW4FpjLvYykB6jjFulwDzwi07Nq5_xsBsSKG8AH6wLd25Ofy9TRGbrKJFp30hpbjIuLkbHtGwi6s086wfjnnNrUlZdjRDULqPQtGhZ7S_gOxRSDsvUyr-ObXRQAnUDFCvTrWM9q_PVoZZjJMQBg-cj-cXq-AqA8qbIvrn8ZUA1A.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
@@ -8510,7 +8580,7 @@
    "price": 9999,
    "images": [
     "https://cdn4.telesco.pe/file/IDIHVclolPuPlLMNAY9l4j_jHr34AImThKy5XnHXQmph_7vz2mbY96sDFzuIRcThb9JQnf4xJymkSARjEWVAASaL94A6xebUvZnVZK4z2-Q768J4s5QORvpAPtPmlsofAuaBTUhNNrctoob4SzS-O1M9xxqQ0cyfNKE0AdjEeSm8v16uK8JWttI_3nMeuYgwU3d3yoh-taReIVSi35pkgL--0dyhC9YgBCXHer2gRxVybqoURqLp3y24ZVb50NVEy798BWB6Y10WhsYnNHQxzudt7wS7bCEBs6WffGVVsWukYEgp3hn2Rss95jhXr4OQ1s0n1LzEtYPIiJNJ5UevOw.jpg",
-    "https://cdn4.telesco.pe/file/ZOHLcOQeoUeFB4z1HOutiG5E0UsSmM8SQeseRS6TUlatiHNmdG89ZiQP4Q-TLay9YuaBAU1vk7u1wwjSApNnj_IwBVV3ayZv2tFtQnlJij1JYJHMbFfGl4BOJj0oSYVTsyd3CX_1IcNuUAAgW97EUgdwuF9Qu4HBdr1L_JvdwHJEHKF0jeDzqR0xNK5w5M9zH2iozrszdJ9O0LJXCD_m7dRK6N6D6OMkdEJRrx2S4tWNsbPVrgZVjDSwc8URuHX7VX_63FwJ1NuPR3_JCvJgypVQ3OAf5LLOD_i4RoKmndp0cPD15bBWTooAH_tEt8yPmE2Bx-XfP-KAZHKqtrVirg.jpg"
+    "https://cdn4.telesco.pe/file/gk-t7nKZA2LOHERPo-twsuc7NT1y1v--8RV7wtmiAdh0v_C146WvZyVFEEz8_Z6sByq8VFCJNCzrtPinCiUWrMZDZ0SzCGR2YO_yqBtFsq1I5LYi_ip2NjjvNvdTtAGsPkOJ8rqsfGxqSaBhXLThH15pPA0q1S44jLeqnZLQMbHf4ZItQeqdS2T3ZDBJuTM7HSbpUgzJf4K9jofMITU04EweB15yTDl7RO53Ufv9IMGMOgLgE-TN0AsV_5rQPFeCPtcZzHu0ro74JewM6YgnoWt0r7Ge-lhJ2plXMxmgNLhVLrfuHJBxOU1lqVFShWJEaSnCZdIRDrT_KbnUhVlRHA.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
    "url": "https://t.me/morozylni_kamery/6652",
@@ -8530,8 +8600,8 @@
    "text": "ID105103\n❗NEW❗\nЦіна 9999 грн\n👉Медичний👈\nEvermed\nBLF70W\nКрапельна система охолодження \nВисота 63 см \nШирина 55 см\nГлибина 61 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/HB0rQ8QjeTTAGumUwZVqse1ss2CKlR6dcFsS2WkXRDpg6gvz2kdB4jHui2nOxzg38JUgCEti9KDLdFZlHrOZVShs8hag_vr2ApswNIwP45nwY9ZTNS8ukJJnko8S0PeQ8iUHOEfAmSetId2xkYZjMNpjI_dz_nZvdsDB5Scw7kpYBrYw-7vyF3__gZcDh-zoKQlNKdm9osMlr6wqGh5VHvl8mboqrW_ebt7DLEYMsdiqkg0T0PlNlFGSbOGO35Nvmh9NicHg3QSuFRtxq03s9lvFa07idm1sxvCi5cleAbv2qIxugf0Y9WVZWU6htJlD5l9i5rSY7CIdBDq4w-Tz_g.jpg",
-    "https://cdn4.telesco.pe/file/VOun6tXFE0A6Heg2Fu4WoooO_4LAItxtSUkXoj0wXaV39sV4IRz3OVFuOadxhB218CI_pxlIpr4Aj7dJ38mZmnDK4BNreGRqC3Sn5XjKMWSfdJ8K7bbzjJB-JtruB-0FuQ9z5MkY9yb2utN-vGBY6LK2vt5LTNl9DZzNPlk-2aM-FM7L6KSCuHKKDMwUstHE5sEvddN9N1tuTRDFO6PFWR9YsBKisJQOG47PbLimHtWRVQTBv2XDW38FsG8akVEeY6OshH2Z8ZSkIr48llCNtf7VjSa4p5QipLU2a36sZzk4ceHUNjCHfIy-H7DQ9r31ORsA7LF5HpqVXdyela6nbQ.jpg"
+    "https://cdn4.telesco.pe/file/BI0GIHpfx3hSGzIi24eHW_9b_yrn_QD_tuxRsWsj-wcsuhBFAU2O5K9fu6huaYIEeLPeRZ6bhC4-KFEDrnFcFe4fS0Jw3mLIDtILoEf1qz8sfw6ek8iS2dcXLsnDhkSdltKxtLZBq1at8P4glMb5NBA1BGxDbesDsGq0t4NURgznUiH00oAijxN8NVD2JoMjk_Nawoiq3t1kyemxScaIW_uXZQeRf_CA-plxInJGggkxsQaSuZS5vVTFUT2uTlag2Tm8KxTZ0o5e-3wlTV1JglbhMqYIzQQQu7VWuae4JZcScwJuycsxmsximSxLy23FN8I1WrMuo5I5EbDk8mLacg.jpg",
+    "https://cdn4.telesco.pe/file/t2vRur1L1TkyL6tMSfkyzchuouOU1kjqB5ok_u7KhvBzz_8eNs972I5cf7THfOVKskUmy8YTNpQu1mYi788LHLVD3YAlS2m5QQcXOJnzpmrrdK8yhLFpheYsySLjMcfYgwoYDeKKvmQKUT37af-AUPd6KKkyWJS2zMtPi6gW99qt3Gk_uzvcQRYdLDz5Um1mygRuEIAy6UcUArsZYDL-H6G8dl4Ty18bSOBJTjZSyak8qEmEGnEaO0cX7C54JDm5CuvW03AU3biLyTRsbxKCEuPEiwwZhQUirx7Pch1xXO8hTg8IVJPYc9raKMh67w8YSxqdPuWnJkidR4Bc_hE5IQ.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
    "url": "https://t.me/morozylni_kamery/6654",
@@ -8552,7 +8622,7 @@
    "price": 9999,
    "images": [
     "https://cdn4.telesco.pe/file/KG34uA7-nIKLRxsRXDlEIBhFW4-l5AWxLXJiY-DSWxmMEmqdlw6cYw-52R5ozM362ugcGMHsUbY9sK4QQOVpG_PTza7eSlKrtjU-5G5dwmQn17G_uhVIZfdgUUognY4WKVI5fKLQgY4PXwFj7j-jU4-polMjC0ERJZgetQZm0PAQM9YVx80now9meUKNVo7bXBp7Z1ETXFCtsmdMtSo_1K9aUFi72VcZvHeQ7ftTsV4FWJ7ZqSnIUMlqZRlfGklaK45N4u7ZrieZTeVZgnUBcWazeM_4-awsgYEVvt2f1Nz7FbXLHKCciYwLdsJOx9oibPavY7b4qOrs-ZS_bbSzTQ.jpg",
-    "https://cdn4.telesco.pe/file/h2cNOv-FnduJzHL750a8dkWjaJedG7WFmK5KUP8rh9dIq7iqlZdc4kdDcY3xfDWBv6IgQk27_oAdAzRWU8IgcSC3eVG4p2eW6DKWrSLls73puA3Wd8j3zrBUN1QBH3Cc3r0Y0NIPGYL2as-giocmNJhHAoKDCYdalx-Ry3s9Ys-56b0haXdKGSxCrvAnxsmU_w9h8N6ssiHEgRmpKRl7Mc4yPsMp3k1BsPNLk07C80Jw8M4LVNDm1vqdJsnLWWv9b7ZgnBvVqIjHh_2gN68bY2q0xsMXJFM__DoohZfmD8XHn8K-BRiqeKJIj4NSgj7NMqmfD1RN29c4ZX-04INPYQ.jpg"
+    "https://cdn4.telesco.pe/file/HwKZmKZ4zL2uQ5bHFM1Z-SLVxM_bpzb6IQ8oE0sDlWAju1wCoJXRy3o73zbyL12RQb0WMaI6eRGI1jglxPbRTjQyenkk1nJnLFgGqryL5VPeujlhDA0coL0mjYMGFaiEJUTiFPqZdzPru-vX1-eti1XuGrq88p0UBK60x_M4u5RJBRETpbXf0btnLHZ_-_w0t73kaqhciElCHreg1SVrZK0oNGFd6HmMFZDvNLxqiRRm055HShGh36gTWraGYc2Fe-HY89mViZRUPBc3VdnJ69fR9uqjaNDPHRfW6Iy3izqpRmK0EPenMhzZIcO-65nWsOHT1U_huQ-b2R4OJeqWwQ.jpg"
    ],
    "date": "2026-12-05T07:34:10+00:00",
    "url": "https://t.me/morozylni_kamery/6656",
@@ -9780,7 +9850,7 @@
    "price": 9999,
    "images": [
     "https://cdn4.telesco.pe/file/FdVyxb7rWZG4HfnnQfN9ntpaUL2caVJsRozZsLy1L6E3kM2A2njuz_ccRN5WK1MhnWJWBQuHvL70geNbSzo6Z9OyDP4J3tNl3uDT1oI-d6IGrdZagjoLMG_1lEX9ylj9Bwx19BJ15VtvKkEADBb8umFIYzfckFIi4zlWAgYJcjvX4W9745EPJbMl4QwnqRSOFhLUj4j09booLL8h7yDq3iIKnCBuvCJs-uG3Os3ryBa3IW6MsK4BsNLLRHveANf5RRowffuwZIGHiXd4FQUp_yvCSYKhCWp3N0zFiFqQ3fJU7ZM0qFeqiySj8UzzzYNyNGhoOQSUtJ79vVbs2QKo9Q.jpg",
-    "https://cdn4.telesco.pe/file/XOCvmjMWalQeb4GpdvJ7drQUnOOtcFb1lfI-0A2VrLc44U_iPf-3HatoccqtJg4Ib94FedYGjYeygwS7DYWKl3R7YoocjcjcYUY9dmGaZGthYA8QknyrVNFAIaHQ9DcZ1ddSnBx8xmn8W9GPGE_iIceLxqDvGJmrS_fwfr3CKroPxY5F0-jDWw0_5BDJD5tTdl4a3Zxp61dFM06LDLO6CNhFEfHN-KM3QSwT0cYIuOnxWUfgrazIic_2GCqH-b9edsqZtaWVRKUB-71GpV9Uy-PqKvZnQ1qbX0fLRq_e__hLijoWZnAXgjmn6axgQCwUvF_VVx9dQdu2yHaPCqmeWA.jpg"
+    "https://cdn4.telesco.pe/file/qPn6FXGuC1orR2Oj2c6HS-KCetzysLJrBd7msaAfylW1-Bf_V29jO71sEYsqCuS43XYkvdAOKqz_0yLKniyFqb8Ynpt4FuQNLvGVvH3iUfXEuFp83r-YF21IXyhFaBeHlAA5taUsF52SQ6KLPGBFBdgv5WcsrVkwg6C03Em1FHYCftlSbWYFpIBv6rz_Scy2pMITPM6YNq013tTaAy_VYP5RDytpXBYFnKBcpFkMRjxz-RMfeSGmQR5LMihsIrgJP8C8vLWLPC7uFd73xSn9_JyA_tVWknNWLizpL6QTX7fc9foqtD5L0F86c0_3ZfEYV0BZy0bWW0WW1hIGOYYslA.jpg"
    ],
    "date": "2026-12-04T08:44:07+00:00",
    "url": "https://t.me/posudomyini_mashyny/4347",
@@ -10354,7 +10424,7 @@
    "text": "ID107264\nЦіна 21999 грн\n🔥Нова ціна 16 999 грн🔥\n❗️ЗНИЖКА 22 %❗️\nSamsung WD70K5410OW\n7 кг завантаження прання \n5 кг завантаження сушіння \n1400 обертів \nВисота 85 см \nШирина 60 см \nГлибина 60 см \n3 місяці гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВулиця Вадима Гетьмана 1",
    "price": 16999,
    "images": [
-    "https://cdn4.telesco.pe/file/STVStw9rX6GVE4bhKAA28GNW6Q6-JAiDHdrxgWoT2DcsZgvNtrKTFbzk_OWLKJkG_adqje0CAT8jwQ_lqxHuMJ1qKgQiPG4mYkrgSHpLvQFQkiCwjMc11ElPj1_3T076I4QoRJ7NcZ9IoEn3h_WYMCBA-gwufI17rruwyBeuPRDw6o3Hc_Vh9jvYIUuhRWk_IltY1MPtshmO6B7dPEo8kU_FL2nfB1cl_xUlFaE3AwaNsJrDA2UTa9b7V8nC_NsPkwRS9Tn1KHyHtqlh4fz2JaAVZIX5wL-O7d-RN___3xbFv_vfHoUYgfhabBLpmI8QWLpU2jprjt5aohdbyAA4sw.jpg",
+    "https://cdn4.telesco.pe/file/VvS1enjlK0gk72UyqAfB9aI2k9xQMTCduUlid9BpBcQPMqALA0t0-CC7eiuXCxPafa5uKdMkb_uKBwdAQNpGrE2dILM2FNvIbwkwKzwCDPKwknO-uxFGJJF2eRkJNRZzrX5FQOolhDyf7lYeGRwaPkI0_G9h59wicXJLQuZBWexrOXFB5a7aKL25-QocwoqZ2MZS_x1NCErxCNWQ8pknuGwZS71d-hSwV1_86X8xizfX9Ll1XeBNp7LhJ3XQ7JtWIkSHg-1KAsF5oack6-yzFvM83K9Yw4QuoW_jjEgq_l5pnLraNzg6JWTSCouqIN3iMKA7XRgN3M7ygG7k5x-XGw.jpg",
     "https://cdn4.telesco.pe/file/KiDzd64ZhHHvQn8gfFfYVf0q5kHag-EszixO7xG8xjToA3JcbY606MSEiOJK7oSQjPt8gc06KKFGZ6zO_rkakjkw42yQpGGxYjhFGRAnR_gBjKwbPTJcpaZ-Sw9zsUWFc9ZXzIxIrbQA_pjFwlJv9KLKjuh1Lw3zBE26w--3v2YBpMGecODcdn6MKVkw0X17S_lq3PprzvyL-O7z-YkPBWBbdP3it5P7nxtFWBum_6UmJZO7ZBsOwmvZE7IAXeltvacglu3kaPhRDVGObHrTnpz5Q4qb_3S7cQQtm9G9PBQfumU_VYM3pTE1gM-_htHsfgvL7fo7LEnzkExEh8Mx-A.jpg"
    ],
    "date": "2026-12-02T11:36:27+00:00",
@@ -10581,7 +10651,7 @@
    "price": 6999,
    "images": [
     "https://cdn4.telesco.pe/file/lCHYeOLxv7MxIHddJMyn_iYRTuKJFXpaEqnQgbQ5qRA5SJNKiLaOII-7JOY621m6dWUjjcELPMYUdwxZqtSkBk0lDPCZU0V1ILnmdlJxyK0VDr8zZINZj_i1SujMBtnPjRVYGyXHIAEQtUxKDPXSEIUiXMMsOF6j8NHC1yMA5WTJ3_hbcwr7hCEeOENNaxUDWD6fAFOwJRM0IbdyG4DRi358D6AAog-0Hu1xwM0mh8vKZNeE_m_J68B4-hwK8I9UNXoFpyyquAnelPQT0myta3QkOfLk37fgt2cxCbBkvOEFoK2oBlH4-ZlV9vkBM3tNYclDZcSi1hCLFMLiozo0Ew.jpg",
-    "https://cdn4.telesco.pe/file/Ejm_4gysi7gKvWYaHFXZUFiNKS-3Ew-5tJsHgw4LVb6a7eZtgifVE4sCwNCBpMUlCrLRX94jltpDUGh2V2vBcGZuKqIjo2Lp_XMbpBKgZfmA4E6lA_iAWW9-tbwN59Ykq2ZbEpWiBnPTO6v5NAabZ8EaFrzx121Z2gB7nKsygB60Ku7sXhkvkBHj5lQXVkj6lVxIGmhxByaZ1hK5P7LmEpqENa8JfhBEPNbrGWg89F8t8KekUc3cKi2D1p2_Gbtn-VuhrzY_6MuVhVEBKeQd64vqBMvV7CJDIuvcAO8vnpRN9j67M-QT2F1tA0YGBS5QFv_cA9whNuVJa-bZFX3Cew.jpg"
+    "https://cdn4.telesco.pe/file/fvtppyhOLQte8cbt0rbdwT7oIVReelAPsV3z6zvkOdSnPfSIl6z-iqAs86IIg0mhrsXmV4KLPKx_vXjDfmlOzeaDmYzWdcs427P0SpbyYJgEX7UQ4I19DmfbI5caEWzeM4gOCtvVWQzfU2bSxnuFYIfTEWyRpmJUhzKm212bdqJiQUjIMc7q4c8eU8dLHr_5-O8iB2kMjJ5Q8yDaJItzVvESJkJo4qqL67qFOIOBXzbcBz5YUFatF4XL9SvAsUYwfFwnv-vFJ0L3LBfYySUYh2EJ4dVoK0YSLyxvqLZ5jYf9ikXG1unOy3PEsffpjgEm61SAQeZsUr4F-26VL7vzjQ.jpg"
    ],
    "date": "2026-12-02T11:19:24+00:00",
    "url": "https://t.me/morozylni_kamery/6638",
@@ -10724,7 +10794,7 @@
    "text": "ID108140\n❗СТОК❗\nЦіна 19999 грн\n🔥Нова ціна 15 999 грн🔥\n💫 ЗНИЖКА 20%💫\nSaeco NL9206AD-4\nТип: в зернах, мелена.\nМожливість приготування дві чашки за раз\nВисота 40 см\nШирина 28 см\nГлибина 48 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 15999,
    "images": [
-    "https://cdn4.telesco.pe/file/Honf-CE6VxPG6yBUecgefZAoTcQ0CT6evjMx9DqKHsEyA3xckJwRPyiQrzs5JNY5p956WY8zuZJ8LeGpnrB6gn4RNFSuToLVrPMQ7-FjuYxxT9uQJfW-EZj96rR4w0IsfZ1PA_WjgsF8J7w5FXt_rFTg_w8BtmXfmvxL8RBNsg5ed8qdr1qotYO7VGGjOrxw64yGXrBDkYuAPkGigwcB296jh27TRGDrttaNsZq1rK4pBr8bog-Ozp3lHMJburUWhLa3DfXxAnSgWRUvfi3o6__dyZ7u9g4zG41UYAzZBj0ubbAnqI9SMBtHkp41V6UXfqwxOcx4TmwuOwKr9uGS8w.jpg"
+    "https://cdn4.telesco.pe/file/c64YsnuFo76uvZ8wZFqGS9LCO89R5G38T_qCt7qjuE1xqNWC80KAKXEm0S10pGja9nuGPZAu6oHtlDVtzl_nsdei9860ZCuOqMsRECQWu2gAClpwWXv_rvlRGc-PB_8_NXwfPxF-83sfIgS0v1PJRjtaXbIoTNLcTL1yoPL-IpaNX6g--uYFYphtKnG4tfb-d1M5mVLva-t-ngVLCk69go8T-JkpWtw2kA96jEzJALH7hG9zVWsBKHg7-wM8nynVZM3TQsxqIU_hdVRFtM1aHR4sLC8NR16WbQCtVodPfsxdyMx0-ZgrOApTalkaRQ9eZPoltEvsS-yhqB7bxT8lTA.jpg"
    ],
    "date": "2026-12-01T16:17:48+00:00",
    "url": "https://t.me/superznygky/5815",
@@ -10743,7 +10813,7 @@
    "text": "ID104300\nЦіна 19999 грн\n🔥Нова ціна 16 999 грн🔥\n💫 ЗНИЖКА 15%💫\nSaeco\nNL9206AD-4\nТип: в зернах, мелена.\nМожливість приготування дві чашки за раз\nВисота 40 см\nШирина 28 см\nГлибина 48 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 16999,
    "images": [
-    "https://cdn4.telesco.pe/file/TK-EkLYyys1YwkQQQt3NJ2a4x9GJKmn4q0CE_xesvlG0UgVaaTxndmYU79HJh7Znn7kDNCQHQH1d1cNL1K9GI04XL-IrR_LBr5QKoBJJNtbI0louY3uwYmhYgKiKIyhKuToAs5Xk3MVhkhLHu5VmRlh_cvgKoP6snms3bwAxbla7hxKf_Lxm2SjL-XV-9CwW7ynBsDzNb6_bZMGHO0qJDlWYrcrqpoGDGtPI1NlPL0JCo79xVibK4lMQSGOBo5RYNIAsiYL20LlvGFEYzeYk5imNN8nxDF0gsZzDmMpatjCr4z1XzjsuYRMSrugqdQvps5QdOhb9OnPR5p2S4vbGpQ.jpg"
+    "https://cdn4.telesco.pe/file/M2uiA8XQuNEW4S_y7YMOt-7jdfArUGTGFL3n8EvNZYTETwVJi7x-HHhDAEFkIGE4XQyBUQluERuXnjgELsgG8hDqlmtKj8pEuk_ln63oygDowTg0m_zdTj6oyXsHnf5E_otnKyX9lSXtiNhY36y7RnslGtz3WpgvJXaU9sN-ApUd7AUcBBj-zsZMhmUbMaKj47CS2BasKuoanBbH3eM5JEhyM_3Mz9lVsj9xV2G065A5LtpBmRR6e730CFjS7g_Hx6s89_X7n7eRo_eiwYPt6HIymjq832vFHXh5Rt81KM_K0tpeyMNKmLjG_DGR4dUh4sMlUr1nv0dqcq-Y1luTDQ.jpg"
    ],
    "date": "2026-12-01T16:15:31+00:00",
    "url": "https://t.me/superznygky/5814",
@@ -11125,7 +11195,7 @@
    "text": "ID97734\nЦіна 12499 грн\n🔥Нова ціна 9999 грн🔥\n💫 ЗНИЖКА 20%💫\nAEG\n1КE84471XB\nІндукція\nШирина 77 см\nГлибина 52 см\nГарантія 3 місяці \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/RkiYavHJCRJyaA_ZtAKFlhpTSJA6HJAkVKjT6NeMnFjTujSMYYPA8xZoRm8htstI5MziWvHZv5PUY8DsQZyyus0jOEeVDbR__zD-Rz8I8DoSr6WWIViI9ZUOtIuWNIVFOZhOom39T9uP5qUH_kEZu3ldwJWcOW8XReOh2KSPa-rFPJA4eB2-CMguc9IbRrU_GD2oxK-aseK3BdqPMHVgWTv7l7SDZD6jsh92UeRsnZEvDAfRtdBIjy-cbrXqHMM1D-Jo5fM__OjPOiAwStvY0n7h9HJBg_JEFSFemmdr1RM-MC2hUMN-pwNglZ6s9jO1GzLdhYcMzNqcIemdaJHu_g.jpg"
+    "https://cdn4.telesco.pe/file/DU9ObJa3dYEFqg8ylOdZ9d6UejI_pMyF_wXKrQvNg6mSL80mNXZObASsoHGMUgBYSlQ4ghRKqRKW6-0OMqikfztJ5ukaNob9NQ0D_Dr-KiDwJxa7VXyjdrKd1uadJn-RuLhmVXFQJKF1YaFWj23016uEEtIR-iZng-k3NhioSFIQbmPzU8248ggk_uqI1hDI_1ZUfEPP51JV7dunVnQHj4gHAM99amFS7CHyyOVRdMEwW_tZRfcMF2QCYbF12OEgHmYcQ1LI150AkfQ05MbSbrBn5D9eiQs2gvaRF1g5Qivviih9cp-0RMrY7f1_r6jWxFhq5DPY7McNian_kHxNCw.jpg"
    ],
    "date": "2026-12-01T15:08:09+00:00",
    "url": "https://t.me/superznygky/5811",
@@ -11291,7 +11361,7 @@
    "price": 2400,
    "images": [
     "https://cdn4.telesco.pe/file/cGnBIP-0etnDG-HojfT5cVSWMNuBtm870emq0JYX6ZoDLC4Z6VOBA336_ZVBqihmte0_y6MDUa-NOz1UrIUPZpzhcVSEjpm50t9xafPvRu_u_glD9cGEtK_e7DzXLjKil97xRiYzwgTbP8NF3bIKUz1vQ78OYagzi3eqtW6NjMEEebQlSi2Ct3927CMwcT24TUb9_5zceq8TJgeEr4wGKc0mLZK4Lvx60j55bbqkUJX8_IVVXP5vZI26Ku0g13kPxl6aspY9DxM6Jut41_JxhNKat2a1ktyOCt1mxLPP6JC7vmm2jayyLYcmRT-Qy3JH5Ggu28cFUMUx-j26l6Z7XQ.jpg",
-    "https://cdn4.telesco.pe/file/e6xQiP5J-_vtFm4ykKvf0azhfQOUnsHhCaQ5u0T9v6_nryNAItSzXYiUbmEMmHt9A5Uvxm0Jf9e0wxY_ZnNa_EoYScxlW_nzAzNabHDaGqYXQraSW6v03EV5zKFjxjZ5W3tE1wubsJ9dBO0YcRFa0RaTw-J9O7d6SPd0hm_W3E3826aa0CXcDAVb2n9dFexEVcWdy__Jx3tpVIZWdHMDsvH2-Ex95RktZ33on1d4u0uXNDgwiE3dbZiSly4SYf9B51rizjA67eBZw2mfQLB3h_JGQRwfeQ-vfCnGvc57f___N4qTPbsIzGKIZe32QRP4cuJcT6hh2yjdiviiw_Kffg.jpg"
+    "https://cdn4.telesco.pe/file/lapqOF_r9tNCnn-D0L0pwsMquJ37tCkhvqlM2-lCe581426EFKUNZ6ZjEj_YkzyFsi4fAqiBr2_wbz1xarPBlpyikbuYkjyDGy9PIHZyvmhajlzhBKIrVbnROuhKCfi1sd_YracqMVvZU08dCXrSW2VjpePBwgmsv8Nvw47zys60Z4VsiPU4XVlCDluBKJLwbKfu5K5XuP6m-PpA5EFgPkxk0UFTZTEh5pxDAySReAe8HsfODNyqhTe0Iu_Uu5OF8sTOHc5DZzEk-GFJIgAIGyByvbRIScF-FHzIM6aLNuKjOH2cHsT4WItI-W1uQ8t2KNjUKs0ZmQ1hyo_WkIUlHg.jpg"
    ],
    "date": "2026-12-01T14:50:50+00:00",
    "url": "https://t.me/vytiazhky/118",
@@ -11318,7 +11388,7 @@
    "text": "ID75441\nЦіна 13999 грн\nНова ціна 9999 грн\n❗️ЗНИЖКА 29%❗️\n🔥NEW🔥\nSamsung \nNK36C5703TS/UR\nМаксимальна потужність 744 м³/год\nВисота 114.5 см\nШирина 90 см\nГлибина 45 см\n3 місяці гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/CvqS-tbV5jCyAw-ZsuG2w5AwP_Q0R3Qv28dO9cfxNOwGQR6vVHzxCtR_pzk8P636TzukK_Lj_cmWD88_2T6QhK1zoy3UX8wLZx3gqT3ehQEzWV7QpJ6tYKgaoEO7tg3cZV5eOE-vVw4xbRR0D98WsoQkvZn-vyMR_e09hoHb98pJUwg64DeNs1SK28IFaa2J6emgIeVV13JhAt2dWgDnMTvmhanTSD65peaQ849DBLXGw7k4f-eXGwIgWSxxl117UvzE8FBPzyUVynSLq3riAsae_j32dLbR63Cyvth4z96YcZEICDcs3KqX4VSTUKDM_sAOO8dMNT7KYuNr4MeNFg.jpg",
+    "https://cdn4.telesco.pe/file/oKTuwnq2_ybACcHbKs4xaTyWhvye4vCjIkooznseV9XbVXSvOH302zP61TzHcCm-i_v-EBjSMTYQ6MiwJUOXPF2lnnYTI-oM6GQIfEAa2OMVlx_45u_cTjUHFSIBVbWbCXlT2k0rsAplntOrQKjGIprnR44UQwcLJIFFMwPIBu5zRdJ_KR9Nc6W8GphKigyHyr026n6F7FxdjteSrxT_TnXMlboKyVVUNGwD7tpw9cuM8-N2OWJC8Oc-e2o_DBT8JpNyAVSHhexQUPaBTzOnJh7QN7IQVAv9R-JyXJcKHEkvQY5CQAdXYpbCfEIk97Egb-p3JqWbcvUSgvjQs6wbaA.jpg",
     "https://cdn4.telesco.pe/file/Rq8ErLsDDFh8QI_D_zvcrBRCv4VdjZCaCs_2AZpsL_UyFu0IaUIuZ6on_FEjTDXu6hB7I0oLwq3vGm9GXTWRc9HRsZrbL2WPnNst-8a2fEQR7b94M1_tUoypxjzSDUk3Kj8i1GgpCAh5hxhKfxeahaYMwvWh1nZd3wUHB-ieLRHAAQTc9E9gqM9Y6Vpo6USQUAK5SVwDWC9jQPJqripN5AqNPHNhLGJupEcYtkv4M3yqw8OrfBoE7_vWGcNn_1Tu1g7vTiIQKIR7PJ_cbfkWYKioGATU7KurobadgyrvUvwxpNu439AxYT6HVG2-m1cYjsvAp-0C9KfDDlCN1uIPXg.jpg"
    ],
    "date": "2026-12-01T14:49:38+00:00",
@@ -11336,8 +11406,8 @@
    "text": "ID75441\nЦіна 13999 грн\nНова ціна 9999 грн\n🔥NEW🔥\nSamsung \nNK36C5703TS/UR\nМаксимальна потужність 744 м³/год\nВисота 114.5 см\nШирина 90 см\nГлибина 45 см\n3 місяці гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/YGge8SHEnDmhZsu2d3JsIW-zLP1jvQMoY3Nyx-rTeJKZVAcr3fzY9eUi5T2FBAh1Zx4C9_FaarmJ3-6_sO_xoUAL1-c_56eBCQaQPU7wXUVwBa36t17TUAH1tLR8PnQBIhxBR-BQhDWUVUMRnwnqB57lTRxecYDPNanPsMUFJCSirvSue2h6UdXvb_g7NJoaAlmwU7a2gAoSbW1gwfmZk45a85Obg-8TcDoRFPe7TlV7qcaI0oy_y8KddzdonKQ5qffPhhzsvdKsMEjnA99u2j_q2sa4XSgSM61NZY3LaPZ0W8TbRLM7joPOF4tJWhymX8pnUkh4uAouLR5xpKwHZA.jpg",
-    "https://cdn4.telesco.pe/file/v_SGHkZtSArZK3oMjaCbMgTNFVfcuY2NhuRS9_940eztx30fTUJIOmEWBBX4ZCszy-576XlS2RYXfr8pKHcjZ4O62Ofeul63uIxvE1_SwGOxwtvgpy-QviWuTW8bldCJA4GL7Ukudr93-6Lf6N063ZhZTxMuSmYEF-2JCvFrY2zgTIARJpwxoJqV8fYUQWu5qhGKpyMMBDhWBHGgLWvjOOnvGwZKw00F19sYOEfISaKl2VKgw9eX5OaeVYkstJA1F746r8g7tF0COeevRA87b5mDoNdeA7wAQ99K33sen4GSlqA5ed_nwH_jmWxPJunxShJwPvjzMSvNHICdUy-xXg.jpg"
+    "https://cdn4.telesco.pe/file/YrfbwKNJiwCMUjYrUW69lmuXNxpqmoTPu_12kBSKufHH4yW4el5tWghUBJAir4BpNSIsYWrQLxdso_q_ChlfpYTHIp4Pv9ejDNsyg7iPSSMBSvoGsp7xWGfzWRvh2-641Rc0fcUyZ0f4Ok9Xq6uJ72C84i-fJcSYBpuo2VdKt16UCTmWT3g20nLIMAf_7phnFU9t4T3OoLmjOcjx0fbomx0IbU_8PBZ5mlukeKyi5cg1w4x11BE5aQJI6QvoUqD0dvgUbJoIbyxcUh-6VXyx737G6cxDkswycfv_oWz0xnFYTcDB-nFbIBMx-HdvPd5yo_3RSkfNRAHoSqYo_hFKzg.jpg",
+    "https://cdn4.telesco.pe/file/SErJh-5iqCmvqxQiYaNOOTsKzRl4tywOhqp4rs7NLakny5BhhRzTxtpEFDSOzkQh3zhMzZCykjSlXrUH8KECJH3qLFP5vmiKd4GsiChPjT1OBXoQoNrEPYlMbcjlS8dWQ1D0eX0ETzNn5gNMDUNK0qOv1M8QUDy5GStoRIFCEiIINmzUIBsLhlNs4jBdnVZNOoqw7LA0Mr-MoEAG11i64pYl54QjxxLX1z6VmsWSgT7QDD2cyhNXAGeupvQXh45ls86A7sOFSNykKWMGjj9P1J9IXXMJziq2Za9nY8qAjzFwrqaTpQ9pdidDEiWWxNcWySGdr1d7p4uR2rfPRPI3FA.jpg"
    ],
    "date": "2026-12-01T14:49:01+00:00",
    "url": "https://t.me/vytiazhky/116",
@@ -11354,7 +11424,7 @@
    "text": "ID107022\nЦіна 9999 грн\n🔥 Нова ціна 5700 грн🔥\n❗️ЗНИЖКА 43%❗️\nSiemens HB86P570N\nГриль є \nКонвекція є\nВисота 45.5 см \nШирина 59.5 см \nГлибина 55 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 5700,
    "images": [
-    "https://cdn4.telesco.pe/file/pt8Jy-xEJrAxh-AB5VAC4KP2HHtfSKuZk0Ug25LalFlbsrQ-L0VmF-J2fI_JNnM7SkZh4HDObhJzYAU3fjM1rAnXX0juibrXD_ywlDV-xxXdKuXJOQSOnq3e8geyUxYmkLcykssHOi6geY5ipPkldZfI0P_FldNbV05_BHms2PqNHDv7c5DM3ZAuROahdbsaFGdRZ9K2-gQRAfy462Zs65oTk7ZaDaBJk3EtnX7CaHzyW6Z0dIA_aX3LKMhE7-Fcg2An9fuCrLDTlnPCxMclYAC24k6z_lqYa0oc86f0o4xsu4bk51oHh5hhE03PWxNz5GUOqGlLmalG8gdqs-Kvrw.jpg",
+    "https://cdn4.telesco.pe/file/UkaxrPSFH7p4KSzIjWfMXjA39caAl5aIh_uK3p9vyRL7wqTksA3vtuCndC283pB4GDr7umSyD-NHLSSK_TSoH81J2bSO-UmQg60sfk6SHXllrozZYaMlyMImrp5FoRVfzZkJPdQdN-3skWAR5EgaFdOxhv9wY0xvpdkUk8snQCkygKHQI3rNpc_5rx01gZ4PjL1IYcVV64d7jXGxlN3pIVGlkiZlvQH3YXdwLSW-a1GKJ0fpRKms8P1ewtFZAu7sRzmR91igXTikeq0QYyyPtCd7X2fd5YyJG-q3GTjyifF5u8FJnPIStG3vVF3KDLokhKSpUBRFiaGj9WBk2xFxeQ.jpg",
     "https://cdn4.telesco.pe/file/gAaOFCv51ZGSH70Caj_Inb9-9kmOlNE7Ko408qzEft0BEDo-xj2vxE42fMmkdtOxVpuelkMIrC1AccSbiANm2zJguvyDB5-Ou5oRisPMZv9cIfTKh27pZckRi5Sx4dU9uH9y5b100apY4v_2dEfqpaeHKDbGaoIjnvDd6KiYuDezRRrIowYaadps1yLlMa3c866dSFY817S1w4uJ3Ne8h-ysPuiwtRmPXFbnZZK_pdsSKWmYcrT073N1UIBjrKK4nQKfqaEPRGHgeiU6FLmuOe7ZXhT4HUxQtuzU4ZYrjHpRyS-oNHH-wpzGyK2tRhQMWDfPJBTpbdW2NhtUfQv_MA.jpg"
    ],
    "date": "2026-12-01T14:40:46+00:00",
@@ -11409,7 +11479,7 @@
    "price": 5300,
    "images": [
     "https://cdn4.telesco.pe/file/pN8QWpmPuCDZ4kpXNLeZUBCF8wNhfq8mpnue9w8r2nhdQTwvYO6eqfQ0KKCbFnV7bGWE6DlC9V_R7Tg3q8DYblbIusF9Q0c7-qi_XjfnKNbZVcx244Sfvkee0qEgycTbACGvSi9wgbtY_0g4myyfbyPYqz4QigUu5arw1ubbyBnm-AaD6Zi6koGAjOzniSYqKdq1blT8IumY4sR9I2T08DEKHzR3YemyEapDUCDUyVOytgUElPqH6FYuN_PeienJPtC0dnZkPJot2QISJup8aNjrumj83a6JtLH3rqKAdgC9K80GtYlPWw-pYh6V3u16jhsWdIMkwSbCKpDjsHXBvw.jpg",
-    "https://cdn4.telesco.pe/file/BqM6gNTydEv6SqoxRIV1Uqpfuenykub_PpSd3UgJnZMlCt3hqjFE40WTfB1bWrWimxqUY9zyoiazaDmZ8ZF5uPTgN-JixVP6pH0KH-Z6NESs9Lf7SL_gkgCKu1H7iAqN7dtpgZfDfeJqMAHeE8pVkoNsZ-k0qa_2B1MI24OqP7AqjZLm66eWi7IoawgRm_3C0R7D2qHGG32jN1r4JJUU6N3CZEaD5eWeavOKSNw4p1Bx2kMOxcHCOJi6HTLVJUuytxi2o7E68VJLoe1oV995eL4b-Q_WB_t5Iih6zVtheT-ecowlegjUyiX_yiSzqmXgNRGxeNdmnIThE7EWTB_02A.jpg"
+    "https://cdn4.telesco.pe/file/GjJaDZozDAyJcGbTbvG8iKmqMESt0ydg6GwjbXXZ-M1qzbo3d-P2BsWXIvR9aI_XJUXF2RLEQVzeQcWimkEQrmrmz4RjlSxLFJKwE5wc4jSTkPlFIUqpRHt9KM3lHJydLndRO9mtqyByhZq_d5Y8UAHY2iE9WWsXmE1QQYA3We7cJ17Hr3rH9OBX9Tzi_1vs1CVwJ-YOX2BX79YUWu8Cc07hsj_uNYa4OyUYmcJ96qxfFfns8yvklaKl-bmSXJqGhPTytXbn9NOWHi4i9zIbxJMY8ISmU0Yt3FplgobuiQuPYQ4RNQ1V2NQjuzXcT4Wvvu9BXf1azmlHMtl9PwWTBQ.jpg"
    ],
    "date": "2026-12-01T14:39:12+00:00",
    "url": "https://t.me/superznygky/5802",
@@ -11466,8 +11536,8 @@
    "text": "ID107377\nЦіна 9999 грн\n🔥Нова ціна 6499 грн🔥\n❗️ЗНИЖКА 35%❗️\nBauknecht OW3038U\nГриль є\nКонвекція є\nВисота 60 см \nШирина 60 см \nГлибина 58 см\nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 6499,
    "images": [
-    "https://cdn4.telesco.pe/file/b_1iEPiewzYff4laURDWEVBDiRS-LydYP4d6xkg2JMnu-39mL0LZrzxFXwceeT_4nsoLHfKXp6HzR-rwKucpqLoUL3MQMhK47WpTCveZoTHlCxPZURj9ZRTyg00nPXd2tIEwTa_CEzqx6yWZ3RgQoqQKib2a0hsvHjBaZJhQn5LKWdEOyl6RuKXsF-UlEFghFUy2s5HJHbSsdfXEFb0375f_m1fh2Uu032Ixn6MVgTFljnoWtKVoS0GHIxPOt064r3RJ8b3r3NV82P6oBMM_5R4oQr53bw9e-uvwU0BN0kFaIsE-ICC9wER4sZaqMSuYRwfn3u_BZJw43CRW60bQbg.jpg",
-    "https://cdn4.telesco.pe/file/mGiff5rHrGnTxLR9gO19kt3mPR8MrMwknDecsFyfIyeBCSPjyWY0yeXhljec1wz74upPo1p7rZC6eifBy_br-s67UE-HzQWNJoQnCuCa9IQI4gZ4trch6vzgpKEsujRvqxTcz4idRJSwVgpXV4rQjkReMPK1tFy4gguguWnFHM-dKV4zPHzJO1ILX3MxFsVMAhni32Ux_fgViQwTAIzi2g0608iESkJo-gisJB26FhaCTN27H2k4ckClAz_oy0QSd3MkOL1Sh5iahlUEtqS0y0CCLsW-DEeOgsyTDvnJazFghq9bNOQFDQoGzLdhodKnXei0_3TrppjIK-wpiWezjw.jpg"
+    "https://cdn4.telesco.pe/file/Awtf3-GK3cIrdp7DjuRmjXUO1eideYWHCccDhkII8r0De3DkQEs3MPEYb3daaKm5tC4ugTz3z2iWQUV7vNK3LsYUMvLSE4OVJzmXdCJH5FOPZVBjQi70QKg_6ZEelCdssChv5DaJEor66gfN63KgNqIPrVsM0uJpEjlRcsHd9bsHZTq83ehC1gs5TdSxq43DqTAPyCwLK32cbgfYk9LWI3S0ZPHDXIm2_jfBGVzSGyW-XdSSlrpSthqhjePCzMh4Z3WknxforIEpce6H3gVlm8__710OSkYOuyYbMPLuNJ-sd4JJgBnP-eeBQRM5p5oeEclb0StoLY6eqahrn896kg.jpg",
+    "https://cdn4.telesco.pe/file/VElyL5LbQZ44W6qxnU4J1_Im6eb_FDfgmnJPce04vx36rLNdtxOoXXmHqbLvJV6HaAwBlGVlGSMwMRljZj9i9DRpZhk7DenfhwPOKAxvYBQm4LCTL7Fsll86hU3WqslJwarIQEe41x6_yO9kWJDZ8J0bXYs1JuJoklXkVeLZ9BpreFRIgkdVNXpNNjgCCxcjMPAgBn9yjg3EglCQ94fabyDnc4C_55Lswpv5BVvFilKswGabX6jydXwBGN7RsLwx88PSy-ed2xmjGovt-fhiAyXSfOL_QOQ4uzxXNKp-HZKuB4wdL3-uXPK6VUUoBjDR13n_FXqA2-CaFmCkSubQgA.jpg"
    ],
    "date": "2026-12-01T14:37:11+00:00",
    "url": "https://t.me/superznygky/5800",
@@ -11601,7 +11671,7 @@
    "text": "ID107081\nСтара ціна 5999 грн\n🔥Нова ціна 3799 грн🔥\n❗️ЗНИЖКА 37%❗️\nPyramida\nГриль є \nКонвекція є\nВисота 60 см \nШирина 60 см \nГлибина 57 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 3799,
    "images": [
-    "https://cdn4.telesco.pe/file/d3ESUfxNa5sTH_mIf0RkBXOk8ohSn2Iv8wC55d2rFMw1K3Jrc8x79RlFCOA6U-ldmska9gO0KUqjOXB5QH_QgDr0hajQfAa2B4DaGQwgNzGU6M1lM2Qp3_Esrz_bYBov1S9flQfQ2e0G_fpLWoTnl3ZpKO-zw9S9a25wIvBmiGFkdPMrN3wC3u_VHWcNsi5KW3c80YF0yFkWrroANRXaBV9n1w4EMl7x5BzHQxW3wXuVYmr1k11vXSN_btQG_s5qKtqr--_xhBKRLmcBDgWkgTxrJ7gtkj9N8rjnzcLss5mLgczPJTG1OrbmBnlMtIxiuT0h1QrpTMNE6rnQmzqbQQ.jpg",
+    "https://cdn4.telesco.pe/file/V7ce_ztHhyXPEQ2LGrgSbgpiaBM_RNv0umCVJln9su-CJ-GJvXmKgKH1VQsUm2QsxdQ6iNPXp6U6ushLsi-OdQpFz08R8EdMFyj-nSDuW8vMhojSrA-wYyxk-uhJtOo8Etp4tDUi2CKrlwvZ9WpYKXuWlWQjcYB6HVm1_r_9_FXY5s2nkhyUZ-TdfQByS8EyhHeF1un-iuxrwM3Clc92j-qYfjb-5G6cLaJED95WUNTLBA_6d8tQl3WS-5qRti6hunByf-cx64YB8zCeTCFB66U59QMqKTkA__C0N8Qk_RnB6TrRK9S-7XQPwryJCzBuBEnDu68CDb1m1uvZGIRBug.jpg",
     "https://cdn4.telesco.pe/file/hbpX83x5d4QMudCC3QJ4D94TfA-QRo__bQ8Bd2-BnuCAQm7jXnx6P2Q2zw0WN8DeianMS1LGAeRotbTG6oSZH6ecRdM-pjOehbJixPV4frG_2kt5cJLEmPJXze3XRd8wQPw1qYBXEGirIPc1vyyq3anceLr4KMI4ZVy3VWbaDqO0uweRbVyjFDZryt_IeBacWsmV6BgAq4iaGQZ9bWU84k-n1ESy1e70bw4a0aCJBOsWYcpMQPJ6-yj3IWdwZHyvIGn5AXy3eyWgEt7c-6gctV-UR66eQtm_Q1qSArHtYiNmHTBvUnBrgAaOs4kYuLJeP3EPvOhDG9cRcfQWF9qZYQ.jpg"
    ],
    "date": "2026-12-01T12:29:38+00:00",
@@ -11991,7 +12061,7 @@
    "price": 6200,
    "images": [
     "https://cdn4.telesco.pe/file/ZKUgfGQyb8JpzuGWwsbqTUaeM40lVHDyfknxW0Ti9xnKWJN71jDM3I3o0u0La4-U637xJbhKxne8SECtgZhp-OiQCmFpYxiyBbZWDCQjgoxNknjjQx89k3aH3Xwe9aiYixv1NG1hR9vISC4FBtQRaDz1kM-w4XaBaxQif_WhP4JtD0Ru3mxbxNroUe7exoeQbXrI2OQUdRY5ZLhQY3y7kMSJ2iNwDOg9AMZC41GpU7_uoSyLCe7B-VW5e_s31aCTbSQ82HYymrQNvVGq2l8_SUyjapOsJFw8ThNUkOhvBlVnwOXynkYWa4KQ6bXYqBf37sOLnc37UocC_jDpmn-JTw.jpg",
-    "https://cdn4.telesco.pe/file/K5imWPcGasr1PQJ2TUQPsvhm0aacGrYJiJVJpKwPKHPSYZEmBx_JG29kvVHQkiZqBNBHRcOzut-nw5U-TjwiSWlcEtutE1swnXhSNPe9huXp6QlcXS4hOf_my2cyjBWvj7WQOjOORUGamtKIpjPEtwYq6fmqxfUjojb7ebII2Ij0u1JnHs0RWJjPeZI7Ew1TSap25EQyW1ac224xBAHequTuvJT86jKbY9b8e4TJs8Ukw4zcgdk4cYNSW4Z2Ak524iOFwgwSLjieJA3tTzDazfpPeeaMqDXOOY85oQLY-9pGuUZiSOQ5PLM3N60AlitHeXY5jAFaxKYwiYTVMRzeLw.jpg"
+    "https://cdn4.telesco.pe/file/brxNxw6k_c75hNMDF_V0AmTcWH37p3n2-zz8jonvS3LIImQl96Mrt76t6UO9EO6khK0TPU3Y_EY8bwqj1Gp5TuWZkfm7orW6tuvWO-yOtn3eIM03faGBvSb_OOgGfy4zu0d33oDpsw4d4MjNzcjrlLhYxqiufZtyFB0EF-dT3d65ROuw5fL0ACOXt0lNFe_4JKaJhg2MlL3PFcryBoMwmBjXO_wyI60Q_eNGcpkHlT0TND9L6mzuT3o9DRV2ysqEv4NMSf4Ra10hbUV0sts-pA6VxO7kp9tuhMCtXJMLttPRzc0_Vju82ARwA8fi5tWQK2GpuViO_ZyyZasuy8_wvQ.jpg"
    ],
    "date": "2026-12-01T10:14:39+00:00",
    "url": "https://t.me/morozylni_kamery/6636",
@@ -12521,7 +12591,7 @@
    "price": 5600,
    "images": [
     "https://cdn4.telesco.pe/file/IZnaiIQ-8FekBBHhcBeIg6AC0bfVaX2cSgCBtlH50Asc8srICK_IA-GF_8sAf64Uk8kpUhWrV9l1jkPKfku8qTmvDxrQeeJDJlK0_ii3_f63JGmjhJsUI7vd3qoF0dvC1Dcnl5HwGUEJj8bc5312W3uVgEMTNQCjgh5qwBi9quc7NRh5VrtI8mzqtiqfAKS686-ybtlUpSxhgZyzPYG1Ij2adcKBUXQpkTZ6bneo3s6M6-BxhhqemHdx2cXD2RLEBg2G3EvdzPaS2owxMeDO5-hOSOlJMdcPoBFc4D1knnPsIrFkKA0ukdWy_zTob0IGqmAHPgimI3xWWwr74Dhmiw.jpg",
-    "https://cdn4.telesco.pe/file/WCqct_p7irG9W_jchRj98Yg-kvqFfcFQXO4f2e3hH3VtxoMRbU9mVEEYM0wkM4zSSmD5JGMtbSQt01NQkPz17Y2ypH5MdbN0KYVdOCkw-y3rljbU8udBDqgTqy_AAIuC4ywd5b3eYrYdAxZOdBikZ6Syk6-hZ5RUmCa8_jYUH1sBKWOyzEBjB_SIKMLNvf-5DJJr_BBiaBus4A8elbD-5aTuHFR5f6gxEQYAcFsiEZG8T712G0JCht06a7s8Az9eWvDYQHIpcSNvg7rxjyeHIZYrSKEAPR8ti6GfRm0UsnP6yfylyH6JKVvmCQf0YhsOF_GyPukL5eWnjFtM9B1zYw.jpg"
+    "https://cdn4.telesco.pe/file/PpG1wbDPzS9wL3sWwfbzi4olqPBcqNuA9rJ9-AEKwuFZqewVBNgpevt5DfeA5jetlrTPP6310jvaO8FtRTh9YON7KjqJcWGKCFwqtZqK-e-5iL1OBYixwPzf7RLvUSo4BFFtd9VMKTowo86nDT755bBs-6IMMoo1sTtINnbtS4byvBEIplLymrT7jNWhhpfuTBTmnXlc6sZm-HT7eyvdlF8JkzksStaKNNAtSkuNdZieKWnTR6HPWYJj-_L8pb39sYQIP1BJ2rAChEsSOwvWrETjLZi3qK0uWZ9LQuoGbRIMJ550_5-y_iUZ3IDhnfeyl1vrGSEjbqMySPZvCOt4IA.jpg"
    ],
    "date": "2026-11-30T08:43:09+00:00",
    "url": "https://t.me/superznygky/5788",
@@ -13182,8 +13252,8 @@
    "text": "ID108137\nЦіна 14 999 грн \n🔥Нова ціна 9999 грн🔥\n❗️ЗНИЖКА 20%❗️\nCandy \n8 кг завантаження \n1200 обертів \nВисота 85 см \nШирина 60 см \nГлибина 55 см \nГарантія 3 місяці \nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/h9M1uLaMceSPxbSS2b0BbZlqpVIcdxujoV2rozcLZ2blBYi5ygwTLdPJTlmyalpC13auiSH-Ys2lFHiwXlyb2w-MQfIR9ulXSx9FwXM11rbjL5CrxMGDMOOL7EJWjnHT71Zvt_RH6sdMZhKlt8cjko6x8pMR62qYURg56APorpoThPxEEgK1rxjV9qoBv62hYTRbP4sSsk5bJLcjfzpipHPvN95GYMb3bRUQ9hqOlrptV8cTT7UQJcdTOALVF3pzMVjObJ2_BtaTTfwuBpatkYQpH_bu154XjphtpDm8ppLmJ299QQsMMBSX-pHg23086K3v0-Z--n8vqCGFebKQvA.jpg",
-    "https://cdn4.telesco.pe/file/Aivw4P0wuQz2WrxgOHzHwNjfoVaTSZgEPlaYyaG5BwzF5UeLhPHoyWfY3K9DCIbaZSaNy1fTiomuLEdlK3hnLRjUMgi3-TDFhw4QOtlYDaEQwjCd8ky7l0pps5ZPEkXYqNN06SF-a25PMBQ1EK3Pgmz2nvLknFLkIo3QW--E_4odHdKoptyvydKRjqF3L17STo4OqHjWJYJdTIBq16PQzyuQNrvewp_r7a7YROVaykViCqeGhiXqQahddBumhu3mIuuzIOSyTZ_2ePHNcwB0PjFFs-oJJXUNOxgpVF0PF5xuAhR5uijWCg5m6nl5bTFgviaWR4ZWe_1GFiSpjFHOZw.jpg"
+    "https://cdn4.telesco.pe/file/hQhrueJwIowKb2JpmqWK4hAA6hilurZDM3KWTygU9Z4nmY0WSi1MfbAp9Uok0wgNY-9BkotVjRwdM1kuGp-jxGx9Xfl5wGrClvTSmOrJuJ55PHUkYxeE51xXFr7c04gqDL7iz3y0nCa9XuVW5BaAujEWs5HAr9EWpyXaGEsNiJ-nxErDdxzH0FzClwo-HS1rF7OpGgZQoqpyOt2kt5SnQ1PsTDhCwlp6WZWcLL7VKoUfihNBD9DB0vOCSlfyEE_dYD2ABaTOgfvhwjmfXNYPlPr-oywmEIG9gStZsr6JVOy4dgsVt9Md4l_KhQcfdiN57en6r0W4K4pHLBBd-d3XSA.jpg",
+    "https://cdn4.telesco.pe/file/sjLUFlTn59qRKZUOGbWcxIgpJ-hCybYcau73B_WdI4VquhhIH6iIM_NmbzSeo8wEpw7mgvTuwEWre9Y_g5vtbB5hW-c2tOMSrJfSm9v1lQjVw6OIwe80nSA0jdrY3yglWYerjn3mEYDxmwxqsvCgpzS8tk2BZEgPcHZWF_kLggAdULOR-5ZdDwfIIRkfEUgvSA4UTUgwbsk9fcL02Vc22rdfQC6YlRfHlCwQHc77kS_bHjbio9WZR1po_uTRSl8hTY53uPBgM_1A8P0Jvg4MHp22tqy08R13Beadz-guRmKd-5LM9vjKLM27Kq5I5N3L5KOHEx77Yc0pZT-3A9-Q5Q.jpg"
    ],
    "date": "2026-11-28T14:39:45+00:00",
    "url": "https://t.me/superznygky/5778",
@@ -13305,8 +13375,8 @@
    "text": "Id110423\nЦіна 5499 грн\nCandy\nCDCP 8\nДо 6 комплектів \nВисота 59 см\nШирина 55 см\nГлибина 52 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 5499,
    "images": [
-    "https://cdn4.telesco.pe/file/W04K92l9eFBUikyLf2Zz3r8I6aRytkhGiybdr0fYpdLMGc_F6ntM04XEYrwIiFAhQd1iGvB2FbkEyStisvI6ULP-1FuNCzUALtqg0WC_b9LcWK5Zg4AsZrBRTzByMF4lOxe6wk_w0z0FFYCyb0JeFpRxNh4MGrV3yO6EGXmgGk_dB4X9UBDu3QknvKOJh8x5AoQkMWOwEK05Lo_2ydS6XdPRJ1RdQSIUyOPEowXxzhdZEehQI6HT__dZEyez3u4b0oVm1_GN6xm4y3A20uHITKURDmsa79BMiFarMYqUJ9JUrb_LDSBfPGD9WzLeq2RnGlC8ie00qPBlQnmzc6cZmQ.jpg",
-    "https://cdn4.telesco.pe/file/TgSU20szVpthpFc1fp3Tt--8qZjndNBK9Olu2jN6ObqluzRCHO3kw_9l-60YhsYVbZRL3Y08jWyI3McuLcliSopcGW0-nv8SQ58kQL9SEFF7a76-Vxv4ticOJopWnxYmdRLEbW8VyQRakhHv1D51gSOCq5XB27WzPMygxmnaSVTi00-cVjR5u7ZlB6LIdwlusNENtkgSjQQc5jZaZg89AuH6yMaZ30THVNZfZt8x9avZqLxcI_wqS6ApkIZef_RJwGrlKPicp45ul1WD8tI4myI3itoK-ymf2VowXRdHH_NUai30Mm4wV61lf-ecwUTGXX6zs2Qs3bWYERa6j9xXcg.jpg"
+    "https://cdn4.telesco.pe/file/HTWaTZuH8ZMvKN92y8bB75B60BBStw6wiNelmt_ODjYCLwvP47_BcY-qfGzq_SUMM90Uh8_B93NpHoYB6F8vhWbm979hzpgt2F86xQSRSLhznMjsmTM6rlHL4Mc5WJIc8gXgB2-e1-9QHe-TKBFQVvhYeIjmyqfIHBrcj-PFS1xt88pOHanTW1UUMficeuIpqO3_QGQNoXtpuYSno0VDX9IkBei-pJ9-sHxbKJvVQCqScYbHcGnQ55t3BkTrkYCEPa6ELGx0_eONXTBOUQehmVRD7M7N-sSKGQIar0rScmCPd9AcPzzVCmPNfJurKiaMg8mbwtRpw_RaO2QgRh75TQ.jpg",
+    "https://cdn4.telesco.pe/file/goiXQnLYj1xeIPp5DlpZIttj9HwbkIQBRIH-g99DnWjQmRSeEulgfGvKzsySzfI7RJVQ-6IYwZyi1iQ6Nnk9SQT0X1mMxAmmqSDqLyj0d-oEbm2zI6mUdGI6XIjZY8a6UFYJGwDDuAPK5yyQLD_ugCVDsvAJ4q2Ir_0xJkEAb-kuhVYIHdLkvVeXRxTI5orqLryMSzvGfVNG39DemcpUHuSxSq62_CWlIQ-fRaL40K80KHyvOYVJiUABeoziUGrhsUvjEGECfq_YT3Eb6AcOErShkoyIRtaJ0cPp_pIVIWDqz6Vikc2v6C5sx1SdJ-_oemmOhskkiZ7h4TGllYbacA.jpg"
    ],
    "date": "2026-11-28T10:21:00+00:00",
    "url": "https://t.me/posudomyini_mashyny/4339",
@@ -13388,7 +13458,7 @@
    "text": "ID111132\nЦіна 8800 грн\nTeka DW8 41FI\nДо 12 комплектів \nВисота 83 см\nШирина 45 см\nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8800,
    "images": [
-    "https://cdn4.telesco.pe/file/PKZsVshf7HenGID9ae7hPhWDwgIO4iX1ekfiAa73szO9pQLSB5DKXkzB4GFqle18l0v8iPFLzVtQhFmJ2HLykKICTWDECelP-Lq8diSSV3xLYX3CNYERTpo6jpHmmTd2b7xLJDvWAs8EGTDksjGEfqnfhhK_iB_TcCPWEIAhHo8Ekw_p5Cb3MfMx7GNpokqdPad6jQBd-dMHsZgJ4Jc2FZS4KtSxQnyxyxauw6WAmJnAb6YWuSkug0GGJHOcW_PAx8ukxE8zTwLiV274oJRW65ixKk20Zjsogg2XkQJ4frsNnm-u1kWs3cykuOHyz6Obi7S1a0dYddBt-BsY08DJmg.jpg",
+    "https://cdn4.telesco.pe/file/lGN6H1ptaVIp8fphqRLA3LemXiuo4pPrj0n88PLwIp3iVkrg0fUjX6jNUa65qKFQXboydWO6_MfG32umTf9AsCbgwt9wom2ebwMK8P-mvjXnW3XJX7wSvuavQVZyA4qjRm3xUynjTxBYV-oTcQhNPBdC3-2UkoULWzKpV5yykXlLs4PokxYNllLzS8XRo60gvYy5dYauXdqAMgq-RH9QMk0XgwL-LCr0esF2rtNVskUAtDiES34RBiUU6-dYLvy-NSvS677DNsTfvmTqgdJaFoU2u_NJiLzAuxNJj5lw4Q8gagTmc0teiR9OJbaBclCvhSKxUwQm64mk7U2EWFonzw.jpg",
     "https://cdn4.telesco.pe/file/gbk_NSYs1A6S3qpeT7A5OGMfEdCR_i_Rq_zKvXPRf6OrD8oQcifYeVsTjSGXYiNjh5YvB6PZ6uoCzYb5Qf_q0au-G2406KmvFNMvnPd9aTtj6FQx7kXwQHo5AZgsMj96h4v-E6TSemMplhbxllHtbRbTQroqAuanhytYN_AYeL5ZndIX9CTdW94Foy4dOlGXCanqCvpPzH1bzEmuUDW_jBVBZKV7HfWfibLqpD2q6rFAcrRAms2NIPmxI6urT2-Yv7HZoANqZMNxFlI5vTq0Pldb7UnRYgmbtJcIgZpfzkw8rFQr2grWQnV4NyHPft16944nXSWMYf7XF8X_DvG85w.jpg"
    ],
    "date": "2026-11-27T14:26:42+00:00",
@@ -13539,9 +13609,9 @@
    "text": "ID105353\nЦіна 16499 грн\nБігова доріжка Energy Fit EF-K577\nТип доріжки електричний\nМаксимальна вага користувача 120 кг \nМаксимальна швидкість 14 км/год \nРегулювання кута відсутнє  \nРозміри бігового полотна 121х42 см\n14 днів гарантія\nВул. Вадима Гетьмана, 1",
    "price": 16499,
    "images": [
-    "https://cdn4.telesco.pe/file/jPq0JEp30p2_eFyP5pRtOa92XELh1ZecqGrlqIVj0pKsylqNdct1tNphSwws6I4_otFyvjo9hQyASnEaKVxhMLqwni33aAP4GLkbMAmNAFWqCnLYEMFh34hzfVjEaz2tiu9eInK1r61PEvjLMAZ5L98pVQB6qQTamL2maUd57JOFjr5wNHz5oaUR1Qe2hC_5PbD7i2IgfFC3uPd5STQ6iURQcC6GS9d-cXPo8oKDFuhT25bdzQcr76tZEKINGdXqltOUwunB2_wZtAAoxTfK8-vwO761mSEiA9ZJE4ijAYvQcE90bVWVqxR4h6rKvqW2j2yz758SRNWpONHHpU1JoA.jpg",
+    "https://cdn4.telesco.pe/file/Ug-HJpyYc7_k82ariFaSj6XRjDLCiBFXnPONxHy92q1KhOPY11oVqIODbmawxjGBT0onYeolCyoEJSKh12JkYeHdAanwHIGeyBmKQVqSVNlgJaS2aj_ABOj6lfjLzf0YsoCv0_y0gScdRYU6UW1S43U9cSBgSzckj52jeNaZs0sXb85VUEMNxdznaOQoDVUMehZ6jxCupXLMZkguFKRglxeV8clGI1y2H3-P-67NOBZUFA5GQ4JNhzxFrkRiMhNstViwy5oyVRb_pMqz-044xYh8NA7SRkX55AqRL78MDi3Fj494ojy_SQBMaO8RAauOxfJGA7Hf5QnTXgGpPbEW1Q.jpg",
     "https://cdn4.telesco.pe/file/jh5w3IcY3jDC2eCmA5rArtoYaqYA9Ut99M1JKLxWvBjcr3A_KWsgnBfKuvK5u7uRsl9_sHbTYfAZGSTdqeufs9VSHxfDK9MGTSEl0GgVQ1UINtQTyn2Bh8qfmb8bogE2tPJAyCWAh6uGiCqzpOGmcXO0L4i4VFMHze_dcAkVGYOmJuPt5fw4unkZCDkMkuv0sT8Fcu9bHBRzO8Sc0MfATahVfx4cVICxVwb7tY7jNXsCn_ctD-Qm-rZcpHoz3An2mmzjQ1KF2v1yujVWrDuuzgd00-aySe-0wCHTxhUOFxrWvvI0faeMLsvcx5RKbYP95duqat0Be2VgJUa3ILRirg.jpg",
-    "https://cdn4.telesco.pe/file/rYrLhgPnYe73XT3Vu0Yd8Qo40mxD5-VqruOMm8TEzaaICEBArXMw2laa_Zr9eOfkP3D-Zt9F3c01ORHlcPCWvtAwD0vqjkrDdOouicRI-rPPVfQXQpuL6lV-WWsbK6v6LkQdZUba4dxJcRaWABL-FU8qSba1bSk5dX_d1cJw6g-7mu7rEaI7qIHnO0UoZ4_iGo-daUBH0lV4bFGAKPDlfkbHGxp3-CZhkfz3b7JD-ZFeq35WLD-8kgUoahpYyyBR80hMpUFnC274ej9HVXq3wJhx1pJH6PPxINd1KCJMxjo7eWi0D67WgR7Y3hp49F3lZ7OSteQeKdCuh8UM0uorPw.jpg"
+    "https://cdn4.telesco.pe/file/Xxq0KcaZfeSlrt2iQMU43bvD52iMq2mBwKKUkXcOanNzgYxRkZIFRKWIM3yn89-WPpdHoPTBsjRqrlFV0tGSlV5YOQSj1A4PKBltWjtEzhCEtc6B9ZEjlyMWggCMqEO65zZ72VwSd3SCGFFB2SHQF0pNZuKDkT5Zbxkup6GCEHXa-2mcpk8JfCYvgHiKoPWcSNJWBR06d0qSAhR50cIXD42UklW1v3g9mVNBUOLxIUXSpU37KjPoLGBYJcH-byEM2m4Pe8oM2crNu7-FuDDsoud9ecg9dk8sgp9W7Cp_xcQkkL0fp9rZVb8mCt81MejfWc7ZHnwNCudw2EBNOLLVtg.jpg"
    ],
    "date": "2026-11-27T08:40:36+00:00",
    "url": "https://t.me/bigovi_dorizhky/1428",
@@ -14059,7 +14129,7 @@
    "text": "ID104677\nЦіна 9999 грн\n🔥Нова ціна 6999 грн🔥\n❗Знижка 30%❗\nIndesit  LI8 S1 W\nКрапельна система охолодження\nВисота 188 см\nШирина 60 см\nГлибина 65 cм\nГарантія 3 місяцi\nВул. Вадима Гетьмана, 1",
    "price": 6999,
    "images": [
-    "https://cdn4.telesco.pe/file/epUe4spq90VwsukdbzpCiaO57N6nVR5yblCK9Vo4RKZfK9Fe30_pqTSKoASEvdrK_OqEgYHPYTPO2LpAnVSmOrxK8Cz3Xjfk_5FNOnqaobaiOv63WOsQTWFe90xz8kqbguRvaoGChwXSG3p0IeUhldTaKK6JAj1zQje1chJqbVWpmet4zs7o3AJ1ljYxOXcbr8mcyvjG5GtMIFeH-P-Z8vqfiXFJDfQol6EHnwf51FH_ppCAaGn0xZn_g-tbwZjBRyNdd5XbLvPzqW_8wWRAvxhyBMrz0oQYRt1qd0FWoJ3gBHCFBhFYJ1QSKgCbqSOMqoXpe1Mvq8RKZCBTmuhdjQ.jpg",
+    "https://cdn4.telesco.pe/file/rXiFjQFEX0ladrg-0t6ytyLLujGlivfE9JBU9i9f-kJj1I8CWMv0MOVPE5JMLIyT4ViF3bVl0AVReC2Q8ME4L8cAsk7XxmM6RjrUClZUGasKL8Cw1hw6t6ldyBpuLVCorJk0pUZ8L1lVPZZLpOmFvh9WPGAQc2ZW85B7Iiw8T4We_B39_uwsKcZAsecVM1rfPL1PxOWRE-JrFH1Fdg21SH5GLMRalqYrqGqGkjFbVe88gni54Bay20zK8kshx5zlRvvQdtB0xvuHNaqBVYMxi9pcJ72HI6V4NN1KZFU12cLDyBKHzvXvq9q-Wm89DyMyZalB9uRF06zOIQ2kthnbsg.jpg",
     "https://cdn4.telesco.pe/file/NAiNz7Qps95xHGWSM4deFAoWrDARewmRxSpjHFTqj9Xi_TuzMdymwuM7OLsYD4RXP7Um05hQsvszIbCTxTrD_PWm_4zW-EBHHFSX1JcfJ5XjaAOctHHoJbDlBAXOMKqcVQNFY7LmQQpD629FEGCtwx1dUhYhdeGsvZqSFk9VsPgwYqo5DzPbG9RIPq5IzZUUJGyiXPgcg597ZTFnnZX1rum06_IKVY86kCLrUnFs6CJcBvI8OFJUHmFkVzLrJ_G9m6jHMLQwy1_i7Fyg0SlvUgtZ1EkEp4xvkvK9nB-11jXdJFIX4KhOYx5VES_-G1hj_-Jh7QocchS2ZZUzp4RtJw.jpg"
    ],
    "date": "2026-11-25T19:57:02+00:00",
@@ -14149,7 +14219,7 @@
    "price": 6200,
    "images": [
     "https://cdn4.telesco.pe/file/gbMjY0zCKGsi_pNsGOrmlpG5qIS21DE_FX-g9q7qERy90zfrss7fVWzBq4EB-J390HJQEGAHW4MabA4-SLpaIfp_P-wSFjvvYRV7GQsP2HlEvT0v5y5Dzyia8pNDtfdfNLzK3GLJElR1hxFgkKB6iUiibPdI9X-28RbEu09hBxFOQr-ESS584Z3EroETb5I5vxMvJqJ75fExOmHUr6ms19YfLnR2ecYtHsaz5k6ZS4JeuJGnpaZWAeqwX7cUEjKYRGmotjndXmQpvLo39KZM5wFfxhhGdrfrEyAXGuWIEuxttILe-HJHmQhxYR4YNxFS7TyTpEaBR-PmnTCJn67XNg.jpg",
-    "https://cdn4.telesco.pe/file/BR2BCKK9WA0Fk-sdDJTA26ndgTlsf3oEpV36BDwDTvZHgAk8FU9l4WLht56UrR7qGCn8tQHjEIq8LJosF2McgpF0c1hr7fc6HpPLES2oXBiLIh6uWKB-fV_zcez9GBHaAwhBN0xLuNLd47PA1RJaHuh5qmqh4byf4V3YGrxaRZ3Sd5OwzDSjPNKUl3w99kcme01mNRixTpNZJ8zwUnzEp8dKSzrkKwVwNOvsJLfcgwwRPyKDjWwPsyqMiauAkMdth2vzemb69zZSODy1_qwj2UUhrSXx4rfXya4cq_E09bwoq0HMdKfMfUWo3CdW0MVRdAtdLmEDAzHF_E-qit_xmg.jpg"
+    "https://cdn4.telesco.pe/file/qVnlYn5wAEtHECml0e6hd2wuMF9ytWUczN_3npsRjgnuLdjHE4vpscmI5YNQCS2XSmkFmtIQ5XOcCDj_sqoGXlxV0mEHSv5PTcPjHkMr0ESbBpfQhEf86M4bP9yERHN_JR0Gp4OmWbyumZTdFVmEzwtqCHGQfNEoIVNY5TQ1U__TwlxDp9Xa5PF_4lZpIwsTW8BwelURBg1PUI3sPSX3ThqaiOEiPaTPO-VodahR-CGABTpvkOxzHrlwlpkI0vo1ZjA_NH2Xege4JTjEhxU_SiOxpvJje3wECjPwRGLs4TUncWXG6FxUnzBaOmeYFacmORlbXkxyoQqNPBkfaLjsgA.jpg"
    ],
    "date": "2026-11-25T19:44:54+00:00",
    "url": "https://t.me/superznygky/5768",
@@ -14268,7 +14338,7 @@
    "price": 7999,
    "images": [
     "https://cdn4.telesco.pe/file/YVevkfM4sgEoSp37nF9DBKC79VeKWps1mYaHd-0qB_mT9xHoDFS8CdgWpZIxwhNp1n4xZDwJAfPmv36rmQRcdRcFzx3fJ6Fia-Td0YHmw8PYSnRm4GRPYRNcVd-MTMd_QdY73mIAfl0lwOC4fkBJgpRswx07WbmK7GpCNEMyhk0cXB-V3pscM5ZHwZv6UOMc6MW93HZJ3Ujj8KeCDGGJFzM7mvLYrFGVBOvaS9XXAwq27aKEMd0T481bzxQIlA3c6wu8b6_QFg4wWtftfGRhGkaPJO1ppd_6GaksBu3ox_zzl1M56QYc54IJfmA6UO7jATJ_o6BtRy-m_phrCJ4zzw.jpg",
-    "https://cdn4.telesco.pe/file/RrQolxSuRD_EiLU13tgzs-TqQ2nFGbE2MYMC3uFspY_Kej-Sthgr6UZEn6FRsbYMKJGjwcM7F87_plIaNfTRbYMeaR87DhupNA08bBCQor28pjXEAMUEfOi2NtgBhpEzioB0iQ9rBLmyIr7QZ2Dttco2NOGgOLD4cm5DYRsKeBBA0VOxo9tv5QcZpriDPDYj89-QRBqXL0QM9Kj25RauBwW8VCT2wwWeqR3DCqHq7l1fe4BOlPoTVwjSU4U96wCV549tL6awn_lzzjQb2kVXEHWXRuDeIAoeRjCyILfWXdWmH3EYF7lPPIM0KZeSklfZtSGBUiWzh5oJ8JldN8BzhQ.jpg"
+    "https://cdn4.telesco.pe/file/V1MztwuvdLmF7vns0Nc-RBrSQDJMGVSGOO9RArQBgIgZoUHUPEzbfeJK2QmyfapNNOhUMj6auNAVD3I2L0wm2jJ0_DpsOHlYBZtvDr3TOFzRJIZSIwthCMeEMej79HSGZOh4P9t7OEPDYJ_qzzF6RbiJoH5ULQiXs214BA1CAV6nSPwgF01-h5UeEz5zx-QvQ2Pc1KJpkJt7gHYNhhODk0oG_tvgJ-Vnm-ZPeVKoB7qg6dLmQo0vlhowhbBQFjexbDnEyOzMBCIut5m1m9ctNx2lLDNehoV-Ij3ZAFpGhCpBp4hgEfAIvh3nrqxDbOi1nIydOcQ1x6n10TyLxTcZGA.jpg"
    ],
    "date": "2026-11-25T19:39:48+00:00",
    "url": "https://t.me/superznygky/5764",
@@ -14295,7 +14365,7 @@
    "text": "Id105223\nЦіна 12999 грн\n🔥Нова ціна 9400 грн🔥\n❗Знижка 28%❗\nVestfrost \nNoFrost система охолодження \nВисота 200 см \nШирина 60 см \nГлибина 65 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 9400,
    "images": [
-    "https://cdn4.telesco.pe/file/YPhSTBX06SSNoBRj9PWHVwlSpA6G54RhaiP4B5nuZmsslBn6CUL00EMSlB2hsLdpGb7Z7zCC1VLt3TJQRee6jZlHZZE0S5V_Ze1UGgmGHwqO3UFDsa9GI756GCa6IRh86Li-ZeRy8IxfNHihgZGvCl0llcbl7ZebpbrMKw8VLzelXTj8b8IwtogDokKr4aiyJS9iIVPGponqVOEW2-24ppONXwe2-PZhEB2xHLhLh2KDzqxcxiWFCRyEr-Vpi1hWikjpJf2ehRwc38O7FyQ80k_cPZrYhWshwREYxzyNxm3YBtMjcxuu7OTH8sz-x0zFhzawCX80VQ4qexW_tuR_bg.jpg",
+    "https://cdn4.telesco.pe/file/TUZeLLXDWUBq3nuWk7nTiOfnFOsQCorRo4q9_iGfmxLqGH9Z-0pyP-8CTQ2ONJaaMZtDswaDAoSLVw2rwKB71fJDUYQ0UDli4ns-DgTbnz1XI-uA2Y9OGs0JlmWUUo0OhEDYcNI3dRDHTp_dsjWtTz0L0DGRNHdDXSruM1Bwf3Wc74s8H6yfbceYp3EYuAF22r_Y2DraEn-2YB--UJUfmdT9v3JPm3xAlw7YTFcbwct3XRIS5rGSH75wzs54clXgRSOpAhXeOWQUo129pknuNLFG1H2N8WKw2Gw5v7BVZ2fzUteHyuvfLvI8ieFDDrcoLmpVjx9Wew8gq1GBXXQQGA.jpg",
     "https://cdn4.telesco.pe/file/P3fHiQ2DnnA57z1um5NwFIvVHiZWEqiDfvj84HrP5UjTep7-Um74hhoKFUwMlCKqh7JMwHSMuXwvYLaOnT33LaVZ-6eqFR3_t_jbOZ8-xIW1IAu53kgo2PIN2WYKcbB2v59hWhImsg1_PC3t9csXyc2wyLuQf42Gub6YGz-9zc1jc8fYfpdS9zcjYC5f0jkniuz2kqN1DIGLcAb85MJMLZy2CR-yQ4z7jhLUP2LVCOrHki3c9iLZpG7jW30LzX9dM9e1saEvyLa88E1IAyapNXXi_DHHQRx_dpy0y7yWzxDGbkID1k2waMHZJYth9bmdy-BcXFL8R3_Ew6rJyxHUsA.jpg"
    ],
    "date": "2026-11-25T19:37:40+00:00",
@@ -14353,7 +14423,7 @@
    "text": "ID105145\nЦіна 8800 грн\n🔥Нова ціна 6999 грн🔥\n❗Знижка 20%❗\nWhirlpool W5911E \nNoFrost система охолодження\nВисота 204см\nШирина 60 см\nГлибина 65 cм\nГарантія 3 місяцi\nВул. Вадима Гетьмана, 1",
    "price": 6999,
    "images": [
-    "https://cdn4.telesco.pe/file/fqVSW34rgoQOzp8N8g3d2rF_rHQZMsdtLYHRcwjEruQ7lADodiwG9o-A0Zuc8mD6Q8v8NYIZRzK2BeFtuL5BljOM6hwHC-qr7s7gwiE4Co3MJF8pzj8Zda_EnNE8Fmuoxr07JJCRBbAwPbtYIN5WVYs6uqX-eUZ2NvgqcnqCI9QFVHTIHj0gE1T3pMKBvSgE1ePuJMOpKCynBbMbZKWT3ApPo7soBgthZ0YYesdpGfW4eJK3_a6T641yXHsAfArSAemccq0UhTMyazDGszLiGgiBIrpWD6G1EtYZJ8vcQyl70L83PgzQb3wAjG6rZqlEISTjssnC3e_t343esARB1g.jpg",
+    "https://cdn4.telesco.pe/file/thOg4u5wkbncl4QuuHIRhfblpUmMwx6M-Skeu4gZtvNEUdj_CVpws98jRp4JnD3smCmssDGIO7EvMXpGWfN6G-S4pwk4DzvJ9IbFpWHWAQP909L-53gJ7UyXQN5h43A57YnWC6QjS1NMjg25nYI7ZBncErGKg1xgZGMnwJ_dABa575t2ZzlgCRjnCBj9uH__ZN7kmknQzLqSNcPP2PtvJkAio0ovc65eiGpS-2GiMsajMiOlkuqqSNy3ZKnqzTMvXvrdZrGEEE3ckvCFcOzZp1NtAH1dl_7a8s9bxUUNwM5M6-Xhos2qtCMezP2TGuIVVm9LJPVYWC-J0xvHKvX3Rg.jpg",
     "https://cdn4.telesco.pe/file/s0-JecHR9T7t52wBjAGHVDJVqKMNH6ka-YEzfRlhPSmmNrF5ffQr_ExPwBGLldcck0Knw2MNlrnkSRmt7GeDRFXEnYwigRH4zASXwkLEmllRkDutqhXO1vuo11ZCiCULmlCedeqHsq3KteSp6m6D9GamxdNwgFpHF2aGLscJvljPVn0InO03oKG_qATVJO0kchx4wSywBv0S_fmdLPe2agGNSFNLmX80520bzl2fe_UGbhy-3wxKa0jbtVgeFMB6uHCxtIEfw62Y5vrGhF-ALLrdV3GHXglnrIqFVMcOn7Lr0Z6THF0JO5yjfUou28MdqiP0tV_VwVp9IiNQGp0a7w.jpg"
    ],
    "date": "2026-11-25T19:35:51+00:00",
@@ -14432,8 +14502,8 @@
    "text": "ID107367\nЦіна 9999 грн \n🔥Нова ціна 7999 грн🔥\n❗Знижка 20%❗\nSnaige \nLST EN 62552\nКрапельна  система охолодження\nВисота 182 см\nШирина 60 см\nГлибина 65 cм\nГарантія 3 місяцi\nВул. Вадима цеіГетьмана, 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/jBQWcvwrZvNZGe0tc6AxiQi8BlHOIRcl8dn4CQ9m_stLALRHSG_iIc2Zn5UwhOMFpItrxtj9bLMoiluhjSZFnbqgDM_IIoljlBKY8p9xquECoelgA7ugGnrJ_7kj8W0Owz10VPbfT2VIYVtlm2vbGE-edkUZYfoXu7o_4a49kqvjV0O2wIQLrpq8eLft2lasMQOZIo5903Tz2CcvIbsiG1XOUGL7RPLp_dz8SnjfzrO0Co5n0N3RO68pjT6A226mmQEaKje2sKaDCsCUccl2Qwklh-G7JiJa49fvgaIpVyaXZ8Wy0fFn6piNoLICivhlwl-la4r8rKK6lxlvJNs9EA.jpg",
-    "https://cdn4.telesco.pe/file/W3DpxLi_V-UReP-3qCDQqgG8gw5afIiSGQTa33dB2wzskNPfOYdv3UBglWLkplMpK-gC7MA_El-q63AkYIMZ8nN48rl0oZjvW5F5WOfah68l-ROyLcUP8mZheksuCK2CbD0GEdwsZFGVmvFPYajrpxzm8hzhL--P7-kztb5_A2wbGZZLpDX4QJs6R3YwuLFl2_a6XsaCqSNFKIUQlLXBmS5s7bp3p1NfZDFaFqPDfk5M-NoDIDWTgFZs21Z1hvRhonO5zTePhmyTUfToOYnYQpA_Wsfdxv2UPlEvb3ZTS8tBAlwaCpgO97BOtDPQ0F6KY15wtdGMaglp0Lobxg9yMA.jpg"
+    "https://cdn4.telesco.pe/file/slRBkqRnvwFuKMvNLfsaP0mnLYXcla8frZyD7WrSKKn36i4RXx4Cn9Dvdt7QCpC515gD-CVzIPLQsc-ySbRmKTtNmWuzdDWk31ofD94GGmLqfI_eCGuVj54sbbQCWZhbkP8dPb25Qb21yf2aMJ-sxGfa_iEhmOF6BeCQUnD4pbGFAJ1o3MDsoC02dJOMcJWND2HcXqOUza5z-8X7LAnc21k8R13koJAdyHwQz3vYsQKm1FOJiPQfM7DwLcQCQFmUGiKwHjVPPzaHXVepD3HyCZtUW9uNPP_SRdx0qgBBeY2PjsRBBcMoqz1Xghz4X20VvJajLQVGV0UoGFUEoxvwyA.jpg",
+    "https://cdn4.telesco.pe/file/misjXuGCJzXb_qrpzEcTXAfbZGuNpf-aytpBoOVt9mpXyJVjK_3E4-QQutTv229s1nDuKajoPIMxktLjDZbHJNMqzFupCt5ZNuC_zEg8ft0mS5y16a0d0MhjFaCajapmaT-QlrD0AOPF5goLudCWb5YAzLkQxh5cGhfdQWuEkO9hURaAP2KeHJJAbN_rDfXatMp82_yJYdxLzW0dOsc2hiQdxkUcXO2ahTp15QggltI-XnATNRdvWRRO9SQGIFRJywTkN1dSrSi8_EE8ln9pnfUareXZAPY0Ysc_fJAYop-Av--LFCugScsk2Oq9idbV24B9lPkGWLTNtPMbZ5jUoQ.jpg"
    ],
    "date": "2026-11-25T19:30:54+00:00",
    "url": "https://t.me/superznygky/5756",
@@ -14483,8 +14553,8 @@
    "text": "ID105820\nСтара ціна 9999 грн \n🔥Нова ціна 6800 грн🔥\n❗Знижка 32%❗\nHaier AFL631CS\nNoFrost система охолодження \nВисота 187 см  \nШирина 60 см\nГлибина 65 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 6800,
    "images": [
-    "https://cdn4.telesco.pe/file/nT22xDvDOHsFT2h_uADc5gfydOQGdr2CO4PBKh9omNjBJcOuDenJPpUi5AMv3qdicHhX-RenY4RmsQhOmLu5a5fxPWvlTwbTHOIuXNIv3v77pvXDlXS6E5xcME7bwn0ZCG7mAGSFPa6FDuVvjw_Bxhnkw7fM_Jf7Wf2gekbvKMSvg3XbKYYWeOvLcrBNWzv6qkXDsAlGy3CmhTHPZUYnZnNsZa8bruj-xGmQdJDzvdVDGqcJNe1aUzd-dJ-Bygru2v5SRgIRiRtsgmVrckhfbg1SaV4zJc28xfN0lh1g1iPZw-9vzBYDgac3hbEpYbxEPjKbyz40SAM85ruMqen0QA.jpg",
-    "https://cdn4.telesco.pe/file/F8cfFKaUA08aZeCZ_d4HeQMVXeYIbGe7GNJb0fjdJ9WH-xhQncCGsOWC0KDountef_q2slopFBo_lg7QqtfSz7HNdPcJ2670R2ex2yNycjbqoAr7yP2y3JzvZP8Ws97GAT-MPuG-mW815yIfEImLgONdjHEAMJvUdrncUI61RSbPwf3WHoXG2nYYtOzWh2LmThb7qAsgkGUUXO24eTCfs0GJCngPv22SdrRp86dZgGsHN8t5MdO4v204F_g25cwSwh4DqsJtX51i9jvUSto0G6HvABDL8lrE6unsgxrT8R7-iWSHNZ3trROSArMSmeNhDaQei13neK1PtY009tq3Sw.jpg"
+    "https://cdn4.telesco.pe/file/rMp3uVIiCrt17vGu3vh2YEpDEc8sgkRBJCr7AaTtrXG77WwjcwWyurqSOWXQzDLgbWrQqf0QN4K5hT6kI2O0dDOfwCJf4Zo-uV2jmFXIIrJIR-3mmA-GMrvCe0PC7St2UQQJlhA1Nb7eJIEQ8PW9RBz4F_hxVS6x5vdaFn9RHsrp8BVnPO3qPFE8EyIMNa6jb3GqSYi2h1RSwtr9QfnP0Ec-Cek92WUL6VKpiODIV6u9N7GjuhKiNE28OtcKbvCTF5L2j75p7TyO600b-ErWy50RbdpG-8BdDGRadhwk-pFm7euK6a4jD258ES1eFuSOkzPZmOMOiiaHcuQTx0BMzA.jpg",
+    "https://cdn4.telesco.pe/file/FcrT-KaRo-zxldnCEo6q9FzVO72A9f7vSBPhmPZJD7eK_RhBssjmrWniagAWQJzqQheGbCU-jnJXCyv87pDKJJWF7SmDUzp_OXLQkBi1NyN2YVIs1B8zb7ieAyIUT7TChY5qf0rvt8YYouMiBL_v8z7-WFid1qbzdaMavl1ZeEC2y_3H-vzkEOBKdgOFVbBlYVXui_24l8dYJcJTsSNoJzfdh0cnOQoL6uaS7HLG8Rr_Yt6Ot07M5O-b7eeB4pZP9UwDIAwPVeynG1R-bhyZ7UT2EWezm4DAYyfsIIUPiWLIbfPXEVg2H969LHnhYgOo06BeTGlePkd71WBoAFLDdQ.jpg"
    ],
    "date": "2026-11-25T19:29:48+00:00",
    "url": "https://t.me/superznygky/5754",
@@ -14542,7 +14612,7 @@
    "price": 7999,
    "images": [
     "https://cdn4.telesco.pe/file/ZSwEnNm-3b1enTIeTM8voQsqQDuWClKjj4p6gvhri8PmxZTaLdmfvxwOVBjeV8lBlXMhUqcm5LV_c2wFC-tnl6WdQu4l_EVEp0-OGN8AFVCCvUSSl0hpSOCH7JjfyHRewSr-G9LgedabeAY4j3qKNKztwXW5Bjl9ydcgqZtdcR9Q8uKXHxVlyzskTxl8XO_DhTu9pBmUbwIG6F7LF0v26WOwmBb7Plj9dBDTJdz-RCxmReRvm4FNTu5uzdrX-v2zMQ_Dnh8Dho0_zlSDMcKqQ0YXFyDYVjjVo_mbA5JecEqKifCJBsROLiYgxYHNiMyEXiJIb8Cn-ALhSVSypX7iag.jpg",
-    "https://cdn4.telesco.pe/file/nHCDDvUI6o15VKP3Nn-X-pZnFkp8zUOudVyECfzZbHoFOY2uMzIRmu-7hL28ReIyV-vz0R3oawrJe05wIzyo4bKozYiH-HPBTI2ylpP9Ly3pvPErEs8xVg5qLhzGxc3_vs2cxZTGJqm2S2dNs9FwWZlIorCsuSv-h0huAsyd4xhQ88dZxF8FIKZlQZDNxV1R4Gwq-7q0_Jj2RUiO7iLO_Wry3XXlTYJGevh63HTIbK3pptXnCUhDsHKK-EqoKDNF414xfzW3jEFsaH8TZwjjKfqSj8DaOuW1IdSKFyf1f6-W9x1vI53sovYNCRgzDaWFzi9uztAuXhl1ng52JQQIPw.jpg"
+    "https://cdn4.telesco.pe/file/B3bLEX-efBgcdRUoR-du-kDc5PFH46p6EUuJUsGsDGun7bfEMs3dEGodkQF-adYARUJfKdouhBNuBgMU_ggRQr-Isf6YbuDTaks-g7j5e770-M96T0EIPJz_6XPu8C9Yn8hRk4J_KlYc-ZHuKi1n_25_wyR2ee2ukbElcXmorJ6itfImuVNnBFTBY8TvQRH5WDRWdaBjkzrZzh4c_yy-QJfbstngI-warNPlsZTQMkykiLJG2tBKTGKFLOvnuVA-Bz2DeDVVwlruJrBLB7YtytAOweiNGedWIymtumwb7mpmcLi0I8Pi0mMfJl6vukriTj2X6uRMteLaH5X3RynvMA.jpg"
    ],
    "date": "2026-11-25T19:25:19+00:00",
    "url": "https://t.me/superznygky/5750",
@@ -14569,8 +14639,8 @@
    "text": "ID105477\nЦіна 8800 грн\n🔥Нова ціна 6200 грн🔥\n❗Знижка 29%❗\nWhirlpool ARC4178\nКрапельна система охолодження\nNoFrost система заморожування\nВисота 185 см\nШирина 70 см\nГлибина 65 см\nГарантія 3 місяцi\nВул. Вадима Гетьмана,1",
    "price": 6200,
    "images": [
-    "https://cdn4.telesco.pe/file/hvP2IhwCew9aYhL_CwRyT3bRwCXQFFWgfVwGpl_KPSYUC8XUl70_kL0rsImjVD-erA8xHpIjGG4GG_0HJTymq9bM9RzVAWTUaKeZAUJl8ViPWKoUT4NFErVKvgt43Cae5zRFcxcoreTGNDjhxAgKy_jymv5LwZLz9IUNfNvuOySB0xBLnzwZbFereZaSSzai_RIOHQE-J89D2zjV_SVrpzbB6XgO3PKnCeXqs6CVyaBa0twKK07xLljXibeW69qxtt-Dm3PJzmtFQ8ggcAsr-ZRWqbb_TCTcJQg4MGjWNowPGRusbFR7ztzQx6JmTMlN0UEiV3FehMWbWKyJIERdSQ.jpg",
-    "https://cdn4.telesco.pe/file/f3euEHN4AvOpGq4XO41z4H29VflKPRe-de_3vKzoGUR1HcUqPNeZzJWRXbuDzcKkCyad5g8hLcqBa_v2SLHVgyAb7VIURidIB25QzJEhShP0ju48j5mEOMbyqvqZ36Fwrsk98rokLbyPTJ0qlQiPuAsK5vEFL-Vptm-WshTT6Rcq0RUE8ihJEcvwsK20mnKivUEejpNGy--hjsVg1jM2TrgL6ZoqARgNyE-GBAjxsFv5u2LlnqV3M2Vmr_8l7mf0lFjMAqEmX7YAqN0g75bbQa-AGCZBF4bi_vzFFPtqlz8_6ODfHaldkWjC3Of2dsQZV0ARCEWK3T7uSw6mu4oqbA.jpg"
+    "https://cdn4.telesco.pe/file/uTE5hk5C7N8MAkW7BDfpL_HK2v8MB-rtSRIr9nrjleJ1DP70J7FOjfR1QwaBTMIS-Be6Mk-WoBdpAqn31HctOhMgKM9vdLTF9yQeB8DXRqcek-sKXCFqpbu65cFXPu50D4UkJPcG5vz0hJ3tLpvWmpSdWNdmVP8_4i7bcT5Ikqa-s6u9QrIjv-B0wp_FiBYOl3vPZTS1LhDr6jkTKqya8YPM4xvUJJNC_ui0uAHTseWlM9hSwO-vbFlq8DTNjgAERNz6yKE0Z9XrUL4PDweVApJfXjPZB0zQuvFA3nSrm0Aw97i4CBJAs2WUw9SFcrsFQ51ibsLZoqkPVHjoQUjbOQ.jpg",
+    "https://cdn4.telesco.pe/file/pOQ2jSQnRY9fg7spvxtQT3twfKWFIdIGnumspi0CgsxGJNVpUY465HM-sXDPxhT0gWxRM56DLYE3Sbzm74GtloFfegvJBpqI3HEf1Fm7YT0EYjCfL0Do5kRLEHagJCf4R7Z4uHu_Vs-pgdLg7ZDR9U-ZUvMmsyCWVZhTRahWgS_rswWz-__7mANBlX45fnitES0W6J9Ro32JAUdcHQf4En5LISewyRsxBNH9T2-7insoEekevLU6qYfy4ntkhYgrEF6brmfvD8OKCGVDloUIKZSZlq81euBM2dzlVnD72xqJC3IXOavPq6RUrvPT8trNmNJk8V_Gk0tESO0qL9snRA.jpg"
    ],
    "date": "2026-11-25T19:03:04+00:00",
    "url": "https://t.me/superznygky/5744",
@@ -14846,8 +14916,8 @@
    "text": "ID110396\nЦіна 10999 грн\nLiebherr GN1856Index20D\nNo frost система охолодження \nВисота 125 см\nШирина 60 см \nГлибина 63 см \nГарантія 3 місяці\nТовар з 🇪🇺 🇪🇺 🇪🇺 \nВул. Вадима Гетьмана, 1",
    "price": 10999,
    "images": [
-    "https://cdn4.telesco.pe/file/vbaDZcPl7F1CIcpLPCJbkXFISKs8KDZETjNVO_OW4s1w5LcG1ZLkWBPUKjpkYAuQPu9DZ5YY55MQ1hxnhfXAjxRHuuSa8F3um5tyS2YMlO4zPAN_TGwGDEp8TndAvrljSEagUD74ZvmxoFgKc9C1JzNZau_SvqbkS7TCvRQMuhlMiakZcPVrmQ2_haHDrXGsDiwQcjWzj_R557FfRDthwx1GU4qFOFZGVe4qqT8fctFV_HIipTRQqOK2KJq6_O9fNzTHrdq2ZE-HxUov0Q0DQ4MzPHlfZqFuHIUhs9BpaoE_joip9xAIopNO1GNL9LJIzgQXgGGnmy1wvZrt9EYSdQ.jpg",
-    "https://cdn4.telesco.pe/file/DbSyyMXzCkq2C2wQmabW8OrYPOUxA2T7vMaODDgXVz97cAIH7IvenvD7pa9UnXZKEIx92JDDoAl0PLCwrLPgvoUNn1tSOD1KWR2Zq531wH4Qn9Wn1e61pxyvVqaRzeNtcL5m9XRoKdFq75kepXzammzoTo3JqrFiBaGjVQqr5ELwOySQ2fj8oY0fpycwxjVzh_p8camHrXHjt3o8cPM-ak86a1fX5d_hh9vnjrYK5QnppCIEci4AYFrV8Dwjeetd9LUWN1YlawpyLeqoevHTXgPd30UFyEkTzwVLZff1o4UvRsd_cFanm-mtmj2ndeBEFbgTPd51ij1aAeEBWcaU_Q.jpg"
+    "https://cdn4.telesco.pe/file/B-oew7I6qeWetb52KJlq88nr4FvemES_ZdyD7MLtFh-FPOl5VkT-4DPstpqBMdpxshuejKEuwLA14mOqPxP83wGAgl6oV22o2PSCtrr5DdaS_NfO5-sQfPTE2sMfMazFfKYjihtj9i_bW22gQm41EME0BYhc_n2SvDGnbuEXshpTbmEJkCerMCczWPzcPPOUX9iX7fTlvDMTxRJhB5WjQDQWefxyd0TbBppNlp-YhMNW4vUA9GUv8pU9pzAGo8ruNCHxywDixN7sUUgwxPS6K3fCdco4-bMfIUWoy6SvYPATDBQCOVtbc320R6_cNlIdCfIYXwjPyaH7RWZkZErDTQ.jpg",
+    "https://cdn4.telesco.pe/file/CAnSmPLsKkbc8okG-BKxL8PqWUFmiQPdRK2GtfFwKwR78R_m-6lyjlxUD2ckO9aJRPq78OcGkn_meF10eMjEX1g3zBM_JpGq-L7asdHJNmKyR0TBWSdv1KhsuH1qCtnOFsbeXjpvR996aZhZxWm1gVGeL0OXK47Wqyiq8ma-B1YVoYwPayrLc8jyn_ppltZzhhz_Fux5DLkf3HzRnXlhgkRrzNiet4g46PsPbOPo3hbU6n-qhcDNffekC4DowR1elHnhoCjiGz73raMFzlHxYNRPr6oEqqkxMYkpS8jdE_GVUKVTiNevR0hwuoa2XKEHPskkUGtiyL4iKE1qyiY3Tw.jpg"
    ],
    "date": "2026-11-25T09:13:23+00:00",
    "url": "https://t.me/morozylni_kamery/6626",
@@ -14906,7 +14976,7 @@
    "price": 8999,
    "images": [
     "https://cdn4.telesco.pe/file/B1ucFam5yEiRgiLI2MFHU5g4Y6XODrEz6hIurozuKJwvDD9cosjgEtnp6WKWVFfqs0Gc-hr8oH3uXlhoDK-tlVO9qB_K18r1BrhYJvkfCUpFe7buiGt6ykWAaDZ_bcLJNmNJboO85QBoHdk444yZgBmlBQ0KHmd04MF1lL1DDJUoOxH-ZTaL_qT2u2xwQzwMd24HWdw7aeBvGIH_cBTb6ck1Z5DFWErmccFcBQa6d6kVcif7b2JdkEaLBr8-f0TceGZVSasbU7sgI6UWS7SQgYG6pQV0gkdNfhVNMwwyR_dtXn74yrRdZd4U-IBb-hktOWPd1kce23g0tTeMTAZQlg.jpg",
-    "https://cdn4.telesco.pe/file/cfQNWDgGqrNVxLsHTzdKORhucMe2EdocpYnIrFUMAJeAVoP0N-wviwZJWGyU8FldEchjbdh5gPr0IQMZ0gKHd3fnZd3OwxqFOeAdoPoOzWiBBeOlD5BKJ4luBRfoTSCmBRPmaLYzoWao7bmpc58Ab6Y8tBSRUw5JR64zGQg_-6qHD5cbeCEzc8gkfC8bhhqKP5aWSsSioWFz0pQRrBXXsK2ntt4D5J_4ryr0a3MHWpsnRcoO8zizVIAm1DHyD4WElH1Kbl0zmA_VN7C2-89C-tpzuTGJbSgFzPrA3tW_AfFcr33Jkvo6axWpe8z-W7pkMS8wyiGDr7aatJVosE4YPQ.jpg"
+    "https://cdn4.telesco.pe/file/FKWWeZtbYbetg4f-AfcIQ6XyhHxsCc13pflpH_inHtiCN_jzeXp8nw3rB79VDZYv7YZfleK7ZTSmsDK1Aan7huURa4pExXIozL8962N7ZBXEhU_GfjupMoEiaUXzGkNt9RZLoQN2IjarU7oHYxrdIHzmrzA2fd7oz3F5CWGNhWL-zFEK_w5iQWBcfPt5du1Nq_r_cDufXPTIAhtjGtDHkH4dpODwQB8utPz8g65SwVcNtALKH3RZhYS5meLFqs0zKZqMWMD-kbBpU_ztibEpz1BJVfiLgqS-Me45f8s_GyR8SLjzefP3z5me6dYiX8RRpinBeHQFlobOQJaCjH1sog.jpg"
    ],
    "date": "2026-11-25T08:45:36+00:00",
    "url": "https://t.me/posudomyini_mashyny/4335",
@@ -15088,8 +15158,8 @@
    "text": "ID107360\nНова ціна 29999 грн\n❗️Нова ціна 26 499 грн❗️\n🔥NEW🔥\n💫ЗНИЖКА 12%💫\nSamsung\nNoFrost система охолодження \nВисота 202 см  \nШирина 60 см\nГлибина 65 см \nГарантія 3 місяцi\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 29999,
    "images": [
-    "https://cdn4.telesco.pe/file/lGDKd-ZFXtGtSHMJ2xA3jbJFb9eF_mJX8yk9oZx4ygdw4hrmTAHlHccNu29hXGzShu8qTTn_4alJd4X9asS51Q0oCPREEhsyShVU4uhW453INzjk-GQoZYmeddoG9kF_5yej1Q4-0Afr4tLrZr3CJGUMP-nhfSsVEr6aDIWT-RkMe8yOgAjf_Duk_kvTqcsUabyX5eWmxoPiwboZbiwr5JGhSTH1i7sCVGZ1rKmBMCpLklZOvAA35oPXy0xqvBs1xio3iV_m-LMd_idiYMkjqMUUXrTgudv4j5qe4SLPCxKxtMN2sBNW8zmi4coIRlED8xD5fCWEcJP1FXkYhnILLg.jpg",
-    "https://cdn4.telesco.pe/file/hlNMuKWr1zst-LB8M7Ci4gaF2d8Zj2LUWqT-fdnEbrfdCVhd0cuEgRk0jXnI0A8SAg1G-geQ1UywllydPmN-kv-lX8kVrVsVp0ZNf7WMQIvbrpo0E05S7lGfz0TlRhzrdPP_ORTOGbkuBtYQ03CgjpnXJBOpwSoGAgSumWkTHcNoMOVk06v4jJpeATlt2PFP6LMalqjo76UMofmDv1xQVlPoCuvDXbHWmrfERZiq-hdYueUqJZ7Z62wrexZpmOnJ8_imKW7IP4WtdtL-q6edB_rHRDzZe40V_Nbm_5oLindXGb7KA3kW4FY_QkLx3-9ozTERQxlqHB_BJcvzY1FNtw.jpg"
+    "https://cdn4.telesco.pe/file/tRAID0Bi35Kls7ga48-N4M5b9TLd_ZIHkZASQlbjTrVQQml0_uVlLsJihBQzzjSpSx0dmkTQU8p7bflOMB5HJfHyNH2C-C15K8IXdGeAbBWNUkr-lliYZHWBl87z4KitcRiH87QDwUZCZ2r9fQ7wFrqnD958W_PpufL8_qN0Lm-Zfa22ACboFl-yr93kq7X9h765NQ95BjRwVT4RLkOu9ICxp1n9DPxiNdmog3yFEMNzmJ7wUm2ugfeXAN2BzE3MwdftzeXrIQkyaHp_D3fOFp4q6cg_i-D5HsWBH6fboXAfAcVQnJblFY3E5C8nWGLZgryR_rl68jGZkweVwY0Etg.jpg",
+    "https://cdn4.telesco.pe/file/NF8-3dEd-j8GgUIzpkDmaljDwfYZ5xgowYacgP2xPjdY2mJnE0nlz-hyDnNigbHx5MIfkqtLJ1I0l7dLy8zB7hDVusSMvGRUQe4RV6xGErm00M2dg49o8jf41PdHVks8sRUYp5W8LwRxCUb8jZBx5l8add3Mgrs0NtV2sbcBwLGsup5AVH_AnvQyxzAZmft4Q9QP1b2ARBep-tCIbMj-4JA0GFjhzqddwhIB5Oqtl6NHHgP7okmgcZBVIoYes-yEmJcAHec3395T_pQDujexE1ef7EYtxns5SOnkm14wBrO0KTZbLixolJLKFoeSd-_atSTwFJms_6kuNp7rp-Iglw.jpg"
    ],
    "date": "2026-11-24T12:29:37+00:00",
    "url": "https://t.me/superznygky/5733",
@@ -15777,7 +15847,7 @@
    "text": "ID105175\nЦіна 10999 грн\n🔥Нова ціна 8600 грн🔥\n❗️ЗНИЖКА 20%❗️ \nGrundig\nNoFrost система охолодження \nВисота 182 см  \nШирина 60 см\nГлибина 63 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8600,
    "images": [
-    "https://cdn4.telesco.pe/file/WzglNJMMmsvkQHL0hDmoDnH-TLA6Crbjpfnis0kO5wvhuqbiJxVhtXhb7yM-3RvINRJz94z_1WQLKhmBTI4wVIL2Fn2aBEL5ak5V2qb1xOAbJDvmgAqqUSkj9hILmwk_3MBctOP4-PVgJd3Up1-UBHcigksxNtjT8-l-T420vkAEhBja7aW3Qu89EhMjuAue6QB-n7WbRNbmB3NY73tHxUgSibP0VsiQRYmIjHXrt8hjzBlLUKojYVl0q2MoClhsXp2UgDD4tsxw3eBbqzcu1J1Ac_EnYsNbR9rwyoXOu7Ec_x-oWa-lDom505BRNSxWowfmQVRiBhSteenHmFFwIg.jpg",
+    "https://cdn4.telesco.pe/file/pZv92WVL6hZ1EcBkZdvQbj5Wjuby-xJ_k3Nf1ROYTfKwRxmCB1rGHhSpPxZNTYR1XKLcs341cs-dhX8g5K_2FcTrzK4LKS8PT3Yw-OiAD20leFm_WSKUZ_u2BW4dqS4FUIf1MiKspqzI9t0naPCLAWsM2S-2K6RwAp632HGQO7q4twt4DXbh7nURfV6ED0Z96HzqM5Tf6DJ3mmjdnVJx3MZMLVmHORcEbleTfQktU1pB5GNMgBQjnD1lnYPcMemUPhhba9VMRqg5EtVid4aOJ8bQWhNV_cATalJbX2fB7t9Ck9BmTckv7CxzYvzbB_ACMTTMOoj8D_ScMEz_y75J7w.jpg",
     "https://cdn4.telesco.pe/file/XFHUUPyj9XXnggnrDNWBV_2eXvEOhD_vdYI5iwp_yBTx7qm2tOj8qVeee0lnG7-Ldb6RbdvHNsSbCrmQ90-XdPsmThkrRU3UjZua5j0zVCHIlD98-OmLttPn71rXfw2yW_WOvZkUqkQvT45L5eFzKvHG4VToXe-PtBQ-XxPtXwsZRIUbwP210KyCE-5ThqewaBy7rOD_pdmVvIYx8gzOUGBMnYwuQtbIcbzXNe9pM5d8uX99mLMyopxTnasFE-Y6kb5D_45-WPPSFwKNFfOECrR0ANjneTbbcEngUnlacCGX2zDZt_gJoW3Rm5TnDNT-yXPR37mRsp_Oo9rMb52bsQ.jpg"
    ],
    "date": "2026-11-23T15:37:26+00:00",
@@ -15921,7 +15991,7 @@
    "price": 8800,
    "images": [
     "https://cdn4.telesco.pe/file/XyX_xCui_-ZzHAh4T19AHN_noT8yncU8Esi4mWM9fzircHtGj4Tz6p2jQ5QX-qw72kAgckBZOZstFSRafHQdb9wXrbpqsKtMDlJc7HBST6YbllEiGsujoHhR0JPvCFLr3d_z-JAsApKAaxK6bGJTjBi0IM65w3aa2UINZy3wxF9iAWSdcDGWucUnPc_q2KJp7rcTSCZ3S3oR7ViPMGzE6lM-Y4Fnx56N9Scii2kuSk8No3wEenqhdZqlvW2YHKPRY-figsCsN9UtAroxtnM0qIeQhf5g0L49EEa7rtglRFGuS1ZW1p74Mol0ws5gWSe5WtoUUDO71nshVIwRH1wfMA.jpg",
-    "https://cdn4.telesco.pe/file/G6OE0jH3xbFx1XOsCHFH9_D_RRC7P8643yM88yJDuqvBeSF3lfd3D7qxqVnrFUuTZ5TL1wZ5T30f7ERgynf4_Mt4d7nZ4W43E6pUCTRdt00RI6FOCG21293LPbtnWHqfBV4CDKWBS55KL9sUcNZzW8HoXvZEWlyRzOYHyTckSOVfTBHkIpbGWDARFOsdLq5xa5DfJVeriJYwgw2xGtRfTJ-dhLiQeO_kmFSmCdbLsGq363KmhAmPZ9M_6HQYLmQWPQLnP5A85W8akFow4_TZHZS8rZQM8qzm9WwIu8jvX-A4KS2IKvTa7Pl3PN3Vw-MomGhNe42YtaUSSu9KRy4aPw.jpg"
+    "https://cdn4.telesco.pe/file/bXeCDvMGRQDE8MigxRx_1hWntIVhJ_tpJeWJiv0GS5Yx8gnTKbR-SNHGaBM05ZB5soBcVNVcrF83SlB0BI12biOjHNzYYanKfVEXaLaYp2cw028f_NBn9zBtx2lJFHt7XHkxPefULIzBECoTubdqJoT5uJDbVhASI33FKTCVLrqSIUU4CtVi9660HbdT1_VMOHsahrjpkMGoNKJhZszn2t3hTKgQcDhp9FJzNx0mwHVt09HkEb7sN3RkvYoZg4VEgy925-I8cI-YtcvHTnx_kvMGpplNtrSuFgzACCtqR0oJSvHKZ4DBUQdHOoOkjtDbehzcRpJ54SbgETes8UK6rQ.jpg"
    ],
    "date": "2026-11-23T15:31:57+00:00",
    "url": "https://t.me/superznygky/5719",
@@ -15992,8 +16062,8 @@
    "text": "ID105424\nЦіна 9200 грн\n🔥Нова ціна 7200 грн🔥\n❗️ЗНИЖКА 20%❗️\nZanussi \nZRB32210WA\nКрапельна система охолодження \nВисота 175 см\nШирина 60 см \nГлибина 65 см \n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 7200,
    "images": [
-    "https://cdn4.telesco.pe/file/hxYy8YAUaEu196kMSDuGRRIbw9yH8TgmQyBCNvzPvV-oMg0dksGVNq-23NcUj_VKsvbd2boHhMvUQvdWv_r0jQ3MzQm8lQVsxypj3JtikGVlLvcWPhyqchmyC5uf4JKxihg4-_dt7AOQfVZoB_lQ9Bt_s9L7Gv06jrKi1qZNkbc0sX7Q3S4YTZlaQWE3l0ZrqPjfgO_w_kRxQAHT6GSHq_G9jwUm8XhxbH76h7RR7enVEcV1p0bsKLh-G0rwv-o8g0mMYo_EBLgtHgyE-ozdW2l__ZcvqVt-JU3126bsj24a3dWxHNIgKJIAzhluK4--i8xDJUlQPfNkotSQ-YT9aw.jpg",
-    "https://cdn4.telesco.pe/file/gaCA1Ftezi_vqjPIwEOZYh0OkaGxLVcDsSdQUQuDumsrMGq1kpolnczklS3rxg9_yCzGOv3KP94VQqagcYV2vDbbYu18J6CLYJyFDjM5Tflx4sEWgSZpAf-xSf0ttlLtvrCnT16FeJmLavaTqdFgpLw369zYTQus2pAVoit82rzWCKnIn-aR1D1npvl7asNQBpG2X_4NaPTAe8-1rf4Zuvb2wHx9qoZVchjxVQq5WNpR1VXUJdZ0aZSqbgj01jmAp-HLZ5nFG6R9_DpdeJY_xSw0O2eaPYvyDwjrTh9R8iun6BeFM_BNgjJKzwHP7LPwErrwweuBRonCkYVYuCaNfg.jpg"
+    "https://cdn4.telesco.pe/file/nO7cHq9fCqkZbMVHx6X5WK1xYpuuSPFcBnZASsgzvPUVOW9obGA-u_I6c8JGZf2aPYQed3dNRLNnD3IxDzOmRbp_N_HDdEiFbZE32nF4lKFXUMHFm8k22pjX0dN8kToMqOXdlYn2yVDbHk0LhzMkYKyff6iQ1_Z5e84ozq_ZqBKcqKTYxB75y1Z8osHjkElxnK-hkdkKyECHmN28ptRXbaG6MesdaYeu-CjgUMH7VK-KSzSr64yYjOVn6vHcIeQyjYLnMaFGcvs0djsmvdsQIXkR4PyDHep6WmptIARKgbqTLJkv9C5-gWi7FypMpcxDw-bnpV0R09gYSe9tKFAobg.jpg",
+    "https://cdn4.telesco.pe/file/XN78U9v0_DQQHfbdqvTrM-74I6QUHxqJVESSjKEEX7-ZIIG28O5leN3dsf2Gse7WYYDXQfxmoQ2kXwiEtr9QtZVe8Ym0BhqYa0LP-zaQ1P1Dh6GXtqrQiJ7fRhiKsgjTMOmAFQ2kQlu98Zl4SXh6VwFWUFXrqmPsn_TXKUhFj9YDkgZpaWr1FiWg1JqBQoCekdiKj_Se8e3hGpSbu3fumYs2WCMAY1sgQ6tuI5qgBZETQtgveaYuPieE-qWoYiGDkdBiK3U-fodqre6ZdTSAGbsw7CW7O0Qek2QWQe0WB0mZ5kMwIoHt-R_TBr1YdveWRVdtMoXtwMi3eFXg596xiA.jpg"
    ],
    "date": "2026-11-23T15:19:26+00:00",
    "url": "https://t.me/superznygky/5713",
@@ -16261,7 +16331,7 @@
    "price": 8999,
    "images": [
     "https://cdn4.telesco.pe/file/E7nYIj0Uq_Gq6MxJzMAeiuxpkPlbcLdwluTK8oVciSvLFaXx91zx37SoHi0jQfITIdTsu9pPE2NW3T-u93i47GN1jYghRl9v_2Uk3vbI5cFsVUKSyHaHlFuCstafj7VAe96xJ1NTNkc5kyLPDg7Tf0tlkaPOkHzeseGWsbGvW_gQ_K5DEApABOJSlol1JKnJvuU86U9ZzOTuioige9A_k29kkMcZr_-v2DZFPfnExYiAgOo-W-6bd79ccweGdbIpHBjsgK4hTvOjiMCpugd0_ufA8gtWX-xL1MbUwJyUCdvkG5icUpKQvNl-ekAT1_AR5hKTuCygm0RbmkdbZM5iUQ.jpg",
-    "https://cdn4.telesco.pe/file/KT3ayTf1xSwThjHfGKZSq9BslJAaaSZPQuA0dKejt-Wnhp7uyVsVJqH2boT2bOJ3K9Id3CPTY6VRY9yto_an8WbKgN37Lu5V0s62CDrrKah7-N8zBsXezzmOCdj2d0djkKKw0VHG7u0aP5tq2oqHbKllQ1h19od0_L5pEP-Ghk8His8FLqA7GJJjugjWe6f6YDm8IpQh0oerNNDS49P43DHf98Y4YfuuJwkIHeeaJ76_Cy7XpaaMI9tR91kufbWXPooPlMLBnQ9HLewhJ5UuHw0U0OYX6H6Ysvuq6HAFCbh1fPWnF3QQz9l3jfT0dTW2JCOZQo-itsPPn0LsskjdGw.jpg"
+    "https://cdn4.telesco.pe/file/cFeq78Q-BiI7uehLmpZifW9qQVx4QD3YnGHqZhfE2UBeeR0ZYZwIRVjJrZqr099-dRUkrsFvoy7BK15J_-a-ehPClBnQrF3BSpzboW1dCnwM-exG6wvEU2FCYX5Ubv3p1QX7YA0HHPeJI_8CGNYk57UuHOshSVzB0Lv3jBmSynIH84L5W2FX3TG2TumnOQg-d5tWEiJtG8ZVC_ytVwPR2VmAnOjBAImz8XCyiuXhWLDUtZnsVjMRsaBmYAaVlosg0kqAMvjm3r_tHy1Mh76yweV2QgVCmDP1FtenOksdDCwJkiG9rNLMIrT0Y56XcR25yg37FxW1huYMRMDqAdN6Iw.jpg"
    ],
    "date": "2026-11-23T11:42:03+00:00",
    "url": "https://t.me/posudomyini_mashyny/4333",
@@ -16289,7 +16359,7 @@
    "text": "ID110393\nЦіна 8999 грн\nCylinda DM 290 RF\nДо 14 комплектів \nВисота 86 см\nШирина 60 см\nГлибина 58  см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8999,
    "images": [
-    "https://cdn4.telesco.pe/file/Mj1FO_o7BQ1iFGgPUplOL5MDmGzr9jKQ67koAm-AYkAQUpH6REaPgekdgcWrinK5MtQywVeiAedzFegrlNdMm3IvU9eZopjbKjih7CBYtITbe9PIRhiQAZuHa8HwH0LUP9vLmqRmO6b4qSmNsNnKkccwzS_IXvywYZChfPkmPrW5TVJd1jyR50TGljZDLWxai4AlFjx1sEqlXMK1PImacaUaQj5MJNx94-cP6y7682sGg4D-Hjx6egvD2j3YeqJ8S2_1TLt2ugcywANIVsZcbGkYdfhoGxPJjGl_HN56ZK3Vj-04ttDizKh6bPvD23wnoYITZlXf1CxAm1Xc_kjoGg.jpg",
+    "https://cdn4.telesco.pe/file/sNhpJf1jWRkaKbfYhkvFN9xV9sXcMDytYEkPHDq2VCuB-co2t-DwmOH2fAaDQ1xdZGuKSHqT4dot7IRhIa--TICuchNkonwzGlrLVkEJUI5JUtGPOLFTQvbu9e1XPuSYRdR-dZv-KTK_1zX0fM51H717zFlu0WQpPShkrsjSm0pkEXsdzf6edEXwGZjg242odii8EoSYhVtlTAaYzoc8jAWVJawwbNsSPn3wGDtQSAY1SUq3tHDAk6NsJkxOrYQH_jePPYgHYdqwho5CjdItddRlrTYncIhdzxEjMDYifl0cHbfMJpl9xTrothmstH9RsAbaUZQfr4KoTGFf1WFtXQ.jpg",
     "https://cdn4.telesco.pe/file/BsilTuuNXx2-hSmv-xA0g5xhS7uv77V2bhGC46FLpznXvYWj12tEvTimXYYa2rh-27tOYFC8lEavm4zC-xoH6aC9Pa-jNuzaoXvd0ekU4vSuUX9lgupXfnBBr8jRUb-FmUL-fJy351ll6pDB0eDn2Msp6WzK0CFXuxnm8FSyZAttqFIpJvivc2nTT2_PmUQP6n3pK9UTbUfRrSwAPYe484-6AkJmE1zCOFJaJHNjU8pvsdqYYZ6Z2MlmD_XW8hcz8kG9i5u07F7owPKsjYnx-yw4qeVL5_MOHPIrGIjjcb6HL3gPXNOhxG4YR7yx8GwBLl7E_Y3-h0rUtNqK1CKtww.jpg"
    ],
    "date": "2026-11-23T11:41:27+00:00",
@@ -16351,7 +16421,7 @@
    "price": 7400,
    "images": [
     "https://cdn4.telesco.pe/file/iH9vr3FpQE3qt9_1s0jL_fcUoeZa0yhM2zgH31ZSlwfF09L4fsAIhRlm1xWirKDDc1tU-LJnD4oQPq5cX9V6LUZfpPj8BsnmdcbJcbvfimTASE3WGCw-25YpjuTLaZfiupdoQeADZxsPEsbr0Sj5U5G-rl356KoCvCWRQ2rBl0QciaW0Y_ECka7UWiUbJhL0T1a9drX4dul9pW1R6tsAA1ZVkQUP5RpcjT9OUBQdpcz_SZ3TjCEqdBlnVUPX9UEKcbf-Nj4vP3ZJqiZ6pgVNQ0g3nj4SmO_lnsqPtcrs3ULgOfN1mm_2pGhu0dwXGGwgZEheDgjZWcQBQBJ8k7qjDg.jpg",
-    "https://cdn4.telesco.pe/file/CpegQ05iC-DFqUFDIo0BkkrqmSf0ahDssU6kvL3-giThbyi7PpdOpbM1QetAILd6DhPq1tFKBz_XMJaewqXOoxQbImTo2RNn880-G2ARdvlZ1ySNVg_JGid9WlYdhidtu9pDwB3L4YfKZF4dw1D6hBuo0lnQuPvQ8fezTptbt_yn_bkBW7Cr1p8n9DfuBQ0Jx75788D_9C-E5Ytc7VJ6BUzVmUzGdFERojqLQvkoGfK5SLBuBH4_1IriNW0sD7fFyC7JRFYvtFjdt_9zTlaUY_Er2vTUOu6H8xK5HqOnRqVgLbB6eGCjFvR9UbH-RIJDVW-oOcnbZT36D-9J3aroaQ.jpg"
+    "https://cdn4.telesco.pe/file/psItbjjkomgyC2y7TYpvXrA9iQybalaipgqClhJ7ZHf5wsQv5pjM8H859TJVzuunBE6ZU53ixtPIVpUKg9uSABbFonjqP1Vf9KD_jMPbfH8yQH3rdyn5Ut0BnF-6ZJG3SvjRV6YHn2PEfSBmui58a7mBQz1qLwK1cOD6oApjHj0pAZCLIEGvLzodB4As_ywLj9yhmA4VUFpMJokNEN6DKbW5arcvtv0a7OZ-agikOY_JmjvbDwm9WelugqtKNp8cTxxAGKvOPwU7qI24uLPT9HYf0C5hT2v4oH5H6hip2rx4b8MrPC0V-7qP7cHDqCugKS-A4j0vd6mME9aG0xRe7w.jpg"
    ],
    "date": "2026-11-23T09:17:46+00:00",
    "url": "https://t.me/posudomyini_mashyny/4329",
@@ -16442,7 +16512,7 @@
    "price": 13999,
    "images": [
     "https://cdn4.telesco.pe/file/NX3zwfY2MjiRVxSUjNWgZCofxbtvVOg6Ev-XyeIY79DH_kv9DlKdt2UlURRxaVXsw6H3rBfgpp6Kx3pR5b-pAAEJW61YF7f-Z7r5bKNOQY3Q4XT0ej9Huq3GrnWpRPlE0K5yPXi5OXw-VW2nMW09Nx73RV3Ka-S8M1_edZHZ_WkG9jFS5SvVrXypeDYsHRKoTHd25wRunfPnYf8rgsnQ57EkbZg11QzcpCHK6e_D3vYpbI_MVlCsu1P1WASxczdy_vS_tHtEUxEDU5DkbEPPJMEgGyZOGRJFlj5ZQ3GEK1dWjZn1H1DrSeiwBEBGjP3vZzdnMVQlqu2LROd5M31JCQ.jpg",
-    "https://cdn4.telesco.pe/file/Q-x9Oxzk5KT4hUP1CrEudjpe3i0WX_d63cL0i0bGIO-QDiOKxgyocyMjJq1EJHbYY-wwxO0ABYZybcVpOY7G6CAoB5E9hElhLbjzNJbC4RCS85z_cvl2Um5dUmKnUhQlwudDaXf129oK27U8Ii3skTw3C29SuK2tO2u-5TnYpxFjAdJRz7xEvkAPmW1uBaLSCspPZ2Bwxp31CfrDvX7H77WE3BB05sg-80cAuSxflvEqQuEkbVTxkd_aZmwQtb0eec2BFvn8ZUq-ub4WYBZrYZgmkQm7MUMmbc45e1Ix2nHcqecUU4sxfFbo18fhKfgXgnvJtATZ6JTyb6a8c_PJgA.jpg"
+    "https://cdn4.telesco.pe/file/moc03KwsLav7kqMSCT__4FNlYD66gk8T99gfUbm6i0AUPYFCf-7zMMZxsEsHVdunsVVHJHvxGiHO13RFGDeAHJK-EDRihqxoUiTWFwUTCEkjetOSVUSxm5NWOkvmp2q7H1zqoKfimk66fEy4bWrUag1TZlOFkalPSSeSURlPj2fy1tPjCmN2QbeoY8NtkrZkbyLBXdVTERMOuks-nGGb-muXXROC6IJ7aQ9t82FdTcK6Z5RMDylVWDNjN5BQTUzN3DM81IVLGhSwlWOzbGFUzpltBiM2UX_xP97f_B9dwh6VyqDkDmAk-V9vTHLyiaq7CG5XDCjujEmOvBVk_3t5RA.jpg"
    ],
    "date": "2026-11-22T07:46:06+00:00",
    "url": "https://t.me/superznygky/5709",
@@ -16729,7 +16799,7 @@
    "text": "ID74791\nЦіна 24999 грн\nОрбітрек Eurofit NAVARRE\nТип навантаження електромагнітний \nМаксимальна вага користувача 150 кг\n16 рівнів навантаження\nВага маховика 28 кг\nДовжина кроку 51 см \n14 днів гарантія\nВул. Вадима Гетьмана, 1",
    "price": 24999,
    "images": [
-    "https://cdn4.telesco.pe/file/Kv7VZc_AbrvjRwnG_y5ADLhDZl6DfW_wdyVpGrqpnXHkl9_uiBka198zpbAMxyznty8MIWksEVKdkuW8II7yMfktb4s9N-VZoX95j5hXe20Pb9WfKED4fQIdFWn4_-Rj6lQAPFLJRWXLOAOsY5a13sO2uQuh154ecg5qatSCVypkgFkd9rXwIwpQjGYd6Uw7WG0364dsJDoYgtkdRqqcRL2WiI64jYN7TiCg0QAVKJRcipT_kAsnpA3vgNnNdf-biVgjpw_dqEw98UXCN08MmE_UmQd6a1gkHta8JdJktVJLV3Uw16DxzzHUxyMok2qRiVGMYBj-rYnRLMJxC0b2kw.jpg",
+    "https://cdn4.telesco.pe/file/lV7EdU_heeUk1yArJJpWlsS84AWGlHpQOir-Rdi-U5fihpeG1yCGXvkTpu9bttBNqYr6eBmWL8-ltRUZfoXrl1mrGLwzx2nVws2PK3Ru-FXneftZHYGPf9jZGd-lCBOa42G1m1SM7gY4k-uNGEtBOQ2rPl7GmteN8gQCQhEinE5eI1vnyq31MAswpD-aaCH9PhiuIRl7G_CcVLZvWeGbU4vYlYCt07BVfrZ8CBz7xhRW25cL4ur7575frZBjZE8S8R5UaQ-_DqqJN1bBlodOTQxQ-5dBXS6uj5qfhhyVKlAiQSfVW8K5vfZHpXg6ESWmcz9ixMAKNWChJtrQdbPNmg.jpg",
     "https://cdn4.telesco.pe/file/A9TrHejXUj4qWpDNt59SbZRwa8w5RUpO_-Ffrj6QzxdnWT1XzQW3OXu2N9-jDq9OFX_duLU2GQS0D3T1IyN6AmY7OQd3QefFzSQFWjXZMyW-0cKFpFTGcvAgNzdlwhe7AHEipyFrdRb9VVFV8LqFbNQRITjX83Thdrpr39LxZh_sJujKxNxxFAVVDuAgxFhf3Wk4b_uMk1I1uIOAavEuumpYY2mvDvOF2obkPyKQijGfx_-bqngL7XqZz9heXBl7kdfbcoHsp-4DnaRGVzCSUAFCGfzhQ6aYuNwowcR81IFqNhs1DAG7Q-HXdbz21qBuc65mKE2qKjK8M3AWdj-z1w.jpg"
    ],
    "date": "2026-11-19T09:45:19+00:00",
@@ -16749,7 +16819,7 @@
    "text": "ID68105\nЦіна 7499 грн \nBody Sculpture BE-6650 \nТип навантаження магнітний \nМаксимальна вага користувача 100 кг \n8 рівнів навантаження \nВага маховика 8 кг \nДовжина кроку 35 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 7499,
    "images": [
-    "https://cdn4.telesco.pe/file/eOQ57kaCjK8dlmcOEQiIjeN2KzMMyeNBNH7Lq3Elmkpj5HToZRdozssA-lMoX70qflK-eMEJqpOvIP5EIeyicE6oWx8zy1g1Xv2-oSnHdSk7jfpL_hmsLnRNria4aA1Iac0adacT9J82hJ3SZ0mKBjlyHokO5l_Ny56psfnEs-LaGwhXpvvIkDfiHOTtTleU7P7sCb_0dEWF5vNpaUwfDKL4TvoSrYgjIpe_CCpbxYYC3SWmCvuex1o0i4-3Y3x8y-n7hjKqFzHjEuHk7CKZ0Z3_hLMUVidfv0eqZNJMq1GKYWkfzcPlol3Mi0RlQ7YFpKOeT0QDfMn4ChkOcG_yZg.jpg",
+    "https://cdn4.telesco.pe/file/lXX8cVWMinD1eh4ZIIdMQrVmXANnThL2qOed5vcETEf4elZTb7djmtp9JcUrDtl3-vbnrn0_vsHeVHQfAllxEnG_mJNaWsLrb8_fqb5hloL9LdhHEdBvR_r-raeBIbuqqaWp9NaH7-t9R510-5Yc3IohhX6XQC2T_B-KJSBZVbQOGYN_bwKGIyY-yDAy44cSzY1rCEtgtU4g5kWP2nPM1DwbiHi1HQPnR6HPiJENyz7uKZ4-aMTt47gUhap7DPrg-SGt3wGb_XJITpLIHbPYR4aeaW-FdHam7Kcx0W490qQIZltuKQYxFdO4xeW0FkrcB7PbVWnY8Jr6HuD4pE8BXQ.jpg",
     "https://cdn4.telesco.pe/file/oxVePThveXn1IYSxUs7DGWPH7p66mOzuJmNlxlhcbg1tv73fw47_4YGElBCIDh7NfYWmhWI9-T_VNAuBz3j1bnZ4eufA9CBR5j_TczrX69_DHO2mQi7qSSXv9U68TCgiSasd-uUvE4qWQj94H2L-rbABsgymILRj7F9GTgxQVG67m0yOSyKoa_LxTc6J_xpMtDSeXXbIOfL6v-BZq1o3SR0sMvbYzvQ6o7Ac5vBVP21AK1HN-J1uupvVcsuzxf951SFDn1qpEHqYb4yi8mLmc5j-JPeZQvCkvnJqkyV6GuDvC1BeNoCrIkQCaT219WB_uwKXhYC-gw2vIADtKbUFQA.jpg"
    ],
    "date": "2026-11-19T09:45:19+00:00",
@@ -16769,7 +16839,7 @@
    "text": "ID71387\nЦіна 21999 грн \nОрбітрек ProForm 320 ZLE\nТип навантаження електромагнітний \nМаксимальна вага користувача 120 кг \n16 рівнів навантаження \nВага маховика 9 кг\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 21999,
    "images": [
-    "https://cdn4.telesco.pe/file/gjNkO4MT7s6fi9rolhVbhTcVhIYiVdCt-FF7wzRaXrkkjJa581CKoFzqvp915pVrz5tKAH2wLwyCmPHVMm3zDO0-Draj3tHza8bvNVwCb1UcGQ_nKiCHkXzR0VCbMVSsHr5z51fgs9BmH8RbP0MXvSmnvwX3PmB-0YDIQDtqfLMKlyXKuxmpHcgOINAHa6Iaxm45HWAW0KSGNIaZqnEr6M2eGQowYH3r31Zj4JWQobtqYoErRLx9a70cQZsl6M--acGR27H7fy8mfgKSBbV8ikJgEqy5A3ER9bP3TSg1PMcUCanqvvvIVHYezgGgbhvvGDJv4eTK2C8bdooTVAuwzQ.jpg",
+    "https://cdn4.telesco.pe/file/LuelnbMoy3ryVz1hmWoMD-G1YPQKTLyCzjunWCKkCi89Ko2sTHaGv1nHTaSjtz7rANPqq4RM8zZ5zLzwWv5iYRuJRg2_URp_-D6kga4KdereuUnuhxgloHzKAydqE0XwxwJ0xk3QkBhX_rBaJM8fTSx0HoksuXWlxH5UXvRAjQuheUzBFoMPTVMScWLqQgCxmzHk1AJ-sruj_Wpf9sON-7dfXDGWaX1Tcckn_28gxUxKqFSI9BYL9xX06n6grWxWw_SRjZzZyIF3wV5zEsw9D6fvekwXb2kb62dubEp2X0IKN3nhs86k5mk_RZtUVc8asq2ZFKjwg7QCIIQwTcZ3pA.jpg",
     "https://cdn4.telesco.pe/file/m_AKuVAFgz-j3RHK95e9xAarAUA5VZUW70pQDtHwLhPZ-LOAt7el7S6kJNJa8Wy4yFnR5fgCbSARoxTXxrZl57wxnoslrhXv3d3JuNdAktn7KNg9xaOa-owOenjbb10t8z0AOldtpFkdGli3GvDnk9NPceP_kEUAKmewxqV7XDoPDU-58Hnz7e90995YAlCws71ZkqBWQFgxRX_jP6j3adHHL70R6jOYVYDZ8mHBEZPN_tWYmiVe-0G3OLROc2pB3VYRilWM8RS3EW_OmL8vQRIv3GY_bSru9QohWdRW2sKEFIUBkySmvknWv67F-wA0o2qQ-4zS-Uy63nulhDEaVQ.jpg",
     "https://cdn4.telesco.pe/file/t4xJs739x0hdpGw-SRnMkG2XDym6CwMaSvgYZDlxDxNg10_SHH9yG4IPHD_ltuiALOvS1H98Q4v84MUM0MutETYwYbjHRuK4sntLWfFUJAgCMPPFD_6oJWrDZgNEUCSi9GEQHFnAUPy0W4DEOp9BRaSChiWJqRdObDJlfMKSqv7-fnJzzQNV9ZgN9xlM0-82itghbsnK3DVmJaiVSALqpUI694qTmZQ18l8Dmil8NzRWWGB0e5mteGKOiWaJkbXcchWYxbT6yqYUV7GdW3nN592xsGLPUiQtjtOCP3esV_pO1E2NVsAIAn-kfj7duEjfTeVSUsyo6odl0NbpDT2SIA.jpg"
    ],
@@ -16790,8 +16860,8 @@
    "text": "ID49548\nЦіна 4500 грн \nСтеппер Hop-Sport HS-30S\nТип гідравлічний\nМаксимальна вага користувача 120 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 4500,
    "images": [
-    "https://cdn4.telesco.pe/file/CjghzzwrJR2dSl4K5nBijPm2ngWVeSFSfH4P2xrw0rSyg58fO0vntfUuVPu5m50eUwZFZCdmhxZ_kYXfqm3FfCAsE84rmNB6ThkM-auXE4S-uA2uCNZKRZHhFxM6ReON7G8hdLFKCbH9H_-W0cKB42vfcv8IZH8GrNpCwfU_BiCeiVTgaUUaGUaRPf8p21f31LJ0wpKBxyMiBt5kckBEo3AyOf17FIAGEm9cMJeDdJdXda7Bss4LZlHZeY2EVdTfu3A3o60qf_Smn_DmYGWMNsOmfMNl_gDGwkVr3tuYQ-dgj66_i-5albtQBrKbrlUYPMjIsrdn1UUUgxyj9Wg46w.jpg",
-    "https://cdn4.telesco.pe/file/gW8-psFGXTIVfzY36_XQt4uztr5QTpeEL4fUO6o-1pJa2swfz7mj0tYrqpMljxYTKcbhU0sZENGaUtwYGT_-JsLhvIkVx1GDBio8RsmcRA1_IkpqmVtjOwWeQcyHKZQ7e7s0_8KJBQ2Tx0eGPZiJtMGn-Uli1je_qErAR6TyQPSNjy9yxqQBY8_TmA3cFa1TZ7O9jIo9k7QoECpiSGC7T3lKgzY5cewe19Ttt2j3WSlc4TnPi-Aj2JhRMdAIP_Y1ALJLg2PNHzn62jUnLSh9hQqWB8EoVV8DpLGAeiAz9NFnjESynz1EQ8Bu3hMIXhm6hoPjY-GS7rbzKVvn8Xc3dw.jpg"
+    "https://cdn4.telesco.pe/file/EBaPXat824N-ER8Wa-zuSwoQoX4wqjGFaYh3Tx8mMuFsNr8bn_ryMcexAxxoaPTZjtwxyr_qVCSO7xUf5sUIbRBcQ6Xk12yjotcLbDJkwJz6LIs1lRZP8ZbgNsM_I32sB-bhJrtf5GVPDDtiaLBMVjdPUngzczG_hJwNTAFyxRfRQNuc9zmY48CXrqo6Y7-mQlEvTVL-41W06huC8lUxEgEeQsdJ5liBNR76gjSpKOQNOYpDR7D1jW_5inOWJFte0hSOKVmnVZ1adu622di2G64nACNCSJIST6MpI0gtDm5kj2K4Bcxk-pPJzwC6Hu7ePYS60d-Ip95hx4z3jwYYpA.jpg",
+    "https://cdn4.telesco.pe/file/FgCsbvfvolSwNwiIqK8aDWfOrXkxgxheVOb37HdeORw2RwH25pLJo_4N7gpYtIbmOMO5v2FEDF4LfnVtoOtEJ7SVnAX44-D8dn6Oo9fFAgnKlUcapSd_PeX-T2XP4IvjScqGE8suEctzaV615IbPWFIk0E-th-lOmJRmcAj9UE4YDaYLs7fXZDuIj9YBQGCcbg7VoEGXabJNckTwLaaT2P3HfvzCQzpLECyzZMPQlxIrxaVe0hJPLNYbC-2cN26NJRgLcvAkj6zAiXb7MKc0yxdN_uOpl-uurh7tHDpKjiyEZrM58iwoEZpKvt8JtuTxYeigWXxbDr91lK58SNzozA.jpg"
    ],
    "date": "2026-11-19T09:45:19+00:00",
    "url": "https://t.me/orbitreky/2009",
@@ -16832,8 +16902,8 @@
    "price": 6999,
    "images": [
     "https://cdn4.telesco.pe/file/e11xOhYPGkud2cwupPdMKaCn3p-gIoEml6KSGiFBSTbVN9yeAnBENXFGjhh4v8xDkWL_xYj-CfCvzk3y7WLcvclw5Oaa82lM99hK0GqWMaX3jioVkGi9Goh4ezaID6jSpXOGbaGCU9wXa5HItPH0bcIyQzDXHwpM-5Wc1Qe_FuRYEyLyEYzr7uTmGshMbhp0sxW9YUDrH4s778FnM3fQaOhjqCcSIcbSdwu0OemnX3qUkcvJIE6yjbOlc14zY4QJsgbmtXndkucwicujfpPkTinhovRh_pYzupviMwIY84Jdb2aPHoCGYC_sQdRD6qb9gTRDFNk7H5dnQn6fYkGCxQ.jpg",
-    "https://cdn4.telesco.pe/file/kDOeniNz5HgAWrJDhZvpthTcUyczAmyr-B_B1-m8DOgMvOcDQZY2OsT6EbWjRd8k9XvJlsJXspRumpETAOEE46oJFP9WjQk5WQ43os9rrmJlWXkwin-k68tLBfXjHyLxkYpnBFueBEMDaS8uovmQez1qvJtKcie4i8jzveHeqtQqH9hU0_w7RRDcEpv0e91tAyvyNomywC8bKsbUqRdaRDR18rVyQ5vNl1xXbZP7GdJ29MuvRg-KfPVlARv5skD0Nk-M8wTSt2XYLCP0PH02WJ4uCK1UysgVeDWiR5aSaU8Cr3libOLQGF7GxhnnWD_yT0tgDk08iRDsygC9rVpYUQ.jpg",
-    "https://cdn4.telesco.pe/file/nZnlVUAAGFvYvVwebMpNpeY4xCVOf83ZR1bmheALkc08cvaBqMZ7hPKPoCHFCDLyDNIWWIJT_b36mtuUEvm_q_o9gyDOcoXnz7XD9FApj04VzAxwiO2PbrI4JY5-qk13o-fiocfoQgFbdPKEpVqcg6Adn-ktGYnk8cPH8osdVWrwb0qfqrbXxqt67896aDQBtTWsivzAHUt4ewAGWGf-Z1mMPmt1o44UYmLTAAFssTXlLICg0DTCmwrC0qsdLXNHUt4ARdMnlZfnkr-ncZHa_ELjAr3TFehuTZfZvg4kbQj-xZX6mTQNmdv_xUPcQ8jAopuxXOyhsK0MQ1s2BXesmA.jpg"
+    "https://cdn4.telesco.pe/file/RChqtQczSSMGqG4ZQQHnUwMcc4h3UqsZ8mpAKS1Inlg_RORQbx5snwes-j2B-X6QjenphUGKDKw6ls2stOzwQIO_2lH3OpjzTZ2Atw8PwvSHwzKqvTzMgpHp5c_VaiqIapQ-vXUoIacblvP4W_Ydck6UpZGxrR2jLfic8xQipsAiyfyBgEZaz_4vRyDXZNJrYfMlU2LGlQ8ZBlAnevJZWk6maeH4DRGEe0MOtlc94vwjcBBgYEEBxP-vI4ZnPi6Ivp0XOolJtfWwCm0Hj7iJDHBHdx4Bhqw8WNDVr75mN4yvUFpHCfKD0tnNdVVXgBK0JtIyBt-DvbTAWU3KGjoR4Q.jpg",
+    "https://cdn4.telesco.pe/file/gFgqIVAaTSk8urkpCiDKLLRUY8M310Lpp6r29lHBgw4vs22P2XkV3I5g9s1gkMeGy96t-1fONqhQgon4115wZCInoiYDgIXcTAueceWDtmgJ7pna2zDimtyFh2FAznkchmtQHkpqawOwP0tBbajD2z52fP7hNwVWsepNId4Gx61hp5DA2ZBc8ogJ4_4gfer8D8nVTjo_L1yOUWLPdHQzj-aUdhGNCPR-ANkLPTja91HWT6DGnfcCrlVI2w3pNMMm4MS9krjlMlw4HMfEhg_Dge4LnI4O-NiZTTb83JtqgRqvEOuCK790I3sZWpXlxai4ps7jeDonkV7Tb9MVtp3J2g.jpg"
    ],
    "date": "2026-11-19T09:45:18+00:00",
    "url": "https://t.me/orbitreky/1990",
@@ -16860,9 +16930,9 @@
    "text": "ID95341\nЦіна 22499 грн \n💥 Нова ціна  16499 грн\nЗнижка 26%\nОрбітрек GoVital\nLYPS 610\nТип навантаження електромагнітний\nМаксимальна вага користувача 120 кг \n8 рівнів навантаження \nВага маховика 8 кг\nДовжина кроку 42 см \nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
    "price": 16499,
    "images": [
-    "https://cdn4.telesco.pe/file/LycgyMFsrxOB3YQpo0ePoM70KKeP2T-pxN0u5AxbuL8KztO5Fraq1SGZaS-9sbOua_OGIJ6kEhETPZVUHb2tfqXpvY7HmP_YuEXs5J13tRjvjbka1PPp_oae7Dk_lLxIhYKk0hhLPPOSnnCf9Kk3yn922AuggRrDuzhrkEJFnzuzurdE-EMPHQtm405hZSfg0NXm6sdVUr9c3M-RFzIypogPRqN5MILAfP-DjwRjMEI0mwfJgDltYEL_XY0iN0mFHo6PP5_FRBc-6rj2QxeEY6DGPYLKs65oWEKRlo4izjpK0Pkr5ih6NIu9Jyij-viKGA2oTaEET95eZgrA8cFNqw.jpg",
+    "https://cdn4.telesco.pe/file/us8mGmJFZ_x5yldz3-aw6ZlvbB7UQD_Sd66abyJY2QGCZ7qKGKHdmcAUW149URDhLTfycIiaZAAB_THc5Odpim6T3FO022MBO_TpFDwVfjWIxZqYQapHuoDKJcaMg8uKBIbhqaoeZgwmzJuS-LMPgAj32uNGoaIwzQ8LAT_IZb2W-2FNkowRTlOlDoUSQwoQb5w1mc6oTOfa_10WZkwrJMci1AUsNQs2e-69uawfcylFY14vgBqfhcoy-TypqfmW47lhfZI6EH-o7zWsD4w600Y8Ok24tInCOSTUM73jgetxZrMu2DjaP4OXbUkLWkUSlxuMBXKkw8rr1KmuHzlojg.jpg",
     "https://cdn4.telesco.pe/file/GfeSCpL2Sta5cuGbc1DOsuQwE2joAMTJAnNe0k6k-7TVFsR9fyRysPNNEbLfRW4moD2QsIAk7SjF-AoJIOpXoOzB3su72RNAGAczPFygug4g-6cIzWhVtuNiR5oKH8kwF6f5av_l4Sl2TarACFt4y06fefqE5b5x5IDRNk0Rdbh-2G8iU68SNEVpDqnzAoVH0-h3fskgRuwRoe9mQ5Npx5sZcBRWVJHOslHVN-ScXX-iujTCBtbOgQFPGyztQ-3MVd5wEm8B_9769WdGDauKWrEwjvK8BuR-YoDfunLo5GPEaniO4BmB32Y50Qk5xgEgFCrSaxSa_tZFqX1DQjqsgw.jpg",
-    "https://cdn4.telesco.pe/file/ripEz0oeyM19rSFo0SL-QiczZkrRasXd6ueWvSiZAOxGZFSkgyRvX_ySzErLK-gIB7rPysHbPBKFykcd1E1_PKpcFZuznBKiClGq6b0_qVr-seJGPYbbR3sYo6fzhcrgnJixAP4ZpxCPeHl6DwpbP_Ymff7WYlPfDD3AsvK5x_3yeFJTIWe_TfIt5F2g98S_p7DLKKjHIZHtbfwSIrS95V9Q0VXI1nT5Ie9H1sP2_UlXtldn3P2OQNBAh5GoXS78KH77Eqn6yDtMSrg0ymQkERGEqm9VzVXRImh4qRvKQqri-13wQ2erc0yvr8Ttp74NKVbJ39HdnjXlOPMLveI7eQ.jpg"
+    "https://cdn4.telesco.pe/file/UMH3hGvC3LmbhWNFa_oMh1et5XI9ej_4nj9dj_aBSqhaTMQNpXLnu96hTs0inc9Pii7lTzl-_HUY3qo4pmmsPWEX629Fa9IHGh5ZNqLcsLEZTwEojWBpAZVhIG5PVbUrTn41-v_MqOuZu2GTEhrm7PtCfy0UE5msj3LBJInE4uNzx9WavMEN1N4YUupvE_OKgVq4AgYaVyb7m4kBM2OBhCa1lZQD1LUGhzXTAt5IxfbLxA037B0vgK3tE66vSCbfmvuqqVvNyO6bPJi5eaCSw15vt7n9CmWH5Ug-X0N5npX0d67xESxlIdSIs-mgTJjNbcqXGOXqgI_ZuYqIja1d2g.jpg"
    ],
    "date": "2026-11-19T09:45:18+00:00",
    "url": "https://t.me/orbitreky/1996",
@@ -16890,7 +16960,7 @@
    "price": 11999,
    "images": [
     "https://cdn4.telesco.pe/file/OS_qWDTb8kW32xaxTTp6UYEpogPDD1ROb-_s-uTh65oc3N0NZJb31EiCZanQhFrI1qvZYe6Z-7_OV4Kjt3R5LeYvxgF0ys2xCBQjsLbu7eK6jyIpkBmN3q6Tez5wYoi0ehfqXntgAjpB7f2D-qMbxGQlvRBrw0n7Z54RH9UaXc-8xtudrzQELN9vlNfs9NpZhCrvlF-OsEoXMnlIx9xOR4IuGrzMsWr8ANDcvcNBtGGpt3KdqEhpDetGDGMnkk15yNytjhyKfR8PzultoxOE36hlJBlQn2x7JqPS5TVkkBg-DZLYgCZGWxO2dvsDxpfpbQzjC0LblcdPKFOBENGBRg.jpg",
-    "https://cdn4.telesco.pe/file/qy_jeB-ohECnrPgk6SP6JIoLkqw1xUhDgF84JbBgw26pI4506oOHbkcYat0frrCGxCE-vB9JnQ2RQEerUmnLhrCawD-qtEx2iylB2THV4rjzLRBieg8cNEN3gQPWk-z-EINhmz9B8gwE1gnwn4NfA99EfgupmJJLat6Uc9T4O3YlSvHGkoUh2MYLsBEFlfczPqmuPdO9rjIkq4DxkeHf426IpsN7Rm03tp3-ksW2cWn4dWLubCxFknBZpB2IAxtgcZXlwz9Y1PGFi_JclmLu-bMmscssJd_G1auERHMblynrClo49Ow_b4szlLauvtrHc3K51OMWLq4mjDh_VOwEmg.jpg",
+    "https://cdn4.telesco.pe/file/g8OJ08xaJfMcPVxD766SFwy_38IXkuwqE62Kls0KPA_wQf1RePPbP5WjlCjR4q3gloyLFr7BQGRbIqsGpJOgQP_2ObrxR1TrFd4tb6aVUjgkNAcqAP88A0xTAJvESE59ZU1wkYI5E7FBam6kVmdeNaLPBYMRmLaJzrJxOmVtMl1CyXMFPQ59Hkb0VIZsWTj0hJOXNPumOa_kPgW6n6hW6FfZfxr1sj15mLIEg6s67-wkc8HSX8lwC4bwsLY39WCUIOVhCS6um_IZiwKUdQmp0K54HNjJ-xLE-gNumEpj2hJweXW7X8TwV_Wvnsjweg5XUAgAckDGo9vYXnRbEj1c7w.jpg",
     "https://cdn4.telesco.pe/file/h5WvxAuG1Cq4h1Kl0dNsWM7eXAlRmiHm0V1ecKJ5Vi5NMEVvDyzsNzx391figA9U7BdkS0CEUP7JRVxxcElRvz4Wh0aJ1VwuUWcNSgqHPrFU18IfU3NtHgfK_SNFHahhvdSoaZ9nA5cs-_3K1Z1Cahmuh7qdxqCZqfKcSa-8fefFyJnuhNa9FPBq5G0NvsmpgAqwfo_lkK0Lg66M5dRlxCyDk5PCKYcwI7M7dTfMGXMafPdCplPFlIR3vF0yiYt0be_QyEqsBlbLm7aBATZiAA-Bbp3gZhIJCqQZFeTZPHYFf90FGOxxABxkR26v2Gyg9B_kKVtWYe-k6CuZQjlodQ.jpg"
    ],
    "date": "2026-11-19T09:45:18+00:00",
@@ -16919,7 +16989,7 @@
    "price": 7800,
    "images": [
     "https://cdn4.telesco.pe/file/PuJjEjBqd4o8BDye-BseHFmSYUgZou3JfIQOVGaJosbwsnmD8c8FDpjLyRYCHL743OTs3GEubQtjtkudv1encOxZXQcJKMrBJh8RqHGdo44FwQI5dlfudaT0CULjGSwsNxioRZp9BQ9donlBVr7Bl-vRt4lyBmLRJ2YAJmGzrG_c2r9UCnPxLt22-dYw1RmCvmf5A_2n-pDZ_QPsR3Pia5wXW_AY7QQCq4pER2YG4muSDoOwLlDMw4u-5dLC4IhfOGFgQfdTkk1wGz3Sw7FeQ2TxW--bwRO95bDpU7FSf_QDTmAjLlJx7OQPoPBgDmEcCtaXPnRGFFUDBiOZakTwVA.jpg",
-    "https://cdn4.telesco.pe/file/dw0JrPoNNxGK2LFM046GSPcwvXKJariPz6TejgtzpWdYta8ujMaMhkJJlaD8J62byDOfbmrRK6NrvtKjEDB6OiyFSGX1sTNU-KIwumXNOvm4p9G-STL-gUljTCMxuTxmaFh67Zu8yITQrYPWo0Zap4UX6xiHcnpvKBuIQ5RjC_URcORW8GLx9ycbcrIcw4pcfaf64KpvoXxhjlk1E_0hcbJE1orL-kv3O8z7oX-sWg1GYeOUfLGRvPVomgJrDTyqLp2Xiz77SN2w5I5Z56UlhpheNU1ZDic1WH_IXG6UWH6YDWvPG9Vr61GAoZaEPPPQKKlh-yYrbVyHqWHYglY-4A.jpg"
+    "https://cdn4.telesco.pe/file/RVs5cPIbGQMUIO4hmxHuMIxLrdSyEBszWXwvvNjmqTrmm30gZKJ6jZM8D-N1rqrQCB_PgUe-ciLeqZMsrtoXr-wUywMFo2As9qfA06TwNaxZrJTf4SFJQ3YYQR7JsftD_mJKk6WoynPHuGTOmaS2iiltUrMK2N_if2lflDKF1hOz5QPreLw3r06onJAxt_-7JTufXpB8LZPAxv4Lr4nYagS295fHSoSLlQOp3Dc0GLkQS_OV5fXpBn6hG8WzxEWzydd26jDXqV-kjyUymiNeDVXnPha70PYcUQ7qtfnZ96OKikM9_4PpQg89diBNfTFr50SEv2bOZ3kM5_7_dcUDGw.jpg"
    ],
    "date": "2026-11-19T09:45:18+00:00",
    "url": "https://t.me/orbitreky/1974",
@@ -16938,8 +17008,8 @@
    "text": "ID78653\nЦіна 9999 грн \n💥 Нова ціна 7700 грн\nЗнижка 23%\nSportop E320\nТип навантаження магнітний \nМаксимальна вага користувача 100 грн \n8 рівнів навантаження \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 7700,
    "images": [
-    "https://cdn4.telesco.pe/file/vfcaHKM8VJJ98aGiR4HFHi5eoO5Ukx2qqxXuGHXdddGVsK47r-GmGesJssnfT_AnaW5PzrulNZAAS3WELgCBGRN31FDssVpPdlxGoC8iHrseZ-Jxafm9tZiBb3ogxOxqZg6dUhGXMiAG8WHKP5hEvB2IxcCgU8UsI8w_YpbrpTDW4KdBV2XQBZpaWG1R43SH3GkPlNzNfAlpUARUoAozYGt7fZGYEn6xMH4Q6nsPj_ULP6ucdnCh_8tcp2Uk5vJtVqRe1eD31TOwjLShAHbRpLE3LdQ5iEkf1QpulXV1YJRjTqaf2lpB1-jLbSPSzDbMbCUuRAJGU7A4t6AxMDHT9Q.jpg",
-    "https://cdn4.telesco.pe/file/V_5qbccjJb9A9ZziUZsd6xaFFLjoEMqPsRqUb8kgbqzWq6qwvv3a-SGDjlYOQ0K_l_KFM0bUTcuRzE9VCTusvEGVzfR8fHLBpELPcDCQXWxU23So23ufUjhKvuAQxu4nsPgHzUK-x2OjbVzHhl64v47smOXspUMCJq3rMmNnbimT5efIU78X-bZ5DIelof6eGBvOtGwMnx3Dre19i1_2hwNi4cRrOyxoMk-U4lWqduDoUmdSkpXKI6NwhTtlRttNgoDVJUdLWWCJjj3VD8Q4rnpeAlqVxCHte1mdVColmiEsV4yXGJI0au87Uh92prhbm6jSYxLak3-t_D0KM6f6-w.jpg"
+    "https://cdn4.telesco.pe/file/DzX6eAU7Rb4FlulJo7Q9vMQCL-SIFKz8gNGmz62whfOte5qXh5VVeBjmgNxL3v_sJ9bdigS6kNNUCBaY4-jNUeNTxNO-d7G0OFYxXwSKakO1WrzGtsPzUgGSNr5H0kCtMz1gYLNRYWQ_GI_JkeaDUQnkm7QdhZ4h2vg_Ypbr-1tVa7U5Yr6_ym8iJLcHYVK-6gRvt6he_gKESAx4esQn5QUDTFqHszD1Upycu1Qw5U92A3BMTU-x4LAiFAvYBWRXubq55cdWnCi_Gie6_odUe_k1WwZoLcHNrM45B9zbbTeMxR6JBaiO6HkCBrxqyVJPjf9nqM7yEG7pKyp1cRtziA.jpg",
+    "https://cdn4.telesco.pe/file/ctC_M7u1VKaKpWqqRv7lV-Kwh_vJmzOOdNB8Q2o85LxbX1bpUVTKHwfvhZ_cbqv3LYPr0EnXSiT-BAMfKgeLGziyHHSK8roVFRMnGi7mSfJs0EtysYfer9QVx88mj80fFAsIr8Rd4GQAwxU0WM0A-q7tT6ZHjJp1LZa6Vcljrv2q2UolA8BQEbtD0uMI1AlcK6hnHm6Bg7kASaRDtamlRjAYbaBYtFGHnECusOA2GOlw5kgOuKLGVCas6UyAO9_kXL5aArgbPmnDL6xhJm5Qo2As-opGCasX9rS0TbMe12RrR8y8XfO0lQ9e51NwVmDFUxKYmTr2YLLp-xnmjyK7vQ.jpg"
    ],
    "date": "2026-11-19T09:45:18+00:00",
    "url": "https://t.me/orbitreky/1976",
@@ -16964,8 +17034,8 @@
    "text": "ID95355\n❗️СТОК❗️\nЦіна 22 499 грн \nНова ціна 18499 грн\nFinnlo \n3194 VARON XTR BT\nТип навантаження електроманітний  \nМаксимальна вага користувача 150 кг\n16 рівнів навантаження \nВага маховика 8 кг \n14 днів гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 18499,
    "images": [
-    "https://cdn4.telesco.pe/file/Fh2OJaJil3UKWozoVy95LHlzl9-gMofT6Juba2FDGVm7c7iTWTpP2d-zAU-dc6884Nt1BMvWNkBNMAjIWUAbn5To3EwnHP3yMUklQyjXLBxLgM3IiHv6X6dctigVRL3N8-535G6dHtXlKWkNAW_h2Ie3ijcQOyHDN5N01ZpdBj2D9QUFYuRvtuaxlZLfBamX77nJ7dkv_xxGPfnp765AHIYwPqNeQLQtdSCIii7OKGRELlX0p7Sh_jWZ7Q196yrdyjThpJ5l_moDsTGam29xrZPyrM4pugtRokn98T7_Mn-hjJbwOt3--IDoyA4BvGy1v4JbLZTODJxCrw9vuhjrZQ.jpg",
-    "https://cdn4.telesco.pe/file/raqU0NHkymhYj07uERBIEh2DNCsT-8JGIcW8OlAlOUuyPcVfA-NsYRDVqzQ0qYQhdRJP5WXc-euAZv1Mu76_I3jYV7rTHmk2dzqI1GAfxOPagAhRlOTT76pP2D9LHl7pzRVytAC2zpcWRrfFNhtwbirv3ucBzhZC8GPZ5BbYpguQrIZf4t_zlenlFey32KQXKejNx-5ctW8auwBSgRavoCqDOwEgHeDlmfx7h3M3PVq8diCii4kVMTjOv9EYQXt2PvusAJnzT-WP4jnUhlXabSyismL7Vq4Jird7pXCOXyqbNDxhFCb6UuqRIjC-OnlHYgw2O3XwRFpfOJRkp0Moqg.jpg"
+    "https://cdn4.telesco.pe/file/YpY_6bPoTX615ROYHpMOgnKzKeLUZYh3XFMZR-Oebm7B-Qv5am4tpgUfQs1zjDaERjqnY9N9v3NzxHYSiEZ82UL9NG-okooLIBkNwDKXu9DJfplakjgK-2dLCLGqZUM4LA8qEPOv_VhovP3f0F0ZLd6K1lnD90eb9SYSaNNf_DbLTNpnR94Iq2z0pcfyn8LYfsJYYOFNVn4X5hPWhtc1IJjzp5O2UhQVsjI8XpbUZaPJoK9AwdaB4noNAMF6h3qMN5ZJyiazyXUuD1CLSb2pnCJbhBDD4GggoAdcp2pwZRuCGmiAVJfxCF8BKRwLoS-iXg-gX5qJ30KWJfS3oEX_zg.jpg",
+    "https://cdn4.telesco.pe/file/ontVYcf502lQJyKQ4_rEAeosSb3Qpzx9g89m-hrMDTo4DU17fOHyQkFAicWcAqxJYc60yyxioTvnQRbXazVfvcapHqm7sKfSQA1OLawiT3ytLphMq982BYy1xcbX6B4_-mmqwduHJRSxNHBLVPe35BcNu4OxX4FmHh81YuL19l8W18H0HoWzD-eRqV_2qrjrvUpYE1qBm8Ll4ewZEZFCxPYp1OEZ3OoLHSwQ4AOTO6Dk3STG3X4fGkW48WOfroTZ50j_Lq85zdPofAblfjyQSc0-qhwS7HMZ34eRKBc_Ygm2gjIYb5fFHtGHHAjThu-TmX61_7xHva_lOsdfMxh1_g.jpg"
    ],
    "date": "2026-11-19T09:43:03+00:00",
    "url": "https://t.me/velotrenagery/1036",
@@ -16985,7 +17055,7 @@
    "price": 24999,
    "images": [
     "https://cdn4.telesco.pe/file/uQElVAJ4ql3JsLelvFcQa4Z9jUvPHKfdw6M4R5MI0HhERsLi1cvNfAjctrKjIVO9__eYGUI4CqQRy86yadhRjPF4vjCJAo8a2dTtJq_of0IIqTDzBOvUokzXosOWbqQ42NPYlDVW4BHX-BknvlqBYoCnixIprztKKLE-txJYzVTDaUXVLJw3mPnvtWa19Bq0BbHmLYPdUl38XoH6pzRDEYk4CUAjPF3aHof2kUkYYtG2LHGh7E_t2lQNMLWdCjNdd3yLELH43r0lRZgolCzq6eB-mZ2HY39ucxFDwc2UUezNuINoDcbWWJ43VQFovwJRPuzj4G76geDdtd78QPCDCQ.jpg",
-    "https://cdn4.telesco.pe/file/qPPJf1-wHXuRoDz_QJgQlCMmQAHS9TDBrnbIRk62vlPTx4O57uFm3AtYfWeAl9YTOUyx06Pn4xWyWUByFRKNMzgllDmuuYLcAziIuKiSxZmXyjv3RBruffor6grIwEdSSAm9d_Syq0bJc5PTgbQW0DW3JoavX2vVg9VhEIxRCr1a8TRoYxg4p8aX5sfkOlogBsC5hsBWmXPE9WuQ0ArfRA2dmoVdqkY7D_s-CvnbYIQVAN-PerMxhHNvKDQyFahCqRaVPjuWElf_WhvwlGp5yQ8Wbv-3RCQ1ggV7P_czf66tYxuSjvICB9i893lk4erBWnNQWAxwEjj4t5KEdTCk0g.jpg"
+    "https://cdn4.telesco.pe/file/HZ-GjhqrFxlB-WtzV1pcKRuKeQ9O1BfModRrIAH3pInt7U4THMV9szC3SwBMNwKQsDma08rWVbcABzFFgL2eV6lReoWhGH6OjVE-DGsCNGtGQ4AFKqkecoNE50E3UpK3XyFLL-Li2hCoWj1N-9NtFzUVCgYorQ3JL6dW88xUHDme-suKjWrhYXUYvIWg8WH_ivrK-SYukifr2DYhad5O3uove3Qm8FzeIOVRLNHdhQhe2CQX_nKxm1TaU81T11to1keV3377KTPfei_DAbHVGQLE3XI1WX5I6AogbFiubqXYqkLcyB1qwor8WPCbNQj3ZRTlPEE8exnKjnANJmaJxg.jpg"
    ],
    "date": "2026-11-19T09:43:03+00:00",
    "url": "https://t.me/velotrenagery/1038",
@@ -17012,7 +17082,7 @@
    "text": "ID95356\n❗️СТОК❗️\nЦіна 22 499 грн \nНова ціна 17499 грн\nЗнижка 22%\nFinnlo \n3194 VARON XTR BT\nТип навантаження електроманітний  \nМаксимальна вага користувача 150 кг\n16 рівнів навантаження \nВага маховика 8 кг \n14 днів гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 17499,
    "images": [
-    "https://cdn4.telesco.pe/file/kMWHwvKaBznewPB8qNT1HTqgoWNEwSHb2-PPC7eZI9EXbJFqbSmuBOySLKRAT71QKUgylnUtMuqE1MzHFrFi555I0Qs1cG30WAQFuRV8Bn3Nigx3kLci0tSHkMl0pjUGxmb5y61qHHTfgsVBktcDgTqVg4fNunj3nGFGe1VlaFkyffpyR0aeNbxLcpRKzB9RpZq7dRAP-vv8PrIjMGftdfrlrD2tDxsdSo96LA8k2z7JGN6mcvMI8iu7o5k_Absp_oMj90cCYQk_VqVc9K8-tWLIwtYpa_ImI3XW0-VLMAY7R28reO8F1JP1zZpJm0Vuxrp9ozAI7h4--VxhprlGKw.jpg",
+    "https://cdn4.telesco.pe/file/H8zjhTgmZFBhj8pmRDA9ynRUIyQrtnPsbLSlke5XI--hoKFksnSCl4KBTbhcVcYvvYNx5sQ-nhz8RSV8YTO10ONZ4Rk8kGRpLXdGtzy7MDw7M15VpDpya3qE7iO8xnzPUbW8ADCu4z2cwhLJU9Xyj1Yuvryf7TPl6bLNeEVxv4HY0AGTcS0vXQBB5WnQ95M7PK9dtUl6pPzTpMBtNj2E61obCSkTUfg4JeCGtpCEKEYdnk2Ugxtne0MqilG6iiBzcbW6f63Vjxg2hM05nrhwM-OB_N6xG6mhdMKGxzNkY1Teob51FcgNQkxWGT6bXbcXJwRxS9oFdvAarCfrMBWjIQ.jpg",
     "https://cdn4.telesco.pe/file/nm_IaHtiYepOz3ZnqJYs0kiRmuPZp-Cq_C7cQyiIZO5sO5jkdsyniWRsXX8WBKzpO-ZybImToCOqSfGnVVxuLFAVCHxT2-uPYgMQiFVvAVK5_Ge30Y04hjg4IYGiC_OXdcPjeg7g60ePU0wu-PgTWG9hc0eO8pPhUNNCFDq4rZdCKlw5OjrDsS1sW7qIGL24vrot0bbBfTUMxrgU3vkU9D_x4qSFOSeZuQZHxGbA6mOSmbL7-Wuz891-VHA_nI2CP8hx2Ha1Wc6r03GlPO9jojvGgCOfXMpMGs-zBJtzEHgperCGo8Ciw3Iky2ODA2saWvQzaNrlPMC9wUuZ1JhMLw.jpg"
    ],
    "date": "2026-11-19T09:43:03+00:00",
@@ -17061,8 +17131,8 @@
    "text": "ID72470\nЦіна 7700 грн \nНова ціна 4999 грн\nЗнижка 35%\nВелотренажер HouseFit \nТип навантаження магнітний \nМаксимальна вага користувача 90 кг \n8 рівнів навантаження \nВага маховика 5 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 4999,
    "images": [
-    "https://cdn4.telesco.pe/file/tAnt57VQ6Vtdb2469q1Nr5YCT8wAX49_XbEA5qCNCBhiUlclPWvm2kJVpE97wWEGks7LuI-2zx0o4j09BPliaAke04zcFTWEJs8D_fhbHAWyBZaLBzr100_bx_rw-Yc4DwV7LwpVs5Dn7g5dXM84rLAJrfQOUk22XUsUqPGC_Tp1XfDfKBE8UNnefec2c3SkWakAzqOvhgq2BUI32ikONBH0e6CogJKMFpK599Id1TyOT9FMi3RkCh_Xo9CK_51mgHTolvX9IdtdBzMotn3iYpnGfRhOF0A9MD64sVVyLsk-igY6L5gV51UI1Sky-BcDg9THYVx5GirwshSUpWrkrQ.jpg",
-    "https://cdn4.telesco.pe/file/rem_SEYW-NlRJD8zBQ0crRaa3OmrWJVthINHryQ13MOFduI29p1qIjGqZuIOxxWc26HsrrdWJSs-TAX3EqXTw_mKdNZzV-lW1Yd627HtoLPhAQMTzm9OtpAIREBldjhJyC-O-zHaDCCUV5RMLJn6HwKnRORu4roal40EBJej-JzD5lIwDDKr-vdPePGo-cu_V74l8qrf8QAWUaeh3SJvYS86fUKe3tyJuGbr726jQd9x2gSuhog5fW-yzkkSnNd9gD2C8KLG-U2T2cnUHsF2xk5yKmGsXwKv1Pd1d4BmsutbXsPdJ7LC8LWNcWnL3mq1nZkm9SU7T6-mzzoIPAWUTg.jpg"
+    "https://cdn4.telesco.pe/file/vBLXq5Nwh8lPkID9860Ykcaj9wcUNUq1WDuIh4uFNKFcXivKOBCMn9WSY0NhLCzQpx7unJWCbFkYnYSoxEvceQxpSUOF9NCJWUXeR60_RgJN01b87gOaWYb3eXcwmo2-K6OQ0P7ZNbvZ1UHnndpnEXeAuD8ZuMzAK0mnC_XR36iNxPx6eXdmcMKb5tVX4OSQ8pi8dNN4xMwMx9IlS0u13_SGvbq7Pppv5Yq0Tbo5SGOCn3F0s3T5UerwWFtLN0Pwz54dLMe-XW5S8pLy0ONvqMjsejrbs4aPTEDNllWHDfAzVr0nOE8GS5lGl2zkNeQFLHpOa-6Ur3wK0bly9m1RHA.jpg",
+    "https://cdn4.telesco.pe/file/l60gCVg6nmoryVR-8R-SPySc0Y8Pq_lfC5KlB56N2EJE6ZYkRzvLF2R2KWJgwAamUYp595RHM9Y2c48OMZ_NJF3igAHBIYB0hmpYPi85ytBefK9N7oKRfsnT6tf5kntFX_7vkAJ8omFRBH5Un6dDTmi7PI1iyiG-dLn7cTujBfiaGvbS4KVMf7iTHJH5rqialM7-Mjd0d7Fk0rwHzZWsRlS8oAHW9kCgQiuNJc1bvCVBzYrlhvQuu0qqZoCSNeK0rLuLQW6ePOv58Bu2yQKuOy5PYSpcRtn1V1aYtm0DYpGpmdF7rtNf6f94Axu8ijCZASc0TPUHurz9mmaIzKHsAQ.jpg"
    ],
    "date": "2026-11-19T09:43:02+00:00",
    "url": "https://t.me/velotrenagery/1028",
@@ -17081,8 +17151,8 @@
    "text": "ID81276\nЦіна 24 999 грн \n🔥 Нова ціна 17 999 грн\nЗнижка 28%\nNordicTrack GX 5.0\nТип навантаження електромагнітний \nМаксимальна вага користувача 125 кг\n20 рівнів навантаження \nВага маховика 10 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 17999,
    "images": [
-    "https://cdn4.telesco.pe/file/kTZcKdZ3Kn4cpM20uKBHipW4dMC5lkaLo1vxYMem5LoDLK7DAA-cnXU70P2E4mqEBfBDqcmyya11aeVEMkPD7ZoKoOZUPccstS1BfUpvR1eRzAr1BzHYgsdmRLiU0sZvSAlJWIx8rHhioBEPPnZpWdb1mtimrofyAfuN70DODgGYPQjqXK0D6Pz1xXhAwzCTalsOGZODRd1ltaSNz8CYPl06UYU0edphMgF4n44xHI1lohYvS6tGrq3SksKE1ImIljPMYGeTsy7LRoYVr_SPgCTlA31ZNqUgWVXPE6u-Oceh6AF0o2szU5By4o5g1CCRbPL7Y5c5b3-ZUSjyn07-yg.jpg",
-    "https://cdn4.telesco.pe/file/P0JSsrnDSnlAWza1rSBkNFpe15TI3OyxA0iHY97RGTQeefkmbvBoy0VHgcAKqVW0NyBJnLAlsBysm0lIthW13gZZzKXGeWundAgSECWxe6P7qclT2yd0taN_tsZLgiSBNUuZ2VXQ7NTjk5gQS-3CZn1gk7RxVmxo8cddaYjLPFGDUDx9XtDAZY9QkLUjXakYXZd-BrLW4ZtdGKDwJOaqeJbpdpnpTkY0hfa77w4UUoXluiHmiAU7XrF_t_lx_mM8lu4QdG3S8aS1LwuwcqSw4-hTlr0CwNaGlsp2C8osiZOEcztrFiBGoGoXB32BP9lTcbqSAKrqzFS7ufQI4I6Taw.jpg",
+    "https://cdn4.telesco.pe/file/R3d5xE_MHkr3licIR6BvIYIBLa7Av5L1karJ2KTwFzLRTiOi4ZnPsuvfG58lc1hpvOjZSTAjlU-CyHkfAkq6PrYDHdBQ-GemzSKgIIoqxqS72dnA0_hLDLMNTf_nuZjdPCs8NXaRcDlk3Ge3teqYOMUO4tCgz1iSaVZac_rRibKIwUa2gNwYBGAcQlRiMeATglBq6i0Vp3P7pNDdMJaZnPXztoH4L2ZvdAamKIPsIUNnOUyS7MAiB93fXtx1xUFdN7Xb9ULVP8FBwXQbM4fCSACteEXskTAJoV3HdK8T1Z9Ojf9-6CvRDQ5_RCC9ONJovdaYqc8DYIW_JJsDpZvKWg.jpg",
+    "https://cdn4.telesco.pe/file/OLpZHKYLK9j9cElzNR-yrQA89WZvnJZmRBEuAqk0Zx5WZDL8LCCR5yyuNtzQLuvSqVlL0pMaZP8DNx9wZWVx-FU8dLcbhN4mCMCXGE8VvUpjMkHUdouFxm1hZwo8aTmU4oEHdnADAvJWVBn7hM36iHPKeFCndC-ytFMe8KbxOilXXBKmjXjp0Kfmax6HKndvZFoKc5aHVreY1P5FojfgIhF-6cNwoUBbk3yXEULcQ2YDLHW_Gjc3ke-SXE7pG7r9q0fi3qdj5lW9qPCOD9J0AefkDoMIFh3_1VQneJV5GqitiGN-o4azJ93A6tyDO3ZvrMjVXR8yMbbGcgVbEku3kg.jpg",
     "https://cdn4.telesco.pe/file/YUNH9JHop3V-zoL7dnS5OsmSNinlZU0TleuSdIIb0FT9V7qpn_ZnntKO-0f7Hha1KoMygAWdpzquByzlnB-R9Z6AfY3kqZ5exgzK6WKJMfakJ0Oiehf0VpJwUsk8oXups5RxK8Cno_C3bM6q6XVqqkkhiRwBDB5kxiDpRzvnrLld9IEcWPMvZuGG13p5CjuRAoAv62XN61yeGeOjKW1dT9j9MTK97rfi4KTpZQ4YJUnvdhVFqHyLiJAHEy-qOCtjXtT1rmnv4n60_EXaLQNgZm9ap_y1CA6jz9aXFBhY1K-GGSuMtIoH7Mf6JKamc4RVnPpMTAPEugSW2t4CWb1yIg.jpg"
    ],
    "date": "2026-11-19T09:43:02+00:00",
@@ -17109,9 +17179,9 @@
    "text": "ID104038\nЦіна 15999 грн\nБігова доріжка\nDrumFit WayHome 1000 Runner Sprint 07180\nТип доріжки електричний \nМаксимальна вага користувача 100 кг \nМаксимальна швидкість 10 км/год\nКут нахилу механічний\nРозмір бігового полотна 105х40 см\nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
    "price": 15999,
    "images": [
-    "https://cdn4.telesco.pe/file/v97l4qqlTKzSiopmb2YrT7kYpILRCqE1B_fIBgu8Cx5AIqa2ZtrJZw6zel2u5Qj2C6jeeaX3T_yMu1udK_1kw-O4X1wXeIXnFFdv0T4LznrVsD2q-XZeAhx8EPTVFrEJzpyHGLs9VJK-snE-wF1Ba7Qq-98zNaU-u8SgBh9-oD0lcEXqW0hZvf6X2RQ4mqfO0kY4Lcqx4yoKJT2Cf6Dil0MTI9OHjv_459uCWHuz30ZFdPiXDF9huqRDQm3QnoANeiYqxiBjdaFxmjB1oLiW-U90d1F9OOOZLQ_leOzutQyFd2e4BbqMSsLrevrP0EgypSSUpMM2JaPrFiMHQv_d4w.jpg",
-    "https://cdn4.telesco.pe/file/W-1rrzsOcFRVT-AXiR6UhTYVhxO6NtXMF32Q7ahzncjIWYqJxFciSGMos3-Z9L5yImZLXCDo71o8dmb5rGw8XAB9-Si79k3yJXl7rBJ5_pK1RJP3P0W0f8oxj1Kc5WxZyBQZi306OCL4jkZvPWyDCoGy1CJVcIMTrnXUksYUMJcYuVFc7Cr7OqUX2eNJg4Z1aZcrRI6m4mMUDI4tuzUiQbyzUscTqxOSl_XcIo0DCpgqfcI2QrEnuA2KLSzzBxJCrSDBfTwBE4k-zUpCtVQYUj4B0qdZsvfa0avEzPNB_ygbbiS3lU5P5AEOF-sXoD47ffDDcJCUK2f2kV-pEV06Xw.jpg",
-    "https://cdn4.telesco.pe/file/LMsgAXhwcqGupHx3fFTfpBFJ1pq1Jg_oQDQbXDX7yOCZ23gSg_jz77I8TcffF4jfyqjwyIym6JkuzQmiskNfQjSGt1hdVmY9NnVlyM9_U8dm1eiqTR5vMXLqPoX0rvlxWH814aCQTrkPRrt6XvQZqaLB5TVhwzNQ-51qjg7Y2WBGvMYuIh0E7HJrNTF_4D0n1KjIGA9rF1eAElQ6IAOdJW08EmjNyA1K7qVotrnSEZUN4jqPZiXiXZC_3HEaJHJIjV5T3g15iYHlpqLZ_gTGYS0ndFlh5BDAmEZHm2yNi3NRiC3axz8oshwG8LOVI3yGt8d-91Cji3LEuxGvPMMkwA.jpg"
+    "https://cdn4.telesco.pe/file/tCxrvadPzGx1f3uzkLO-HBbQsaNZJQWm6E27EKFSFjsSJj4ZGFYA-4JDRUF1QH7DAP_M7N14gCMBUjmlIqJs3lqaQw3orb7KjXsatQMtQ8Rz5NfRaIl6rnnBG0mRbbPEViYdXBsPECJwt0KQWz3vhZ0QPMqxbgfkthfsr5YqOHPKMLoqNFoZLCdyI84Olp_bYKJoL5Z7YpV3ojNuzmA5sGiAwjuapBYY_SykkEUsLtGpncnqF5vEJn_XFpnPY3HBa19lA7a_qsJpeZ7GT5otKr7DvVAVeP-ffW1tQmx_QyDDI9BA2uAdBRJTmN4hXG76HyWh84wvv_BGki9khl5-1A.jpg",
+    "https://cdn4.telesco.pe/file/U1TS66Bgkh7xon2L-ysZWZEebiOREyT5-o3L_eW7BcmJ7OegjPpk4ghU_Oato6PbN24tQ7uUctYmCcetdOgiDv6KEYIP83WFaeQlM-qbIV8cdbpTrKdNGw5Qmq6XcA4RpaKxTy-xggOoxxEebBdP24JBsSn4sE9qRPSN4DIP3YDmjopk7gXAWTxasEfk6jivJTMjlMNlCL27GoDCHBBHUeBjJemCgjWLtxYK0b6xr3RPHbZlETgxjm9madEE3OQ3Yiml9gR47nxMoSMNgc4JfymSiVXMF_1x_N1czEn-oH8vziNvPe6EeSLlJV_YkpdGtYyZV1JKZJH5JZnuhHBdmQ.jpg",
+    "https://cdn4.telesco.pe/file/izq40dvMr55z8heVh9BuSODiEuJk6TH5j30qlrAKgbHYaD1lTBW8eSAo9uexKnc-v75BhodOPYxt9mt3giJVRfwaDwNfTrq36N9uSBLrvzEghx3ZopOmPJhKMceaO6IBqf55YPuOQxUc3DP4pUyqleFeDDVMatPou4qMqb5pOuWcPQT1Ep6DR-DLAWN4y7nQNFW9I2p1gF67bTDZhD6keg5yjXldSybNI2-mh7LzA6RVaQrwhAIICLNfAhUTtz_WgXdzX399FiSf32noPs_-Aqf891D_TP-ylpZ3z1kjDeyHVyOhU9SBJEd69Sg91fOf_fb3hO5FkZBcG1NlYpnoXQ.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
    "url": "https://t.me/bigovi_dorizhky/1410",
@@ -17131,9 +17201,9 @@
    "text": "ID103789\nЦіна 24999 грн\nНова ціна 22999 грн\nБігова доріжка\nMaxxPro F60\nТип доріжки електричний \nМаксимальна вага користувача 130 кг \nМаксимальна швидкість 18 км/год\nКут нахилу автоматичний до 15°\nРозмір бігового полотна 132х47 см\nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
    "price": 22999,
    "images": [
-    "https://cdn4.telesco.pe/file/QLU7pYXF3YNHfwf0-gYsbYHu4ZZ87JhE-xrxf3A6EoVpF9XzgBhB1aukPXU8okRVpk5zKmrnjmZbORpi6tOjRmxZ3g8hJp9J04mFUbL5zs2bi9JaIfOKpXDkAYGmnKeT-5hhc-6-O77ylE6NpHKF38n39fSD9f4YsJXAVWAHEsIQDjMUeVev8LDIICNKQTWRtfFsqF7-hghTlw7HRu4h_9ZF62m_sc9qGYeZ1Pi-aA8LiaExW9bdWl_TL60K6OSxqW8uPybzHM8waNt2RCHTRCEjWMUh9NSshXJHff-TeNP_7was9Ezkz_HX1D9fHvBGqYZ0gehhNX5Xaz1r6GFVjA.jpg",
+    "https://cdn4.telesco.pe/file/pY0BVpDMiswiLl7k7cyeT2z1LTv5hWxC1PWjYrwKCNjg1Gw6GyLhdbveprOgwv3HQGadZPBKisw8mnSv22Fm_donZ1I14MSGLXQbZmmrtJmVGCcWkHZwZyaejFewzcVmXGiH2hp_n_jGBdgBmwbSQm5Z2d1bcS63mzC5iONifLuxnWHylq2i5GJextPK0yEJc0tJba1GB0CNStBJHd_2i-mfSB_t3svnzhoiItcZ7sLI-4loybsr2OZK9VznhTXrDqk-NYJfnJhpUItsQitFV7cG48tsYXSmbiGf9pb7vgHurAYiy6Pe6vmfmuo5Xq8rCkQ43nOm9owmtRuj8Dwt-w.jpg",
     "https://cdn4.telesco.pe/file/FoNTU3OeT6bHz9FfF-QH2KUn4uUWAYD9U5QBX5x9nYFUYzF_0WedS7djQ9JuIfDMVgOV1XG2X9dKWv5DE2R15DX_MCTOxgeXlLwLxKrInJwE9M0xor73PAx3oDQTDEGz7rdC-ywb6Lj7l20NSJTpVG1oezzove_mSWOBNJ5Wh5ta4ckrClEzQP0_GSg8w3vrUJc8H_oaiUBI5wHeW0YcFi0RoLwjRpMEtrj0NuMB3GxXXE2mGcRYq0P2BU4wKy4AThNyc4VYd6r6h57Uqc5Z5LK5onffnJhxZuHIo3BYbpsJKjf3TQP_Mbuaqf_-Qv0rIu3hsxZJRRJZUmcERlsBOg.jpg",
-    "https://cdn4.telesco.pe/file/LoHwjjx-TIChgZ1vKODM40i3RbW8NI__XhFOSmTr0xzLAYNB1EiP6kJ_Qtnv8nSEvFFIhjrXw0UPfd6Nd8Eq8KkEpfReXvM81Xf4J4FuQIJCZEWIYiS1st0KZGKyy0yhsZ82QxLGYxwTYZN16oGCAOG_P0cau6xA4KOprqqRdK23C2wK3wMr4ZmFwcAv7e7zQfGjL6G2kxgzZiQ5M_IavaSmbpn6tEJGN7l4xQX4Y-PRrj5m0cFGDQRl4uMjM58nz7dmMuoJvQN-kU0EHZqIZDrw4SqB1AIuSrwxh2Z3t9U7JvmTs62Uq0B1SlvjpUbwsbS73HTi9joZTrvaO23Ruw.jpg"
+    "https://cdn4.telesco.pe/file/bQ2rDqkoFqi1wjPCkS7EdW_cOB4TVoiBlFTyP09g7Sz3o8FMjPAq96EEYhRx5oFbEVtwVJZ19xAdmeu32gDMlo64tFt5FEMivCDukUM1NI1n-NXWrsyHe4jJzt3x3HBnu2SamscZj6EyQ2t3pnqLqZKmcwK7Jc5o3b7GwAp-8gvxUP0Yc_u-NipN3x6xtHtaj7xkbMWujkm4lu3N5RTUpO5d8xJLne4OgaLW6twgxgPykjgiLP96YLEFr7cKslj56832kXnHS5_9FOHf_va08mLBEecuuX5kj6aeX5zVHPH4KDC-O4PNimXAfD4eq7j0KsVmtelQKUBYB0DDfSuA7Q.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
    "url": "https://t.me/bigovi_dorizhky/1413",
@@ -17153,8 +17223,8 @@
    "text": "ID103874\nЦіна 39999 грн\nБігова доріжка\nPowerLand\nYK-ET1801B\nТип доріжки електричний \nМаксимальна вага користувача 130 кг \nМаксимальна швидкість 20 км/год\nКут нахилу автоматичний до 15°\nРозмір бігового полотна 140х51 см\nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
    "price": 39999,
    "images": [
-    "https://cdn4.telesco.pe/file/YJXvOrapTvtzLCLbDCaiv0x4T5JlqA4YeaSpr6fT-W8cgDeIBd8EUV5_RY9ZO1L-5AqJKZESvzjzXBG2feDIGKqXjtZihRe75-GEE-kKlz1ognRLbdRSKUELyPZ59pFq0s0_o5m7U9ikXXbSnR8uUB_BeCL1und4TDSFo5WwgyOsoFXXmEEAPPC3JMsS2BfS0QsaaaKetljzG9kA_qLBS9mrB996bPCGNkkfRdnxonwEcuMuF5-aKb9NC-jWwInfHFGdMErTvxrBI_MFPV4YM-WZsZbBHaIQ6od_scdgK4TT25hfYi8eKrvcEICoFcAImoLNVjyV8FchPBGjL7B0QA.jpg",
-    "https://cdn4.telesco.pe/file/axJnOqZETpfUeauABusDZ1ofWTwQwxXpQzUiB6q1C5gMGrXf1lX-OAUaPP0Im0sWf2AGb6dd2V_NZkushFxczfYrVdcB6yFkVkNy1zQijmCmuFrsA8nIZS_VStnozVFsMY_iW5CxbJunMwRwuDgDp3CMBUt3zgZ7Bi4t4KRZWiQYs9VSD-KzPkEAEFi2AxOlVfhU6Wc_KPw4H1hRc1bBOCsCvD1GDwwhJ9k2dcR2Js2wf6M7A_np0mgoS2ehUZyZMhEXdM1J3f_6QWEmv-M306jOvKDF31C4sIHZKQwjL9U2ysFG5JAxaftRCTQRibQnAmvVOuLROLMGIfAuo1gNIQ.jpg",
+    "https://cdn4.telesco.pe/file/JATlJ3lH9E4YPhmrbn7zMNKJpFaQ1Mj78dtm0wRACGAxrWE0vFvVopFd4gOFRZV0nEhgxs9E-DU2r5hex0WpsQVKOCvi2yUdXPV7wBRTpMQnj0eCQtmUNcWWd8ghuqUKvrk7TlYh55gd_RCD6cc7KHIFai2I-DuCrlJYRwL5zz7-Vv2ukS9KiaVU4kuk0vZJx_5rShjI_PNWAVerk7nz90zjuRTd0e49T-d2KXKOcczH93C1NDritNXxK1OaqUb8rlmsyOcxFMHas4M269v7Lwnb1B_fLKnvCW2VnWbGR14TzXXOHsuObDfA5WjZ0zJMUgBPsHA3x-cm9gmK4nUFMA.jpg",
+    "https://cdn4.telesco.pe/file/UCJtYmj5-PTi9PzDZcCivim1AP_grK2ppKqLe9eMyXlP-RlYm8870XCFxA4WfL6GFFImMCnuqVLGV0_GtL_d4tW8jShI5KRyWlPqoVnmSlKkL7kGXk5ShrZlNdVYSiVm1AG5GOFzM3bZqYKedwUIwaGY2kOZulBrABWS7-GAnDWJzCCALj9pYlhjIX8_QwB6-5ERYljV6AR9UxnbueySklLJgSWNt9iZ6lJzE0bS9sOKglWtzcUvtF0znxCPYl023imjCs_ynzs8AWZpGAlYcdr0hdZC8u0fn_wyX5cppo1B0hfhnUdFqCGItKAG4SWel8O7TJ0AdkljqLKfWX0UEw.jpg",
     "https://cdn4.telesco.pe/file/HhHxHReORYK58XyjVZkwBrBSBMXdIRUgNEwWcSfsDWcdh-b_8XVMX5LD-WqUePG8kdnF7GODCczdZgF3wdnIts5k23vtYOJdtWqH9uHHURfs2h2UkO3HMi47RenM3ppfqPG9lrMcy6dm4g1QC3R4Hb1vvsOtaq1F1hZqj3qU6ZXR7KvmYW-Y4_V1obrouY440paTJ0kMEwrl2zrCYwtcWAxSt1e8_nWQEjOWelSokSphn5r8DVTIM_DHwCeyLoNS_oFpvitl6bazIep0HXdhPtcR1tM5ixaCq8v2DHiegNytvqDb5dtDu3l1P7avRCwcJZdPn2ZWVO9xP_gDrBaC8Q.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
@@ -17175,9 +17245,9 @@
    "text": "ID77849\nЦіна 22 499 грн\nБігова доріжка Fitlogic T33\nТип доріжки електричний \nМаксимальна вага користувача 120 кг \nМаксимальна швидкість 16 км/год \nРегулювання куту нахилу  автоматичне  до 15 \nРозмір бігового полотна 132х45см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 22499,
    "images": [
-    "https://cdn4.telesco.pe/file/vzso_jOogWyRP5fyO0hlJehvfyG-ErY6tAXHheygX2CQjCeAj23VjRmDF-nn0szcZv_bD-ShrnIxHgC-EJ3JjKTR2w8L5_T0Ks3ZEa_DCQkQMYPQfXP981Fc_t_xNqNHx_ba6kHQ-tC6tGQ287QR0WU1oz1y4kqbvK-rKf_9CYj8P4uFPQr67JtX6bT8c3pFqks44UMZfrlLyd7o1AbAdDpADuvP0HKzv2DK_K7PrcTpyiD1FQwnFS_iO8h2yDAF8pdOQTPxmH6bZhfThp6F8bjXPK335bQvMiEUUXZ1sw0zAqxl19viITgZdbMbJUPdKlF-rvPpl_WDQr8luGMg4w.jpg",
+    "https://cdn4.telesco.pe/file/VNuwj-Bf2HuMJXaKyeExJmo63T2XAx3GDZzCDd8N-NmQVfQjWU5hXUCGez9qxCrrU-kiVj_Xn--UzRh1A0ryt5oRLfmXWvQzMKC-l6lBDze6EaCpG20VXekLhi0BwTquIagxjUZiGc8s86aMFqiOZgNVp_VN_S3dRGDsEheYchGH0IKY53Yu_55iWDhNkL0sJkeJTF2Tw3T4MEa2PzLpOWHD5KdRQpIpLT9OlQLftoKaZXB5XAEh8tt52DtNfzw1gtRVA3U2KRSptxL3JqeK5YzpMyXTSR-rRxerbUEstL9RWptzEcpcBjL1JDbEoRGWN81rMHiFT1Pg5fltBtmiGg.jpg",
     "https://cdn4.telesco.pe/file/n7wK9wiJJS114fClr9NHZAC1J1c7AGYC6BiDZndGdzRoaAFsEr-AOaqlyichQZy8vufgOZHXO1fsNtor8S5keJfxxwWI9X7TSjR1lDzvJyUuqF-GtY_-YxyIR9rconVlJ-Em_rz8RrHAf9yZQMli-mbDCQyWugl7KW0AaWtJcxu80VCrDiGAyMmz5wQNWOi6TzSSzZ6Q95AbxN-Kwy6G6ur9qgZDsavlODtexJFGtrUSA9HfH8EjvDEZ9puuFzkFGmrYllF3ucyKXpddjBfUnb_MMudHi4043jdlbx7UV54spdqXu0U3o9sdKpmCJ_JJa8vMNXBjNVA9E8m0gTW_og.jpg",
-    "https://cdn4.telesco.pe/file/CgXAq7TPWD8XjmhF2StTETtDoXQCIT94Mm7nPMDO24Z4d9IUL5VSpB0x2j63LuvuQRwZswswMnl32MUvyxnJo7r6z4m5Anwqsy-zRLayoa5OfMo8NuFNDN0F-l2s28jOznAoOMeTCa_Nk_z42anc2IWMoInsdc6yL6CiY0Ycrxp-JrjR-z67qRDxeWdqiJggrWAuAicSnbS37JysznLOn6Ek_a4fq042ogqXigog0sdtWzJeO-1mISST3oNlSuhB2AX6CbCHrcZdRw62KSfmxtIckywO2eHSDTODEC8A7RxdpHFP5ARLZNv-WEnnHb9tktboJ4FulXrfxJXz1umB-g.jpg"
+    "https://cdn4.telesco.pe/file/l9Qv91HBCt5IyDi88p1PSx56ppHGXO5RtgZ-L2a-rDFXBFt5GFQ59t5KgYLlRfmudNxANjStPzLi05psbyhT72UFIYxUgZgFzZxDpuLoJILTn_BY_troBYnDk_G9JngMO66ZGKN22C9zhrCHAfFC71BuBspVBJ0VSDEMAGbLDB4z8Mw0yeXnX0PjwtBD66_OIinH5GVjbKEdW0vIDhMeWm6nwI9J2ue94qF1b-vz2V-3yQXL8rNk8OImDbhy5KXOn0dkfEHlsvHjyZPyg6cT8ViHpnuCEC9f31xw6CTiVrLzcsVsttKSRCu45eHKSGLDtnRr57EkGX6ciCZ5Oq3RWg.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
    "url": "https://t.me/bigovi_dorizhky/1419",
@@ -17205,9 +17275,9 @@
    "text": "ID71648\nЦіна 9999 грн\n🔥Нова ціна 6999 грн🔥\nБігова доріжка DC Treadmill MTM-450\n💫Для ХОДЬБИ\nТип доріжки електричний\nМаксимальна вага користувача 100 кг \nМаксимальна швидкість 10 км/год \nРегулювання кута механічне \nРозміри бігового полотна 110х34 см\n14 днів гарантія\nВул. Вадима Гетьмана, 1",
    "price": 6999,
    "images": [
-    "https://cdn4.telesco.pe/file/tZZT2AZgpsraFFtIyG7Zq5dPHhGPm7Z6MuW8tMdDpcMzxVMDQCSix_xDJhi_TgT3Yy0IWmzLAKCjcJohoRHfz4rEvAWPva0mgKqJRn9eVcouqKfm5Eie3u7rZYvlxksaWfxBVgzAjw4bnGO0MM5-NIukEmM_NeyEdUzdOhSz8i9TWDS8S-Zbqk5pL-DsXrXQ_46J-V78QMyruOTF0jdJGpfm7yyRNrJeYBYg01VAyrQn0u90M64lqZfnetQr5oGf-xy_6JtYGuJEOEHK86Ni--szPtgvQIhLbfyi5QHUBZQtsFBexC0AuqFSGQeyl9LgooydDcdTxq78E30tpqhqtA.jpg",
+    "https://cdn4.telesco.pe/file/fFrLlmg4NMYG5nl7L3vCO4FAdjNZMHGDCFodWgXJ2hT_lQZgaxfTBL420JUO1ZaFKubmoP6H7fqPhgN9R0qsnAJ5LbJQONEOfF706x-y000lDthCgp3R6qLATgDj3Ri4WkF8VaHxPO7uH7sXSP7AtX5DbZ8bVHFeQyNM3qdvvKO6_groDs0FtBCxm8e-Y96hWk6xB20_4AH9QrgeuBX6H1xh0mvib9bTYv_wW43LaVGMymo3GxXr8wAE6Il1x7ZwX8CII4ErUmf9J408Xz9xXHcLpt_DSv_lQJnOPlOpwE_uq5jNI2Qqriv1lxNTg6Q2R2_kZKEB0mgNzXUxGZCpmg.jpg",
     "https://cdn4.telesco.pe/file/fSD5gtHyywiCaXq31jZHYglYMC9Y9YlC2PPnO-e3Hdrz_NXv740uoVeqWKV7tkb-7s4hg2x4rDaOPb0LPZhnDRBL9FoB3n3c_s417SOvK6XiwT44nss2J1iCaYtLWbo5YDeSi0QwtYP6HNCze6lXoN3uy18lfmC8t2bjejtMjPpKYxgKvM11qkRxohzpFO3rLp7SxhfMuz2Kl1mEcXELOIGvSvpsFjFZ6MZcuGGRdw--li3h1Ii-TRRqWfLZP2dv7tDNVa6Puu37GuvbpLKlWObgU0VLm65bdaGethr22TdGbCNMMF_s44rorz6o4DTyoxAhzvuud5dgF_tOncKXkg.jpg",
-    "https://cdn4.telesco.pe/file/fJ1mVtK8hZSfybHQPLr9xqdOkU8SaMBEivns0_uUzX6QXLaGmal06vrqOCo_Y5Mda72WROjR4TcRCyAEZbb0X7-j96KDftXs2p0wNfPTlciY197HtfMYkbtP1RcqJiJLWk-t62pO0NP7wfv4vmqbR9KVNHSMLFLm1HsKtxxYB1Wl1OEBvsIB4ogdiPek4dZtKYndaFpba4m4xFO32sDxJvr1I5ky3SU2BnTAWUkGtUopKGCCObReXZrXXLwN7SwKT9eTjhc3na89IT02s3SfhC1w8jgsnxYHv2Hp5i0laXd4maMURYbJIuElDCIZZN7CBRclVRzy0VGsAWaKp2jZqw.jpg"
+    "https://cdn4.telesco.pe/file/cP1YkD-HNqeMD-pXXkwiziZ1M6l3ecSL3Smuk5qkJeF7djVNasooBWSw40g17OK41T4odfxlft0IynCOSm_w6Dtu5q8YFy81ZkaYZ2rLckxzQVHpq8IVxaQBoNc1zqVTDi6xRca3lwqXPoYeV9Xq1wMcB87hMIc-2tlWEV1CqO9Hv8rXw9t0tAkShdzRN-uMHUtsOdRf_6XpUZhgquGxlb_-eZ1Q8uFlZR6H1dJCfR6h7b_4tVPYMLdNh27u1AU6Kr8X6jXYEQf9sVriEpX7c8GI1-gBWaK5ogvUWwdfUJDlEWfVpw7Krh8-IsGslk00xE74h6IAaQsC8hM-od466w.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
    "url": "https://t.me/bigovi_dorizhky/1422",
@@ -17230,8 +17300,8 @@
    "text": "ID103150\nЦіна 29999 грн\n🔥Нова ціна 24 999 грн🔥\nБігова доріжка\nPro-form 305CST\nТип доріжки  електричний \nМаксимальна вага користувача 135 кг \nМаксимальна швидкість 16 км/год\nКут нахилу автоматичний 10%\nРозмір бігового полотна 129х45 см\nГарантія 14 днів\nВул. Вадима Гетьмана, 1",
    "price": 24999,
    "images": [
-    "https://cdn4.telesco.pe/file/qSxPYcL_fGfO8FUwjRtKA2YdfNQzrcYYWXV3jSShUXcYD97qp4oYHCwpN4IQoR33pS6ajlTr3q2jqF6-iLlFeDI9HDUpqxsR1eer6_tz5aMBPUTI4W9Z1RdVqiMWgmFuY8cHl6ee7k6EevzFlIWJDSsWJupevYEgnFH_LQPRhgplaJgRhZ-at6fTZ2mOsoGUMSTgO5P9B-gENDnXCNS-YfuhfEimKwvam8_ucvb2Tk5nbXqjNLOoI_gmHro8WOuXVaih9o28ZQXyGNWUdiTqaNypDdWl0SuQYeYrygtHcbpqOejwwqwa48TjyjllQdhGg4ssNefvjRe4sz_KQIEOPw.jpg",
-    "https://cdn4.telesco.pe/file/eypqKXB9BapgdWVfN9qNh4_wqrI3nPzvkJWed-C9RmgCLJsvIvfBzpqaD_17etZ516gOV7YDlGaOV4PcDcPLnEgi6M4zau3-gnZ1mbSsYoc55SjEjJCZTzD7xT1WI_XQmQQdwKc7du_DxN5VOP7qj05zA4KUOJAH8in83NKMz9Qa3gsjWBYtbOG2wczsA9pX3F5LRtxRaktu2fONxqxA1DNVzCrcTP0ru8v9N_7dIb6hQkJsVXdrEfi15Rzw6U7NWBp5f7WJXiCfPmQh4kJi1zcURLH9bnKWW48_1alp_LmemaLb85SR64H3ResxtfN_-DL8ptwHPdDIcczKYv44xw.jpg",
+    "https://cdn4.telesco.pe/file/NniRlJYX7C5vqKTKb_-t-hDDNBazXfR9n2KZy-hJJvpvsmMk4iO_RPGE8ct76wFTq0gfYrSG7i1O4iZPNMZR3kQdOS4XHpiOC7XS3fc5r25utxbWzUyzo-kd-_S5utd2Xt0sGXYvKNc30SUr0OzHmXqq3vD12_ILwsVixDiJ9iI-vR5ITw8-EBcC_9vRQC9usMYv-pbTE50xPjrCvnaXMea8kUMQa52kaWwVHtSnkBv4-xYSqR5AdJKCmZoEXLNmSglNvsuhyUETwL3uG2BTGtGi9q8uHdYrDr1f_dh1njvm3CwCnEsyuEtXUCa56aVkZdLHBd_82s5Sxjiz5bdAng.jpg",
+    "https://cdn4.telesco.pe/file/AyrxtoCMsRyoIfiHE_kUdTk-nsORsiGJTXnMZDfI0m8W-8_2uMPLjtPHs2LBa4tpJOmwS3optEHCEdA1SZRAkoQuYbG9n0eej86XHvfYcwjaTg74Ew2tmgG-HmOVFHownPUA5NBz8JZzOCbuw2E0357FGrQgC0AzIzzLx6rGNKyiGayqmUN-UApyB7mokwqTdKBMYiPswo6dbxiNcKcjnMpsVvlj5iUZz5853jx2GbpZNI3P5gEqy1I9VMuWx925EB4k0lbYqMCwEnxMchoKhrirUumWprg45ItlrJtAjBAZvAYCWS4iKtXIlXpnZ5HOos_yoaxubRqj4wvlZhWoLQ.jpg",
     "https://cdn4.telesco.pe/file/OZn1fhkPOj_vWjhXt9MToweF4227g4aNBa24NRH2VTvAAXiVSFUzMdquX6zQKzXWDVzC7Jg5lw-ijYRkBQ5ujA68S9knHjjNAauaIZ0kEed4uQz1F9CDAfs2VYchH-hy6mI8UiOZjikAtPK057HEXxsSca7uyj2cy-DS1975rzDpmT8iugFRK217q1FbQJuRRP-OuXhT4HYclb9H9q1qsfwIBn6-7mEMFzfaGqDvgVMbtv4J-lC-Gk8wNKxYEDMTLSfPnjsRffNWCIXdcNqZQpJ72vO83bV1EL5YENzdaRE_T0FvX_ErU8o2KWgMoU14eokiSNL9xLbfGLfZ39Exdw.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
@@ -17261,7 +17331,7 @@
    "price": 19999,
    "images": [
     "https://cdn4.telesco.pe/file/mjVb1RBeuwfsjU2ZwLgGekMSzjhOIHnOTnJRYtTu0iWJiEmQE3KO_ZizW9f8dmlmJxaIs5k1uJb2bTCvjfBWuZdS0MlZqz7236AnCjUFSUdC2GELuAPYnXHpbA0Yhn-T02BNCfcsUTNdDWw3BsrSHfyflny2ydnu8uAZZ1rp9TwDB5KmprHodBsTbgT5G_FgPmFnwvrg6NtR7zCHm6BhhPxV9VaSxVOgxojJo2kcvNGKS99TVb-KchnnCXb_oLCCY0uzRz-BTIcz5LEMzQatkH6Lrmbn_1Wlhg_aCqVhNiafItkwZ3FLXycVFbVE7aAtz0Hr0bqIPbfYkCi2T7R02g.jpg",
-    "https://cdn4.telesco.pe/file/lM7iBKuv8E00LwMjdNPAeEjDPBuBLjm0X--yTscm-H0qV7b_rjkk3GlluhL8xmTeXp7Nv3lD-00O9luGtzFt3GIfY4w0NNPVNWbChMGxQA0ZUYXamiipfJImo_Lo2i8QOqCM12MzLOzVz6xQeoUBASnWlHPFyDfbfc97i80NBe8ZMIZj2-uQJOeIE6Ft1sPilAHf_R61cGejSkpwNm_uCBspzbBNQ26m_4dspAO_1Bp-0N6El8hMyDUpgu6tboQklpTvDH6l68V7c4HrVNUCFsH7wMazvFXKd-1iX6ttOjsLZaHMZygtvdp1sOdf_gsxuglDzUWQYetfgWG_U8QDjg.jpg",
+    "https://cdn4.telesco.pe/file/ZZE31ICRvmZGQhNFya0_Va0y3NfyQYI97Tx4sHdlL_seR4pBpQ5BOjXsyNTfGK3xjp-klxg7azVDQXGovwNQEF2BKya9IOPUTkAeX6UhLOxVq0QJsIu2uEwMhZmfUjHrst9ccY72u8U2VjaoSFpyMLadErkRmrMywNEc2pjM1fIzJwqkalQnpSb8E_gzrdyHb9yGNPTI10FVG0UbXfbRQS6AwKwQw2L7qxM_4WgOJDUMbRyjER6tbcCodH-jjQUV_blBdg4OVFXNreVnIpcOrxZMYxLSU2mBC9dHTN3c_zMYlWuyjlIBCCdBo4ff0S-6VQxoVJNVs7Brbzv9kpe_5w.jpg",
     "https://cdn4.telesco.pe/file/X61RTwPYXdFhcwpzu8upWYMcnePD4-YHu8kfb5EkhIi4IEX87uoibyacrjKP27iFIFN26lQNe-hX4s2L-l4h7BClZYuBvyCMZ1riGItvFPeElRwws0BCB0fXKUACQuWYpmKoC4dHxNyjEJst3HlQ3fTq0Nl8TerVBSQC2KvMJ90t5ZJBG93kBbbPUyw4FN4vj7HysNh0malardpAZaU63r1KZ7bHkSgxnFdR8OVMwviJ24GmmZgM5RLPTn7uyfso3ZZVlS155T7YsOpcfbwVwVKx7sVbGvk4zRo5j0QRoKgNHmnFLZgQ7ROOv7ONBvInXlrtEBp5oxkMr8pRVyHvfw.jpg"
    ],
    "date": "2026-11-19T09:41:15+00:00",
@@ -17290,9 +17360,9 @@
    "text": "ID78343\nЦіна 39 999  грн \n💥  Нова ціна 27 499 грн\n💥 ЗНИЖКА 31%\nБігова доріжка ProForm Performance 950  \nТип доріжки електричний \nМаксимальна вага користувача 135 кг \nМаксимальна швидкість 20 км/год \nРегулювання куту нахилу автоматичне до 10 градусів  \nРозмір бігового полотна 139х50 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 27499,
    "images": [
-    "https://cdn4.telesco.pe/file/hmvbRFXkF22-5xTFOlHmWI8UnRxm1b1VcAojQ7gqZI6W6IijiEfH2YlykdEGqCgIgeIaceqYYo_mbDmdRLyYnBf7cbkwui3lTqCqOj7kPwl4ETKHT3bNFPOFet_K8u2xzUluDiO-wBC9CD_StJH5gGVUqY0Y0MQr6d69oxDRRMljVdO_EgKTrR5bLDI1VJtfVzQxX4ll-ByJVNdWc2Nsgl3Ol6MjkAj0LUowqwzPIo6Dm5LLC_x0uQjPMgtLeypf3xKQzQ394__AnY2Kfw-_nssmjEAlXOt8gMo82Kr9cn17FHc-4zRAi3Ov1y26Tw9C6jp6bhTaKcsqIx6HPpJb0g.jpg",
+    "https://cdn4.telesco.pe/file/LaSDM07Cu1ulpYPFXBhU6iuJmH4BMm3vA8Gdbkq9HJCqzneSCrFIFgjrssJ9fs1JGcxAg2OZ_4j6ue_45Vz_ipdO_lmtTAXircnzsO8sGnfOt9fUCY8fBQhl6tVrRqkGLZdsUJhVBMQufiVvSXsV8IqVjnT8GB97sgfejuCrj0aZFYAgJs0Z_7HKHwVPhm3wDzX4yX2GGI0JP5n-t-uxFTBcgj-1Z01n3odBjrNtSR0Drzf3y0JfijMQzwdaOcMsEQPOmbvTpPiUPaeFIZK2EZp7KjPMvq-Yiiv7pusEkc-oy_ImwgdhTzIebXXwpZQl0azNMI6-eIOZSbFuKgXJCg.jpg",
     "https://cdn4.telesco.pe/file/l8t2BzonF186nKWIPRa7NUqH3gHpMWbuv7N4flVbIz427CZ-jwvwOJFP7YcqguxMg3Mq3I_r_6Qud760FsvNO5cyTeu0-9vPMA-j2iTKzr1HMW-gQAK9WgrhDMIB_tGFLeEH_AUlA5cUur3GQZfS_QBuLbxllVRrMWHfmRVj3XhIIUFf0oULHoHvu75J6KYulilvkQd6VUyauk0bayIwcz3Xy_9fiql6KoY60_jVzRKI6ZFhBGGx7n8uVf5ohjTG23eIKgFwsiSGSV0SGkLiyo_spIboL6aJxqOCAMROix7Cke4K4K4gGAS1hNEP2ozaePu5TKGuu2nv6AT_o9vgOw.jpg",
-    "https://cdn4.telesco.pe/file/tk22umCWYLm9XN2qZN05mrKMGqxE9SMU2lpuBW78qbhKK4dXotLeE4X6EXqkg82Ir3sMvciOQCYl1FBLdzfVjb60VS8-2-wcnyCdefmwPZqYcAzxswxnBzBlmjb6ulz6CoRFHKF5EXZejgJJKJVyRT-Ar7n2kH87kKOrJ7jKzLytp8GFYvzW05--yOFfX2K6-65i0lrTna784i3rcGxzLPOmdxVE4yeX8yGQLm-JG2y7FDgaGzQEyi4RPoo2UtfFG7VVZucKylc5tkPKRHEzsJeHo15ecFHu8HxuBnw6IDFjh9TsHeBcMbsKWdosw4GEmt40d4Nv3FSv_-IO5WlkwA.jpg"
+    "https://cdn4.telesco.pe/file/l1yn0S1CJLMh1-OKhYlOypkhm2Ie_uRXpmHpSDrgKPB4v6FKqH8mvOxoiU3x2dla1VNkgH5lhN_Yw0U1E2FG0A_2P2Pd2TwusLU8X6COozwe7PPDuslCky6jQYIrWeoFRSaN3WDT4Mpih5Dl8x_pLLZkqq7_zcG5B6iFID8XCYoxnKegfKv2UFNDF_IxmSH7QORIjAA50UP6Fc_8DCnsDokfgjSwUcpvPzQJVMCyVqgjWfWdFHwB_f6Z-c9Lydz-7VUnLrPkfK4Rtw1SfIUSKRuDY2Wc8bzs9__RoASWGVrwOsM4ehOQrICy2f5sd-Ok7AGKGpCCKLhooNhibTg2xg.jpg"
    ],
    "date": "2026-11-19T09:41:14+00:00",
    "url": "https://t.me/bigovi_dorizhky/1386",
@@ -17313,8 +17383,8 @@
    "price": 34999,
    "images": [
     "https://cdn4.telesco.pe/file/noDWPvgkkCKeXwXmanMKb8WqTz06kYMtydSDZHfIvr0OrNYyz6tw2wQBt9sF4cQab7Wb1TZmWX9EKwn19aBgXxX5TDVyZZKQvQTogf1xvLGZw7mVbeYsXdI4Dt9BICKUf-OrzCuy5Gu1gT2xK3pu9ux6pglhBsuP4OHxXlUwh3cjf7TKhJGgnXv_oGHOxo7Pe5yeR0mzIEbiTg6JeL0resIViukDJMLKcRv4xJ24mfcBZNTAH-nSN8ABykRgZiCYmM6vimryoyRfskJGWKmdilQD8uK-kcr2Y6nS2UpNusjpjzjzwk1tQPDJT-G7YQVGqcLHmU7x2miRZJ7Fb6kgDg.jpg",
-    "https://cdn4.telesco.pe/file/pbqKNylUl-py1x8MArguL3JbPm0_9nxbLpWtLVmxuPMfC7PklasxZmARvCQo54LgDkXobuz0Dlyqd5aEZU0tGiBny1WkGhPSQ2CQY4VbadmCjroQjOIqLda5dOkzvCMVFsM36PoPhVs2JrbfR8CmoF3ZTxefOWHWz2EJUXX0bjdS3NM4MxdOnrYWOHllDndNutKSktUK8c3qgwgbdlv_wkQUAxoIJFll4Gh8NUPL9ehDsiOTG2X9OqZk9RuRoZNJLsCXH5M1iwAl1KXojWqFIvvltquG2hDEcI1OPJykD7itXiqUhSRbB2isKbCDpLi1a_rB8aIloR_aZVGIeezKyQ.jpg",
-    "https://cdn4.telesco.pe/file/iXa6iwhqeuXQ7cMWHy1ANZ-z7XV96XPstCtwwjMFz6ghCk3TfAhxcOd5t794rlmlXFhdLF_5RdZmKNTNe4zV_ITQVRc_JjQ8jO4GS1IY0tUm7odpGrqX9LWXYOgUSl1ylGEMWA33b1MgozI3lqjGVPWKDVTcE5REsPC-l56fQ2Go6khOw2ao8myZe4xUISWLARwSKdW34-V7McW7YXf_BbVhxSUxbIWFLsHxDItqHSCeA__r4FWAkPfO9RgJHVdVvbKpyWSjE1LZciRec_MeYHXADYepLqcVeZxVsQvUQUN7aMwbkT3kq_iveoZQ1UP9luRrey5Jqdd5PRqYlODclA.jpg"
+    "https://cdn4.telesco.pe/file/SZcwt4Fjco2tPiuxCpG7yisiV9hEPwyyAiPAO_wbByGnjGzZ0fL0L907cXqGcmS8QZOVHznYMoXjXAM0GRiaxihCdwzhmVi7bDBzQa7Sp5UK0xxbmUaie3SqhJH3WztC3sAQwg595jCxSHRKf_H_if6Fd9PqrfArF20os-s3HmMn29eYcvZnF3qEIR6MgDUZ3jbT8gffLdcEmi2tTe-XZtn2Sbloy921bAsT6VYjxJG3736bMuZdxjeTy5UbkVS5RGmQdqWLaN5Bp2WSKM81xY8R1y77J3OqBQf8wCJJfDkARCuyeGPS6a-S6mkRUb1SA3BDBFgDVvftNQX3UkWmmQ.jpg",
+    "https://cdn4.telesco.pe/file/XB2QmwZk0zHEcc1ovy7UjaBiUg7Aro_qAanhN5BLQTuwpjCmpO7wOt_qL0oCMYQygZXF92Pxauk3ei02mv6NEqiUuyJ_fWjoWYCVP5bSmX0GqOb2nFnb0CtJerMmy52BV8Xl9tb1xwJnd30dn-u5hmBOkFj8g3ZKJ7188sH4fEXZCvRw0AxuqXoqo-38HIy4SCE2AcvO9zWReU-t-63Yl_Ay2DMz28i94frCQNHQwnoEuoeRcFht2Kbbz21Wit1azm2UpT5sRQgF9kdgIVOkfnlioDQuo__EskIkE-EZre9IveFfSXiTSdUBPsqTuYJuTUo-F5mNYtssvZ4VY9oVWQ.jpg"
    ],
    "date": "2026-11-19T09:41:14+00:00",
    "url": "https://t.me/bigovi_dorizhky/1389",
@@ -17343,7 +17413,7 @@
    "price": 15999,
    "images": [
     "https://cdn4.telesco.pe/file/p4T8TAGRoV0Bc8zf4gh9mTy--r3zrWTv4kRL6Yavqez5JGbfWyVDKIlQq0VeXbL157T2fyW8aeAPXkL0-XyHRGP1RTP1HNgYZe0zVdKxAS7Kznt7Pvjfbwv1hSnuNPdGmZ-gVhE4HNDFKEkdKmq0nHrBzmR8uNa_YDpBJ6csTifC4F7q6nxmuAa_LYe6esaBFTDvJ1Q5J0jk1KP_WphZl9gz8lWtOoZuNPUfNr8NkB2zC3HqJPYyMemOKKWe32YyxNOOyIZio9KWpZaj03zSnFWQGDhudEDFYR_rjLtuB-5cd_Pp9CZ1-0M5C3cvq47UMF18X7-Q5rTAxZ02XBfSkA.jpg",
-    "https://cdn4.telesco.pe/file/V-1GcfF9pnlkS_nwr7sjvbAaNHTN53aj6fN3-DgNGVSdzmRejZLmPBcYDmEivUpBh5kWEvLxQnezH53J7NPxkvr1tbVZSeo3ZyNjq-6-CHY8LtDmb37zEkgNbd6HEZJGnFuG8rFaaPAKN3SYMVgTnkbg760AGTilv0BPhwuk_s-B79-mrWcvSYdwAi9QwPucS6bZc8BFPRZFusBfbHnvtyKOJxFpTHgkqtHexb_l_SB27suvPYk06ZdLwLg-RcAVLdy5ONbybPJK5G98QCpShgOkps9uQ1tm_bDQOCazpn3GLPMOAOIsb2BGcy5knkSYvOajAEQ9tqtVAkCl8p_HAQ.jpg"
+    "https://cdn4.telesco.pe/file/LBX6iucQG8hVPDrgUzHQtYNMEUyy50Rxd3HOAci_D-rEouFNNdBXFbZ_xKS4cMS4d0iEElhAjw6DaK1iqwmmo6zEssy2q-1gLffjvL6RqHEzhlj8ydXGX1Dbfwulz8OLr5FgEEoOfHZ70moPns_VoxZLuIp6QyerTr_iOCihcUmNHIGzS7SpFhsEYK0K1Q9GYJxOI4_TuB5we_lf8ONuuUmSDTEKCKJgW41NAxYU0TPjYVgunk7uzy0EgbJjjuo_MxjywBmlG0eMsLl7A_ITxXhTMoVULPSiA3tzUvgRWfR9GeozSFQkKHRxUU7voOegvCAe2JO4gWGAfYu-Ot6Rzg.jpg"
    ],
    "date": "2026-11-19T09:41:14+00:00",
    "url": "https://t.me/bigovi_dorizhky/1392",
@@ -17362,8 +17432,8 @@
    "text": "Id99647\nSPT188NSH\nЦіна 9200 грн\n🔥Нова ціна 7800 грн🔥\nБігова доріжка HouseFit HT-9200HP\nТільки для ходьби \nТип доріжки електричний \nМаксимальна швидкість 12 км год.\nМаксимальна вага користувача 100 кг.\nРозмір бігового полотна 120х40 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 7800,
    "images": [
-    "https://cdn4.telesco.pe/file/ByoY9aZBV2ly0BhuPeBr555WUBscEwCXqds1r1C5F5tcGRfHfkvp5prUbdewYY_RY52U5Rl3bOHMFHD9PxsyBd9UoAha98ME2mlLMujxK2ykRWbMI1OZKkyqLKON44PV6o3pTA18QSzNDP7QzeOIMzDRh4YVEtaNsSkqCUCsMFDxYiWOpf2YKqZPHdf83kG3fUcgXGwsouORnGSMKRCVQwEmVr3Ih4qHFF5y1oc2XmWyWhLUx0sTYdAxcmxEgIzIeAlya11o2U1rX9ZvzFIymqRJrt_xS2rP-BltGydhBgMmuzcALmopKZhMcdOMyCE6C8tJ49w7BGaS0Wh3oTFt3Q.jpg",
-    "https://cdn4.telesco.pe/file/IbMnUdSXCvu9ZcZlLSgMDWPwvrG-vL-GjpeAyWWV97a5ZJUcf1nBbtfvfY6RfpYz87QA3y6GC472YYIKT9MD4JeYYj1gpV2Jmp-ChK9tph2MYYmUf0W1ClG68zd0uUHID5YNJ69q7p6Ym7yyM_rYmcSmTglWcXHXn0JukGkN5PcLS2wbKYkUUY2RKyq_wREftgObykFRrRhbsZUEis_6K9ABFmOZtvtzqyI5A1KerlX0_TbQqRE9FsSwM4uLN66GiMhDwVdncOAw9N63iyOeKkin0QcdoBQqEM5dYFdTN6NvmoHWM2TJGJD063ftwjOsq73HRrZ6r62uehpeH8srSw.jpg"
+    "https://cdn4.telesco.pe/file/iLt7EqXr4K_vTvDBwdBORxp74lvoNqThnSU_LutNjQiJHT-2CIKsly_D9kmNuLtyC-eTM0_FIT3XOn8gVfHs5Fj-KVx_mK1VP9ZuracU48ZKvszy2gXkKeMpNHh-Z637HvgVmE33LmOlSUNNaWcqFAZpMonKPqgxgCJWMNfdktoP2weBn0_7hNgwlnCx4kYI_O6sDB-udGl0JEQ5YE2rEihtimM8H-S2ul2pHFGRWvT2knJciR97tHvSFSoUSas8srRIS2lNOMSTb6Hkts1a4FKVHw-VuUVRq0ByG1h7Ai4lTBfmqug6hzt5SgX5c4jFaTG9lIARnpoOHM_KrMGwbQ.jpg",
+    "https://cdn4.telesco.pe/file/SHSCUbHy8mAc2godjPk2iKegl8zT61mZcvlNPMF5UdAmFfFiqYigI5VJ5vtaRbW6xCppRjtOTEYGefNSiHI41Fg5QHA6ZYUsNpzUWwJbTH8Kq5jIwIhuCo0Anz0WihT-2e_HH8xfM30rCQ7KMgDinxlhk9GPlECvK6_Ux_Pt2Bn-IQYADRoHpJKiAJI3gD8Y_csyXNpb2ByAsg1TA_edImhwKd-8DpP5DdRXfUY3sCXjJkF7l4YPjUADKkynhcwCWF8_IxMwJ1NTKmmLgiG-kzMLmnO7cyu61WqpoMZESWxzkcUXGfEiV5FMaw5Py2VXVOdDBGA7ZDVeFzNCTU35Nw.jpg"
    ],
    "date": "2026-11-19T09:41:14+00:00",
    "url": "https://t.me/bigovi_dorizhky/1394",
@@ -17391,7 +17461,7 @@
    "text": "ID103299\nЦіна 39999 грн\n🔥Нова ціна 23499 грн🔥\n❗Знижка 41%❗\nSamsung\nRS68CG883DS9EF9752\nNoFrost система охолодження \nВисота 178 см\nШирина 91 см\nГлибина 71 см\nГарантія 3 місяці \nТовар з🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 23499,
    "images": [
-    "https://cdn4.telesco.pe/file/pBpCf3BdsVKz2NEMfmg34nJj8wIu54SrhhVQYH--Gr-_ZZn3bAsVWnoG4_CPK9FSKWTaH8fzS1jcMEm9MlkCGsJUDIB9oXa9PDGWSa2ymRJ1EfuCA7SvnNFbrFWpSfDz25ok1HTW6woxKlIoq7YF5s3-uGT02QfzJLYkfMpwnXyTnsUKwfycEqgRwwhT0j8A1OhAFGHGgH06Om3z_KcopYOzxmMW90BIc9UHAaCpus3wrSimCK0M0Bu6flN2J6_GBWW8Yl8dz0fhFbzlgc2AQSFjENgeGxNaXQDzxlJr70rIFSOH4M9YOTr3dwPt5xbBmv_x-WmnsNH0M-OPU7-ULw.jpg",
+    "https://cdn4.telesco.pe/file/g9SZxzX8SSX8MUzlY8klRlzS-Y3wMD8AUM97ZBD5f7gmOv8zQhJ-zD4LGkgyJWTzjff-jBGtpTVKeCgA8rdkulNQHqyWy1yVCdMMgTMa_9nE0Y80f-Q7HgA4pPhM1LIY887fqqE_wI1AoztNXx1cy6rEJks-k_63F9Q7DtsGHyuEFiMQWIzTW_DT8JpA0W6Y6qLyE6vrVkM6XUOlGJLKiBjYj0r5lFd-WyNVrRysYfZg513me0Q8VYNOnr53vGCvnLG526bNfkgdlhblDe6SH8VMhbcxgBro8zVJakVQXpCu2DDgAthh_cGwF9HYpb5mn1R83mVBqnBDXRhKiUFO4A.jpg",
     "https://cdn4.telesco.pe/file/Tg0v51HMiZ9297yYdNioGEWJLEh73v6UThRrefXYkCrCw_QlcCD8qkqAwzf0-lXnYcHe31KTj1DQy5WQBMBtWfXaQ92SKca80mVsxH44Mk-0mIGHnFAEFm1XWIbazh25zoyfuc0g1OIfQtfSDHRzaYsqfCem75yZGELeIytFHReRMN31srrQgFE-C1Uvxcre5oRJcKTzzcT14iicZRmxfDE1Lf2gmKpB_PQF5RvIWIwOCgCTQ0Mt1Zfa3BuHEqcLuJIHciNPfS-ls2trpCIgCbOaOCP2hgNmhxEVPUFMIJvntsudpegv1TbiFXzSwiY3KXiALfeoZK1v5ywuBSG64g.jpg"
    ],
    "date": "2026-11-19T09:39:29+00:00",
@@ -17419,8 +17489,8 @@
    "text": "ID103253\nЦіна 37499 грн\n🔥Нова ціна 28800 грн🔥\n❗Знижка 23%❗\nSamsung\nRS68A884CB1\nNoFrost система охолодження \nВисота 178 см\nШирина 91 см\nГлибина 72 см\nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 28800,
    "images": [
-    "https://cdn4.telesco.pe/file/Z4BQz6hhhZ-iL0td3hAiG5fmjec10Nnvrvs5z8LY9dgoprl0Gv0OVHEUwdJ_H41EDHxPbpX_C7s5yjikfwkiBnOsTNmzrHoIFGVsfPIwANrCZ5QI0LwD6tMVXBLJPKMHznR9_e-Tl289gztFwnVNhsNSCslLImPd6KxkREfBjXdfmmmoVpFg7JiSyHM3wc2J52m79Dn0C9N2hlEnCuir8FiQRY3MezqPdUzwSQKCyzXeBU12vGZ_Ravzn9q-JfL-vem2tHJWhCxkP0uZZT4eNzKy4BsiSO9THPogegUIDJWh37FLDSRY5W5oSEAe8R0Kbb4eN7Icsws2uZXBq2UeQA.jpg",
-    "https://cdn4.telesco.pe/file/gxbs9DGpz_phwGkauvL2PUJjcpkBE3HOxdd9EYBqaPcpyMCecXHxKNXYymeuWzZrv5sr6lTByhgbsZzDEa9gU6WYYoE9BocqBawnLaMZsvDDWtDeBQb9PN5X0XzC9idTOnC6whPl19BPavatvML9qN8_6jKoKHMyvzfecZH4d51dyaS5BDnkrcxYrl8rZX8vIf5dRJ0k82zxc6d3j0BqFljimx_214XvFd-GbsSc_7OLntAhFU0NwIE_zY5X3BVLWcVPxoTasA_qebfBiocK--SP92p5F9v-J-L7ZmI4ECdPr-utUzSLxjydn2O_hFN0Mjo9JL7G2mMb7336090JCg.jpg"
+    "https://cdn4.telesco.pe/file/SvT8YJH0piSAh6u4rpaD7YWYFxrb--qB-_wOwmUZtQNdZS0ilGFdnHUGcfkrEQHMeNzYjRnV1q88bImlzCpvhhcNQ8feoAw5oHMxAQN_vLQOI9QKkDqB__3Yp3W-60xpOvC0_-BOArBrk-m0MUkMAjIw3gWXQyLqdnC61SMnQzTFbV90QBPQHdfvVf2JrbWbiCEmzHs0PdAvNLzSYxQNwEaxBUymloTxBLzesxNp-RoW8KDtcHDFjZBiXGRYOJQ5zzwa0IIOEBFbURSmtTpaTng0bf70yBIPL3vnf6DMjrv_rM3YDlseh4Ycrr65L7An01J5Tv0E5bA3ZXJR4iO6tw.jpg",
+    "https://cdn4.telesco.pe/file/h4e5bjM97QGHwL-_d3KrWVQ2WMzLhU0KpJYUV3nLOBXkG0GlfHTggol6RAR08NaGpNy2Ce16eqYZkJwc29AOqhpoxZ6SHOstwpdWE_vNeYVtIxFS1J_FsLdOUrPK8ojnzsYtsC_5cv6u6f-QGJZ3gkE-8aqmuzCFon97RpHSNXrPeYuiUrIH2EiDZWpyc5CYOy-beFPgMxZS6hIke_DyrvFOGhqYkXkvWxbkkqVrd4711-7cF9GRrw2nk9u1TTu_MCFbZ1jcFNKx8tje9fVZoEEZpsmUk_do7qwvLavEmKl_u6qvZGnhIobcs3vQXbDHjlJP_pElFvbuijDB1bIXZw.jpg"
    ],
    "date": "2026-11-19T09:39:29+00:00",
    "url": "https://t.me/superznygky/5692",
@@ -17441,7 +17511,7 @@
    "images": [
     "https://cdn4.telesco.pe/file/kFsdqO5NXee3SFBUSmujaM1RkOCaHtCoTmYz6B1oroQ_OdEu5gTk4qglE27EyF3bLJY6Vcs2ynhI31crpH0H9BDYf4dYOEjHo1JS3R4cbT1Ca4k4BiFjIa2yA-ijpmYQRy4ubpye7NvCrLxH2LjQbkL_Ef9QpviB6aKLjzvVCdzl3kzr9h00RLDDCAFaYtbOVRHaLcwfBkclOsYbWabCtzd_Jj5szzP9FZ0IjHwBQzdsesAaYksGfAautTg8VuMayEC0CoHMhrFpKPUXbWynqPrzdwYsqXGVIXWazlsyntSYO_yIbfQdp2HXyyQ2fAHkzivD0zH2RJlWQOpAf0ojXg.jpg",
     "https://cdn4.telesco.pe/file/pKe5cmZdV_eAJ8aaZE_VXmFBC8OgcMgnXDE9reIZcOOYTvZjNmlJbFx_2RpQhz8pvRWB0kGuY7ue8RsgLZaVy1YYgPPqAvnj0IMAPyLhLVppiXnBOv_iga1FokvtomfeYbZkEMw82dtUu3FwfO5vUzGGWpWrtcuc7KXW2bt8bfz8C25Z6xjIVkufTT9GBsdgKhzbsi4aCKz0MZLSjeWxSvvHSQlTPlCo0FsTBJDW7EBVs9-og1EihCRbVe-EuD5C_nyl12TaAFIaVfPRyHFB7b-apsvV7ik11KwGGmuL3BrULzEad25jG6iX_f1HiJDex3kLI5Cu7ohG0CT4BE2d4A.jpg",
-    "https://cdn4.telesco.pe/file/T7r8f-B2wiHzuY58zz1outHLB78hOWFAh2k2HRrx7gMRpKU2BTn2sgXr_qyS1KTvoMntMPNgWtRAaKUn30qg1OZIK3VZGXu9RxLpMJrvWKvdQw1tH9nw8wu7tJ4x-EJjaemqhYINN7T3KDjYo0VmQQe_lPDUuLjeCt6RujfQPScf-VgeBS3HaLJm-tYGFl0eEFYrWwEhHkynDOLmnkPKJO40jdLT9dkgdZGYNzXQ309WML8ZvCOVAQ8IVsTbTH6Bx6l0_pBCTOzBmxwaTZRCVyXzP_i08tSYTQ-MKEUPsiW4Enu8zSnhQVJwgaoOmvrSdIh-wIZKIqN9ar4uPzBxlg.jpg"
+    "https://cdn4.telesco.pe/file/L7wsSXZUElQ_OmPHpyqZs1KMlm3nLjskkDo-d933rTPFsJSLvdP-1Sw7x0ERpm70kRTAhJXKHq8OccMqIP3EdqFvVRPeoHm4PIVuuN9-38tKBTqvIK-EIg_8KvNOSZQT-_oQOZTmzNbwYaAzvOGB68MMDbUCC5gJPP03VkDSkPCx3Pu6p5S6nTxfyVI3fTd7ggK9DnMQAjb5ewqV8BsUlkWcXEzXYQ12TGo-Uef3twQT4nuCQY2Cu717rtIydWUIx1C28VjiMKt5nM4-QSWDcy3Sr20hqMNISNp5rb1YyWZTFiGuPfv9BCp_r8kKEOvC1DBPYNdsk2AaBmpV3_TZ9g.jpg"
    ],
    "date": "2026-11-19T09:33:57+00:00",
    "url": "https://t.me/superznygky/5683",
@@ -17461,7 +17531,7 @@
    "price": 28499,
    "images": [
     "https://cdn4.telesco.pe/file/sYMGftjx4ahvRMbBAT-gQNRP8XdysQfxeo5XzEAJGI1pmDW9bk1mtivmueWVsGKVcWPLDgyi_W9qE4PX9NqCDwKw0xoBhAIEixeUHoUjZQnPBqQ1c593s0dMG8b49jhAsgipFKvs77NTKAEerxTiia4Ltl5_i1QUt0PPaFuSd5qfAIB6w3L67LScyOoiSGsNiRAdrSoAutrHmB3AlHrRO_4IwNQU5oknxRnXo4_w02Jbxzpdr3sYrnU7wpBbGMeAJ8N_OBmahf6pMq_tOJ7VC5xQ8xb1DAlXjcXyXkXW3UoR9aZPJofwKlBRpOVUDKU3B4laIHUp1dZ6851Q439DnQ.jpg",
-    "https://cdn4.telesco.pe/file/bWWX1PbXNyFT7HPJJxk4XpDIjayMueIPV_LQU2_Ad4CFx7tGCEznBpS89Iaf_eO5toq2vPiGUZY2W9RztRV31V8Z36F7j4vPwEF9on6_UH14NdA5sHkkPb6U8T_IyICxAvQRM_mJsShcaXcWHG_NcyKC7e8aLGD3hwLsU2RIqt1kQoLn6BjcVuBRRA9y0yp6l_Jy9fdKS8fGuZztCxenm4vQxdVI7HuRddmz4FUmvGJyBiqoLReYUXfn2HybIZlG33-9xaFCrdVQDSBre2DsoycJjgDsWHITJy419H0NzIWrEohUNVrmFWAE8dxLC7Tt8OjnKS8hz5_ndaVDk0J-Lg.jpg",
+    "https://cdn4.telesco.pe/file/HHn1K58ZDnT1AjeRiA0eC70VWo-hL2nDNXK2giiR1trbvYChzxXD8esX62_u065f7-iaPs4tSDLTpR2yvMwWkfOfakfXvlMX_vwbD0p5RdG5SIsO_M9vPWOEegEFCQdatVEkxkB2CZC5a506eZJ8uUEWWFf_FJv50ier91fCcyGsH05vKdvocNXtYK_f2aqIamu5GdWYjGgjbDBmcbKTg_bVwAR8aglye_4St7j2IJiAJ_-q8eC1g39jTbFZHDRSIzIljJplczXQ1x6zCLrZlXiQ-whrFzgpYos3bp84KkbAQ1KMp077LzqkOyL2BVEpd2hZWn7A4dSQIrsIAs7mQg.jpg",
     "https://cdn4.telesco.pe/file/ADJXZPvy-RmvCTwpdJPwNbn-uUlBz9BBXszwiO1Lvyvsl4FC44mzCVNJS-Ws167HO7NLGTe7Myof94ZJbL-ayqK1ot2dyw_KrVl9_IU4KRtRaf8uVtoMvEuMohKOnGPxcl5uw-lxTtBOhkqdU3EdGwG5YLoGuyyVYlzibrwLmiGE9Fe9tnrSsl-3M7k5eWLpYuvHym6Okzb3ZxtQKGmstz6H3yDipN3Rj8fBeIVInC--lGw0R8ENtzxS-Tx13AUdxP2qpvVvRXAnHZk6F7l68LRLKirkdKDmdwBrxSAfnUw0RqkZIcbZyFgfCJ27M7a55mToS9TmnPFg7pUPzBQo1Q.jpg"
    ],
    "date": "2026-11-19T09:31:53+00:00",
@@ -17489,9 +17559,9 @@
    "text": "ID73871\n🔥СУПЕРЦІНА🔥\nСтара ціна 17499 грн\nЦіна 9999 грн\nЗнижка 40%\nОрбітрек BH Fitness \nТип навантаження електромагнітний  \nМаксимальна вага користувача 140 кг \n16 рівнів навантаження \nВага маховика 18 кг\nДовжина кроку 40 см \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 17499,
    "images": [
-    "https://cdn4.telesco.pe/file/PrY5UUKgIEHBjSLowEWVlNaxYZTeyPQicVTQBeqIo01TAI90gk57bCLABsgyBfCkXwMxHthsxDn3G5jz3f1jFRQ7JLORmWLsMPTJ38LYPUey8d6tFrX-NMpANz_zhCNpK3Xxcb5MixcuHfthqhaAWU3sCC7I6XfiXLY2OKNMoW3Bizh1fjC_6tDgf_VaBPpug5kHZ_jmno88g2Ih1LEZ6oNnW_XYVWs9pOHJBzW9mRfDRn8qa8FBwHxi6tIkz-bAVn46zcwK5c5yVf-iMHb2R7E5BsWGd3CK1kFWjOuhmT4rIx13-ejIF4fTja8M5gO-H2ZtWzt6DSkETXw5YPY-aw.jpg",
+    "https://cdn4.telesco.pe/file/ry2cR4sFpA7W71ecqD-rA3I8TLzqVqXZpJ3n8tj8PxwjYg3AnnrRiQulkQOymrABaqArKeRZVakCAeBbCPRJ0mmgGUVeVPO_X5b_2J7_-0TgvC6YWtgjELaqG88EH7hetevBiLzUPhboiMhvwNpzaD1gJdn6nbYTBl6hZYuJXCAGkbndyYtEVUl562pui9HVCyMjY6WTNij_fQ2x48jge6auHxKLVfrAp4MWjXsS_gsYDcTNb0lF2XZ6_gIFKEmU0YyriTuOyPncT-BdVCDyvGDyAbKpVFmwMRdiCI2idqFenOcRM62VvLn_mkHPg22X3Xp-IaLByr4uNqQQ-DoUwQ.jpg",
     "https://cdn4.telesco.pe/file/AZEnrJKmUIXGVI0A6h0eWHadqfzLhwLTQZqzUpsM3pkPms4ZCmPwc_SWYicGBa43hQfiQpr6d27z08-UxY3Tc1lai4uBnhkEfxBQO3u0TMiW9whGAVm3u5EDn-6vo9Nq2mGE9NlPDAPjMKFd5r0OIOtpBM3BgZhoBuXKRije5dSDlXjfPymn4Caiz-Q5Nrdz6-31mtHlPh8U5gjV9eFeoGv7vwcdXD9602bOqrwE9MJjNscGrwtFnU9VzgvKzOickm_EdbcMfEqWzsG439ZuEfXZDqeIlcGAkpLuWhl1ro1jO7OjITnYMVF_YYCG8yUVy_kSDz-QB8_P97IZej6sEg.jpg",
-    "https://cdn4.telesco.pe/file/mq9hwLRbOy0PtQb-pjWF5i72aK6V9SAru2IryKtnndBgqwZk1mAqhuhFXHPbRJJ74zt0BE8670mzwBKvQHgDsyz53m-xu-evruvGXy1IWfgqmShu_zDsmB26xEwIsfMKtVmJ4tALrKTDVgMUnkW3qRBtoWitB1--X5ugDndcEG2z8Nhfx9arw-VPAwIVytZGw_HyfQx3DK9mw263zZcc8pPXcl_J1jbJZjHuwyApR5RadmFipmQWQGpJFBu3ezVbv__SBXlnEsGnmefYLjdMWiRqYzdnohL3www7Tl3Z4lzyG1N5K2MPlD0Z1wBzmoxiSgUuCzR1v8le26_aOAhLng.jpg"
+    "https://cdn4.telesco.pe/file/K6bgs94UHYCj-FP4pSadawhkrfsvr_GRedXsDuIE90dLJD3-BBKoCZR8pjS3LqyDdKgegV-FxH9gxX6DOQ_-3TrDn4ncGPYfK4e-EKsg7ArrmjX2h-9iEVnNzmoRdqc2hrhv-O4c87HUucaGj9CeztzKa4nlYvzxLG_Q_YcamN5XPXLRsuTYg_BVvm3ceXObD5wzfhklnD7c2wov2bCH5i4bMn6p9qIo9fX9Qp5SxSVqd0wQbyAhvw_gO79gpII0NrNoF_TYQlF5semQSimEuwNjMD1ljMZttCCaxEaL0RbK3rFIcqTwKRPAgKHVOkpOeu-dZ58fx7oqQLvw4aUXyg.jpg"
    ],
    "date": "2026-11-19T09:31:53+00:00",
    "url": "https://t.me/superznygky/5680",
@@ -17533,7 +17603,7 @@
    "text": "№8423\nID73440\nЦіна 19999 грн\n💫 Нова ціна 15999 грн\nЗнижка 20% \nLaCimbali\nМ1 Program \nЗернова кава\nРегулювання помолу є\nВисота 80 см\nШирина 35 см\nГлибина 62 см\nГарантія 3 місяці \nВул. Вадима Гетьмана, 1",
    "price": 15999,
    "images": [
-    "https://cdn4.telesco.pe/file/rMEPTDzKWNmKmd2UztDlxo3Hu9x1un9Gkl78GK6mpbG-IFza2nGytvcrH4_ex8vCu4lGBv7twt8O5zl520nwsIiQZshceSIFfAVS0SWgd2BYJSNT4Mh5kqPk9gA_zPIZptr5pD2mZdKGuZemTDKP69S-2-O2vvnSQ62Mxabb_aC3_0QqD1mXRrqYVXG68EQOeGeNydVFpIzRcgzwUgrBcVdx8quBFlGSoYBdxhVyEAdyksEF2_Wi9BnhoacV0jHLA7erVUrcQO8eUyE-KcTcbpm-fFfHUN_MfmQMuyCzwpdxOlRh6DdnK2zwPp7HrzlyVBYxG0kYe7dlVm9XKY_tIw.jpg"
+    "https://cdn4.telesco.pe/file/aWhquo5YZX0Y2cIpffkiOcYMKiGPhmc8j8QdAsJUt3dksD5k38nAvjPOqOudk4ojFED8kthIxVID1Y70EYgn6D6x7OxFT5hqA47RPK21vV03O5ckVN_Gihg05wWI4xjR2azT81N4r_evVNO9xkOaSGXEsf2Gb_XDDnj0DdG0fLq1quc1VKpbFcVUXxBtnVMqEJYg9jvHss8yHcLs7tMZnhuCr43okPeFuwML6JKgM_hyFV0eXhFZ0uNnmlYjAw3nLyjhRrq0bZ3aBFv3FhzgaHmg2FvEOrkEsCcGoRloulFxFvTjL6eV_-qY7uuXMlzembxy1q5RenyTdNWaGxPWvg.jpg"
    ],
    "date": "2026-11-19T09:31:52+00:00",
    "url": "https://t.me/superznygky/5668",
@@ -17555,7 +17625,7 @@
    "text": "ID81039\nЦіна 7999 грн\n🔥 Нова ціна 5999 грн 🔥\n💥 Знижка 25% 💥\nОрбітрек Christoprit Sport CS6\nТип навантаження магнітний  \nМаксимальна вага користувача 100 кг \n8 рівні навантаження \nВага маховика 5 кг\nДовжина кроку 34 см \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 5999,
    "images": [
-    "https://cdn4.telesco.pe/file/pkj7szzU_kNxrHhnqKcmOhMbSmN2LCDg1QYB69oEzLnCjvfddfwS1JLlyI_kLGUbGMz8gIEm58fUOVsAWNoG0sYmdqfm1ilYyLdpjcUTHn8fUN9Io6Sl7wV9ZWswThSCtimbs3l4fHYO7dsTVlxbruFhibxfVmHBnBEQaMOpMNFiUtj-DOwehIb7DQ3GSq8DGRzxfvT-dShoU-HuMEtHEz89l39KqqjVjPd4wfpMSAA2soCtCw4qYap0QLVrQfaOQyhWSeVU9291O23AKSi08En3fGSbVxeOddycUDNWw19i-J1HJ5PX1dBhibOGTEMVj50bsdrD02dUSJF9ln1esA.jpg",
+    "https://cdn4.telesco.pe/file/S2UvLNW9YfItsrdCSpoofYEHbhA828qtoluHldrv-iwfCZInbjYhfnzk1-0u5M99RKqh3fmUMjQ5j52P-tT22yaydW9VU2JFZED6Bh36RZJDOLDRAjv7R0YPatnEZA-05CCd7s9EJTth21jpYJ8PmDmEbTP_kxeLCdCQCTqKg1JMXPf1t0AJJ41mvI5ou4BkLvbtvWZ2CS4x28WRBmppJVfwUTNjDU48RbxwgnGmkqah0v9dGbm9AQ7Aphl12SnZ7VbH0QyMeX2mYeXbeR_U_sNfMMOkY9wR1EKM-fPeCC-KYqsd5WuOnRxfYVe9ryyonezZ0GptaFSrWyA0MHL3vQ.jpg",
     "https://cdn4.telesco.pe/file/F22Mj7VTYFrC8Dzxs41GvXyphV3bpLBo15ll2XEXaO22KlIuubT0ix73R65HEAHEmqqK4M6zrzo7f8XaF1n3_D-0qnBSM7qG6o3R-lph-hi3MKxcOG2AluruDCw_NxObi4GCrqoEMfExkESFpuqH9z7pUl1O8Z1IT1koP0Z7R3QSEpO32yiFZJyW3exm4eoFCXhJayN9-tMXtmNt6QBZQYMg5ji38vyOzMgRpydIOvok9JtkoHY50hJPYnTRn3Z__FcRfEeBnZAde9nJIjVzzJSJyGYUiJf658bN3yIisKHp3GefZgl9MfTihCkxlKTERNb-8L-42U8HnEfG7fQ3aA.jpg"
    ],
    "date": "2026-11-19T09:31:52+00:00",
@@ -17610,8 +17680,8 @@
    "text": "ID71436\nЦіна 7999 грн\n💥Нова ціна 6499 грн💥\n🔥Знижка 20%🔥\nGorenje \nBO 7446AB\nГриль є \nКонвекція є \nВисота 60 см \nШирина 59.5 см \nГлибина 58 см\n3 місяці гарантія\nВул. Вадима Гетьмана, 1",
    "price": 6499,
    "images": [
-    "https://cdn4.telesco.pe/file/KwLPN5sFUCdDcf8kAWo_bSgxdug1IflIggmSibA_lvFAu_nH--Ct5cErUM8YpZQRXkysehq9S9w8S9Y9IWWSbWO3UCFS1oOVdCOM9ulmD-PjvJIFC2v5HuJwd3_1r7P08tdwWIMzdL9xDnHsjWU716QPiN2ovuWzKkRu44zm_jOA_LgM7lDfbatwDxgP02YZz_OsyvmkzKw63_nkBv9J_5LqzXyoE4_W8T4ptfUHCwCCYmFh9x_hkWczXsKTZnqE6DdEK6pEO831YjvoGZ08-mj0kt410168q-sKVa11K7SsDpo0qMxtJqxzJ314JY1nPbNeUz9Lr3PBgkj45bMqIA.jpg",
-    "https://cdn4.telesco.pe/file/oSLGFLuwMVgHB6EsNIJW0JKEAKjN55eOTFBpPy36VnUl6EqvIEBRK8Ihq2FxtZC_Xrv-zPms8ERMNWU_jWoF36iF_v7iBhbVYlmiGZQF7XVRmu6KupWq4RY93MyW3nnaKc1GwigBu4irVMmUps9KdEv6xuLo-2t7glIGkTnT6Fgyh9d3eYPP5qcFYBHaYJpWkpLC_M-qhJVHVlcA6_vKOOfebFmeQNwmK41oVEjE7dMOG0TcM0h66KFo1x06RQeWypreT376DiSJyO6rVMfymDE8htlbtCxkvLQmomlvjs-AROWgc6ZCM02P_T-t7sSszx6aO6fOETg0LK9DUcv6nA.jpg"
+    "https://cdn4.telesco.pe/file/QQrx58v9EvsgQH2Ka2VskwNIC31k188Z1iQPNpZ6h1-S-fPrpef-Mx16NGEg3ql1FVkIVu9ayLwxlBMn2tzBkHZqjXcoFpRD4tJLzPOahALyHBy-NQEyb-cAvMdi69I3QzqfJiD9HTCDw8n3crqkVuyVyBu400segA-5gjZw6frb-lK9JZY96P0VHZm5OKT6uFf5qajtvKZOEBUZVF1lsIS5kRUs587Ed0n-EwRuwICkBoT5cQWPieIGJtbAsHg6Cd1oJtreMi-yCTnG44n11l9j0RyfUcAT0GdKsRPQDACiZpc1k-aBxkygeazzD4_iRpkiwc9nelvhIPe_f976rg.jpg",
+    "https://cdn4.telesco.pe/file/tykfAOw_XExwXeTa6Bc-glEXxdwHl6VemI3M6B_x9ZDZ4SLOLHHrewskf5TyvEyicZKqhzFvXcuKCb7pU2GT3i4fm8tQ1bg71LcbJFpn84Ebyw-TkhYlEz-OQdn1f0kU-BJnTtV4E8_-Qz6IL5zuVTHPyjvGnEf6e0F8qlp4WQE_I9KffsiNWUcBdMOSFcgKX6dpv24pWuekj6Gw89JXZjZbsotKzKHZcSPLAm9LOIEoENxF3INrmTa3QbsBQ9t8Zj5v7_Ak2dQ4CZL4t2U2f3xwObHvYswXmmYmDArYpIuvps4g9QfN2OD6iJEVyQ0yrx-BlJt_MPPSpdwJVE3ALA.jpg"
    ],
    "date": "2026-11-19T09:31:52+00:00",
    "url": "https://t.me/superznygky/5663",
@@ -17628,8 +17698,8 @@
    "text": "ID66926\nЦіна 9999 грн\nНова ціна 7999 грн\nЗнижка 20%\nHisense \nHV603D40\nДо 16 комплектів \nВисота 82 см\nШирина 60 см\nГлибина 55 см\n3 місяці гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/nrYGamrJlUGotRzMIrv5GUTjuhF9GzBDuJNcu2Sgf114WB-dfAXLBtO5jibaPz7TPFcKrbLWBMCxN77b74TAfo9saZb3IaVNVJpeSY77b-RWiy8zYTOVYQDpqv-rv_I-DXJCPm16m1ZHimMz1xRtHXtj5Atgg5xRqlSQSONxI2JlUVQhJPUHtcUoKQ59A6SZ3-jqb2JgAeBDCxJsrVd3UjShbAJ88j4nKkyoHpj-guTjh1djNkIWhbr3DJR_W3yDHQ3-wYt-2FWBy9SgL8OnZSv5cxvo04p-dNd_-MXStzo3Kv59E4Rh_X9vRpB6U2Gv3K8trKNfPKaHZZrj5m6Yug.jpg",
-    "https://cdn4.telesco.pe/file/gh9YSKn01R9UwGY9APToKHO1wu0yrHxnfpc8tFDIihBaU6OfNHPqNpi3YXUmNqzUhN2dtknZWHneNISi1OoAvT_wRVB8sIj1-6FRMg0dnfTRjIZp_d1ELD7JjTMJ5Vyspdm1oIJ5vljNT5EGW9vTJWrQ1_NC0kb6igTgagVDWSxVr5p343jEoLBCyxsElZxCai5z8Igj1G3jKGxhGQhVy6mKXS_jxzHSEEs-bkeO1kh6BLFWF87HoT1iLYGfnHoGTeLfkn9LV1K_kzGdTouEyp6t4fazV0VsjJradi8d5WesBOZICkBfBGOe9rQj_Ias5ABDxCtVLOSqEzdXHG6scQ.jpg"
+    "https://cdn4.telesco.pe/file/YCnedX7qD0-FzUrs6mGRS6xH_STONebz8sw6KDGNdWDCXap1GYDi-kKXvEiSei6CsOMMl2hleozXGgH1_7u-T8dVtYS-rEcUQdjfRVAChqFTOwVxkxXvGuQjhAo2OR14ayULrBJj9o48llAlCMMJddpxxZS_88hW7UCTQfmtX-sQbuFXhU6EIZRWeqRJN0408_tS6W-mDrihREOgipcowx3A5myQS4vWuGG3XJ54oIc_6CNnJxizz8gc4hIXy3hDao82govqs7smYvihfY8LSiSJztFhCxQAVXHWhPGl_erv86uudYARZy2ro59mzBo0k5qtEwCsOmprBMUw4dycLw.jpg",
+    "https://cdn4.telesco.pe/file/vkuhfui6YFUjYTTLQsX7BOloKyg3rEXAxRKVEIGm8oye1W5ttMFRA_dhgOLIUMvL9ydt16sVcNlkTsTv3iZ7gCDBLjh3t8hvuO50KNLp71vuYWK00Xj--JnFiMZG61lY52bL7fsGWRoLzOzJ8X0s5cSMD7kH0Vfoz9gJTScppCB3Fx-ieqhJqhFUbvDczWxuwBlzsrpxo8mJ5TDGEdZ1CFbNsYPhEanxqbB7xHPU5djdLwmh_VK_UqXMnPKopSHIDRmCfVcXtSdEVftXQ_AunkoWaujqa0MYtGhAajxhD1ylqFRUFfMiRDyG6mlDgM9qdvFXXe32FGCVWpV6ATjOUQ.jpg"
    ],
    "date": "2026-11-19T09:31:52+00:00",
    "url": "https://t.me/superznygky/5665",
@@ -17649,8 +17719,8 @@
    "text": "Id95378\nЦіна 14999 грн\nНова ціна  7999 грн\nЗнижка 46%\nТип магнітний \nВелотренажер Gymtek XS800\nВага маховика 10 кг.\nМаксимальна вага користувача 120 кг.\n14 днів гарантія.\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/DZxmgiHkJCh25v5fcnb4vo9n-FQPQWUThWTqR1jK4vWqnddrLoY5lExtUVlWvG3ci-fiGH8L5UwS_TOJz4UuHVNh5gJEawXewKfOS3XKRykR5Df6xCdK1ClmS5tt6HyKGsIsk-sMos13LHkMgQ9-ttxCDYFitTu4juTsSOwICkN0UifbmvrnikA_kHsrnssIpQcRLnPVyoBFXIKb5AEEWTUT6n67nk243Z8wUPYh1S7Rc3cnQntLezLxTat46n09e9altHFK8PcHbPZfpnDMco8KUjRe6YmSZAVZjQvOVgXGukPpRTSSFoC8v3AwdTvM80DabNVGK9HehCqUxizomw.jpg",
-    "https://cdn4.telesco.pe/file/CY4P_mU1uHucYoyFbPkAjqq0Lr9sC45-V-PAGIAxz1YAFvNc4uStGoyx87NPwq9tS-wI84W_XPLyVrMo4ZHobhEVom2z0wb3PLGJUgDkTXlF7xXYKPrDV1VOTK3Uek7jdqd6Gv73PDx3RAEd0a5qLyCCOlB0-zEIgyMLjzsJsDoz0F0njXjjPmQNfQOp5LvPfEogQt3viV4jWZvpF0Sz6z58RuYIEWdPjdzngZKG1sa-yLUBInvb7gNSsOwK0e1CamiBwbSF0_MsL_uroOE6nIVUG5h20D4Bty_L9ulkCIx2AVJz7okHI6q_W5Ri32x9cRfDE12Kw6V3bLZQLqV5gg.jpg"
+    "https://cdn4.telesco.pe/file/GqIoWuHOYq8LrntixwapaTmXNtMySsoHyvLgrnhX1rc7wR5s3_lIDGwSwfU_Uai6o6Ng_63CdSwt3sVPPuosF47q2XbnHX1CrdtPPDMtxaCKRAiwU_RwJlFYZ25HOCYBLIeEOcu3cYPA1Q3331xBDPdF3X3e7FOtPlhz7jHh1Hxtth8d3-KVZImdYXfF9_RCwmVx3CUkezfWsyhjTEM2Q6FrV8RZ3MtmkYPlWUq6fVimJdNwezrC4yUKTXrzweGobnZdMOkBQwmSMs7WK6GL8FGNL8533QROooiWWTEhg423nU0CknlfRX48DHxyH8TK2GUflNgv1c7FF_QcOwpI0w.jpg",
+    "https://cdn4.telesco.pe/file/hh5vmVFpVBIUc2Jt0R9k8sA27GSAAJhV3guK_JVKWTdFIgrZ4TQ-AKL0uTxlRmx_mjsE95ioglDvFhJSnXnTiXDQsE9kfNC5niCwRDOdbuIYEQOUNODD0M8IbUoRSPz2mbht0TNkmRRdlPDRyNmRtODPfPEKWIXHxOucn_gnewhh8GyrjwcH2vJJpRqBHdf8rUHs9Y8c8Mszz3U2g98evQ3Qh99QK5L7zcc0o60ZzI-P24YiO9wwOvIsErCXSNrzaPmvpuQYPq55g8WyvsUK3aIQItNtvspBnVe9Z3Zib2w5jXbkWBL_Sp9FSrTzl47LCgpgYF3QNIT65Xk1mZKhqQ.jpg"
    ],
    "date": "2026-11-19T09:27:14+00:00",
    "url": "https://t.me/superznygky/5651",
@@ -17676,8 +17746,8 @@
    "text": "ID76625\nЦіна 39999 грн \n🔥 Нова ціна 24999 грн\nЗнижка 37%\nVision Fitness E3200\nТип навантаження електромагнітний \nМаксимальна вага користувача 135 кг\n20 рівнів навантаження \nВага маховика 11 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 24999,
    "images": [
-    "https://cdn4.telesco.pe/file/DyKNT3dbhLQ6pLgloeCO3NtlpL5yutHtz4gkf88Jc4opGmdWNRHX_Bt-sH9a6AYgaSsghmqscmuKr06JM_JMAFLR2B5NclDAS2XsCuNssIPSGK-e14KiqM71OCooSP1ve-HzvwcP5GvoqeU8WgEpUll9yZbNhHrXgrx0mAjDKsqScagdASKh1wFA2ctf2-uWJMIo-crnXvTyGOTQLk547MEYUTfPlBqAGOIE6mmOnet8g8_ZWlQ1f_PmOS9AkswPvamJny5L9gDzacj1u318zxu090nGLAEwJqRnCiJ7EBz1VdoFAyzfLqRdG0QZReCH2ZETXZH9l3fSztLfUN7Yug.jpg",
-    "https://cdn4.telesco.pe/file/T3-2OxzmtVDmilvI_qJm9CJXPxDSewZY9Zl115TdldKilvt9XDssEdOqGIvAhY9PXnk3yF9Fs-MynnPqQDttBrup_KNPNrGufaFD_ua3K_QLkD7nVoAq2jHrWvIL7AFzvaxI9giudht-3cgtjyHDrCVOhDv7_gnUNmXqn4_ILfT2fDeE9gq8-aE0aE3J3CEfQO9ghXj0wfTR1i3QMm2hu9AMfSPcJt5bln9VHEpKJVJEhL_Cf3o0HblK_yyseI6Dr24iuqMBl3Igi38AjF2m2iyIQwLyV5LLYH7TOZ41IU3MyZ0bbI6i6fLsS8lUhudOsHC2RSr-7T0nk6ugvdajGA.jpg"
+    "https://cdn4.telesco.pe/file/ueA_H_OLMkSXpG9-wCxRuvXjl0N5W3uKChbd2gvN4xQUwAfBYHB_sEB7nNhG6YZK562JxwVeP95V6br4mqnj8odAKJhxHhwUOVUzoICQw15BzLzZV1YAc_Dm7Q16FM51Nh1QZH685e73q9hFmWYPj9VmmAdew4Y6IrSwSpCAW7VipJF437mHy7SYThnr2WWMOmC4JOTG8REES0UiMu7oxYy8vWqApc8SQJJrDNRmAz5lixBQKco7jqQXiag8SCV9ZkgEOvq5WdfTepdhspaO7CkjPC_sfPlpX4Rzh1uM0naSJEb5v452GgrSez2yFCPbx28pHgSVrowmfHdPQW5r0w.jpg",
+    "https://cdn4.telesco.pe/file/aS8gi-K-733uII0hvuhNxCa2xuxcwB2OtoZLWp0jjlVIDFUWG2ulk--w_cF0nfVUIIy6qnHbfUxTOFnozxB1AFbEyjehlKz93u20GhjIt9ptCx-PXa1EXszB_oIjFgbffsCpaxM_cSEzZsEdR_9qvZqDjtLARN0zzLv7jPSLidnnIaiCQY-K3BVc-ljr2m4goULSdZ7ud3GGAU388R3jwLD1HoWReG93z86Xlzipii8Idy4MPTVZx7NP96mpPiWxCazwf0C8R3usmTLSVzlJ8qDvmIdWJUw8vZg_sSw0oilTE3DFQSBa_0Kgj-0ixxV1ifCNC763NdbIiMsYwJAOxw.jpg"
    ],
    "date": "2026-11-19T09:27:14+00:00",
    "url": "https://t.me/superznygky/5656",
@@ -17704,7 +17774,7 @@
    "text": "ID95356\n❗️СТОК❗️\nЦіна 22 499 грн \nНова ціна 17499 грн\nЗнижка 22%\nFinnlo \n3194 VARON XTR BT\nТип навантаження електроманітний  \nМаксимальна вага користувача 150 кг\n16 рівнів навантаження \nВага маховика 8 кг \n14 днів гарантія \nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 17499,
    "images": [
-    "https://cdn4.telesco.pe/file/doxNuh2EJI7Lob0RLZ-oZhi2ZjpogrlHi_Nsqik094SJOsfiL6QvEFUegOmf6qaxJml1IQG6k-XfOVpyOY0wx6DcSI7HKlIJ4PFNcnF3WvyUWxYL3C_UESFIcdiw_gokkO0xpuw42xDmks8J0kyAbapUdeQMRFR6j_zyL6u6-KVSLY98Aaztl7pzRBBQdIU08zli5rb1LMYwhOD4t1zg05hjffQLV3o2JkUbPt1i-cQoeLk03g0cPlIn-_NnNLiF2svF5B4EjYQMZMnU45gbgVpww2B7LkLAkiP7LboKSPiE8dfFp-3NxJArSPI7PHbn2SB1NWBpa-qMMwoLtdnfUg.jpg",
+    "https://cdn4.telesco.pe/file/WgGekw3V3b4ZYUymQChe3CuOwzAJCcHY07XiAxSOLKNFqKv2S0VYNhGYscyRIpIlniA-QNMzmLsLa2fMqS5EKmIcnNtVGcx_j-T2ujvr-PmUOC3r8neKZ7MaJYZp44TCURweKD5askEn1QEggECryDs-MeuQl5d60eee_8hyF4vHo3X-wicrfkiJfrvBuy1FBm-7jo_9YlvJFdc2ZV2I-iEzPV1ikFJjff-t9zLjJomppAKs3d5xdfXUsJLFE7MG9N1NF46M7HHS49WdSxxMZWz8FSm4cLu8Ctd6UfoPM4Aq-LLcMGSswdRo3u1CnW36gxugVYdNf2hMQnUfriKFOg.jpg",
     "https://cdn4.telesco.pe/file/LDDHjZEA3QkbzKVR1RdPbJUvJapUtiz0aQfVaotLJIGfU2kHivEAstZkjuN8fFvpLOnQfyW5pbVQXXpQkflPvcYynsza1u_4q5q5xTlUBnpVCtxWorHW0lPYOQG6Gz51PSBF6q-Spao7LTQ-KQKCymgsyQnBUeUAiEA83XCtBj7SrueXlX7gmMFPFqKrMeNH0okbbsS4ilG0SAedLm2t5o4IuCI3H4vYOWG98dW69qRGSQkXNCB_Xvf216w_gCv9mQGz7puPZWagzOxXVafRSpKja75Bulsn9E2wT8YvQVwe18TgAQrC4WQrNpANsHOgiqNSgmhwh60JxR1Atq1yNg.jpg"
    ],
    "date": "2026-11-19T09:27:14+00:00",
@@ -17725,7 +17795,7 @@
    "price": 16499,
    "images": [
     "https://cdn4.telesco.pe/file/OOLOCu-SvSiByp7xrlvjdxl6mJv3w7Wtua8Tpa295OgeODY6CkaT1AjB4jxrn_-QNRcYZEmQuCk2-YTH3phGtA6tBzrwG14pquY3l4HIS4nRgiAJgmxjQ3iLCXeUPlfOPG5jtqUNvC0KcTgZnKAU6Ptnx4uvlfh42IJleiex1ijJ17MBEmosx38narKX1aAwWxQkDum6VD0zXY0xkj2NaZ2BPeZmfnSbSiHCvwaJGO1L0iT4dUpr3ez6eljo7uxsqfxP5O00e8NXKdLlX4-i5O2wiFjYZOzOAcmzQ7NKcPNSsAudYQTOtjnapAHPHfImokdCXIpWwQ751t1l82Oe2A.jpg",
-    "https://cdn4.telesco.pe/file/cpiApH-s-4SRCsEfAKAThIIh_hnqEpqeOKZapTqS-v9gbj8tJVF5pmC5Tp3y8JswIXSnuII_FuPJsmRVUOsC1bF5UM9gChndSNFiGAKBn3GsB2J9EMHGF3Un6eVjEJBtYTz_lPXhBkldtG-sFD7QWyi-wXBrD7ife5nnflz89LM0q7xkhKwHMNlJe1R73gQA1gGs1B_-yYPjF7uT-_eSi1cqI5nEGACuCBoaNH-ADvePGUt43clKHrz9pt_Bqv2FwgHK_D9cVKo_UxCNk4Hk9vFD7_ZPoZgv9YBRfMFut8fD-jY9H_Q3beYDQHMiLtTbTrPuOHLvyCDwC3QXdXGc-w.jpg",
+    "https://cdn4.telesco.pe/file/jhh--FliN4E48W3LcQeMBAMTZ_rhl1rY22nRvX_ncNbs_xTngLWNC-uvp7I-tMkINE-w97fyJ8TVf8L4Bqalylka06Fa8QroTHXdEq1fKy4Ol0MRrup6bM_wRZW6tJvS7HfXH9pDXYAavQL9_JEtICLDBFMn08z3GL4vF6rquLVTZdp5uc8jOW2ft3oxGd_SndQzxiCtvTSAPnEexzsp0KKZgM1H3tqgf7qNhiQXaVG2R-6mdcG86LwMZWYIwCBn35v4D15o2nlWOFaoU1jnhxvXMZ3N2Nx2vcgoT1BnmVRoRzoii5k94D53JPU4u0FSqM0HwGO-HFGuCNgArAcc6A.jpg",
     "https://cdn4.telesco.pe/file/DmMtJgSpVTrCwQMTBrA4qzZVgZhkYIWv3bHPP_DHh9m40SSez1iw__SzOOI9jQR3zqc9H_5ZeRLyHw-oyGVTUxl2CC3w1HUyKV49TDExU91f6nBGRB4zKD9Ofs3vHi4wXgOFImIOFvQJp74josVRb87-uTr44NSCMhhyzoWdTEKjyYKBOTZFVCZ5O7SNBos5W9fSgBtzxWbXoTfO4HXHvHoQg6pMtG1x9vBEWPEhbkX28TJxBvAf6itU4KLdrREeADPO2mDQJKR9nkw0TwJ65k1r3OKGCz2FRAEEAB09Y68KY_1i47czxANVVNhSKqFqjV6jygX_Prm9116tp9OuCg.jpg"
    ],
    "date": "2026-11-19T09:27:13+00:00",
@@ -17753,7 +17823,7 @@
    "text": "ID72470\nЦіна 7700 грн \nНова ціна 4999 грн\nЗнижка 35%\nВелотренажер HouseFit \nТип навантаження магнітний \nМаксимальна вага користувача 90 кг \n8 рівнів навантаження \nВага маховика 5 кг \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 4999,
    "images": [
-    "https://cdn4.telesco.pe/file/lbOKLj8nNza8Gp-MbDkPFeejonE_LlqxROEEWTgzBUYYvhw0R32cQdgLTR0hXLvcW_uKkrt6V_Mc-pxfEUPvocImITCX4y7xlfIinVXyU1pGUazdZOf3iEL8hzFxZSol7qQ8sm2YbOPXfcxU4gx_ePDIa0QXxJirGzqDLUKWG0b0HOnto1MCFXKIRNxS071_laZ8ynlBOiHsmQeRjevXg95K0XbbZbv6pCuPe9T64lVAceTm_V2nLCbOtIyFqqNBS8kUD4B1kDHFCEw9olCCCeMhGXyvTndlk-NCEiamyX6WkG9JRLrSIWyLqasKWUjIIXqoR2t5TTzn0GrzOm3Yfg.jpg",
+    "https://cdn4.telesco.pe/file/Ww3ACR7lU7GXB-9ufGB1J4wiNBeIpM6kHp2fUVujj3joOC2Z_ooCVNIe3tu6NyVSYsDBay1_lnlOLCCEmplW9jKI743BR7NRT0lPmEqIl-kreS01SPjAqthLNfjZIg-lpFdb4fNFSU_KseLHc-EOJoPHCIpqiEtt4M37A7s14sC3bfnBN0993jiWu3l9WNWLmwvUn5G6yDARHZMMzdeWsXGnkDzBLLgiaU8O0rY_Yvm2es5a8y5cvmvy-JxgLGy8PTVjl5xD3GTQacZM4YcGiW2N01sLzeNylmPrIQGoHP20699Q708pVR35vf8K8fyavrkSXyGpQobZbR9pC5P5CA.jpg",
     "https://cdn4.telesco.pe/file/t3EZYDpgiOdazHH3_FLHYcj4kM44V2jt_Gsv3aNfyVU7L-Rzd9WwOnYsuj-nNp3N4aelleDRWz04rYfLW59wvp_tLC-0ugN2_WmibOh9Ij_LQQ6PJUF2NUUelARi0RmYE1rtXeXxyFRcGtELSPXhEwTIvDaPjFftYBOg0au5vxZI_22DvvmFeOIGjueA0czF_rSd_TSbKQ0InLYWC0Rm5SBnClM8KSYrb1eyi5jTxax-vnoPATL8ubTeVE28hVmstgHPK5ch1gFIAlOI9_133vcaEUfkONaubQh_Mmuw3Byuww4JqmKAC999h4nwUgg_Eyg72m9M9eHO7z6_W-Mw6Q.jpg"
    ],
    "date": "2026-11-19T09:27:13+00:00",
@@ -17802,7 +17872,7 @@
    "price": 15999,
    "images": [
     "https://cdn4.telesco.pe/file/SMr17Q1MMT3XSzjnv-sVAR7c19Y3qUbNKrwjAv3VL8QeDYoFRmISgAOaDcVyaoD_Gos8p6StMMrDb1mgswW--54YftMkXrEAeInmaB2yH1jtF-VzEEpXqmPQubtmKwtBrkb-IH-17mllHp7NFiq-g6QtmYH72Id2jIQUKQmAqrS_4loJBqI8DGWX_zKIzB2o2kfj66JnWURzIE8dyEh7cWLkWAyzX57rLNXpvUEkdFbABZy0vW9RKM1Zl0z4B45ejjM_bUHYyPQK2fqdoqcGXTTg5hAW1XlM2Lm-2ui9kC_j0BPCRh4C2B2E2AZmdmt3NujEfYYOrXyfeZBGF9UdsQ.jpg",
-    "https://cdn4.telesco.pe/file/XJKe0x6f4uONai68hAxN-Sn2eCkWxrU09Qeb5Qh8jWW_91DQXjnyLLPWKTx6ffb6iSXjD5h1mHunYt7hEnYwRqfYOTYBuoeoJFhLS28XblWOcDE3CIWkLp9KhEJT68B4vvgmcar1vo2StwFdQPoGLUYulHhmGXIoPlDR3LOnaDsM42N9YgaALPMlr0RBkZFcchAtsSl6OzSaOPRQg61Uw5ey7vGqFpE1NI8doMl4gipu6i6KBghVkWDlxzJ9n0dyVyxkE6DBv_sSWGydYcz_DAvLH5PudC9DIDkmF0AIDs1BxkV8ICsw2VRqbgvroXFKA3IdU3n3v8gmL9hq_QvpOg.jpg",
+    "https://cdn4.telesco.pe/file/P7ZsGsAD35KgC96-aZfKw-vbCwpyxJIGVlLflnKu-R2xxjyTuGcF4pLxK377rcz7xi3ak9XEK0AK59F1SOLXAkZXeIpzR7exG2WTIHtbkXk73X9lcOxzeosABW0tK64N5hPIVBXEHB4kt8t0Ixj_EC6fvGgQTIVrWL0Jr2kQRR5wDxIZ-XzBYdVk9Oj20eeOxSMvyaQP_d0aYQCRBSVi3TbRjPfEWVt040syOACt91t4AFRHeSPjwtho8h7X59fKhgei5Mn-0EwQ0Q3a31EUuPRQDl2YwT0zf5vSqn7rIiMurl_P1maWt_4l_b0aUCckOIjuOZxO1ZW91Kcs6MRPSQ.jpg",
     "https://cdn4.telesco.pe/file/BGNEe7Yob4mQlDdX7FD7XwsHWpAsf4U3zvTyxaOI5AUY0fE8jvzRFMss6D6_e3dr5tf-hraAel97nfN93CnUzMOY1Ay2gpm-CKtMQGc0D8mLqSaCBtu0CWseSCQyTF9T1uypSaP6sg-k-e3UQkaffNyimZC3-5bpvlaEBtpFiOTha8JqIoH8o0yoOuAvYYzb0ydUdi_IFwzbEdO9K3lcGsfxFKyCuXjNkj_id32QpRP_bl2Cyq9YRIpLWwmPH9nIiFALX-wOw9M0KEZEjRSnc4GiYiesv80nzMIDYKwLbOzT4ai86K8IxvCfWSPuNalAXK3wHcFea7FkWLD1YOa0yw.jpg"
    ],
    "date": "2026-11-19T09:27:12+00:00",
@@ -17850,8 +17920,8 @@
    "text": "ID16625\nЦіна 12999 грн \n💥 Нова ціна 7800 грн 💥\nЗнижка 40%\nSportop E 820\nТип навантаження електромагнітний \nМаксимальна вага користувача 110 кг \n12 рівнів навантаження \nВага маховика 6 кг \nДовжина кроку 36 см\n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 7800,
    "images": [
-    "https://cdn4.telesco.pe/file/qhwvtO2Uj_skpZHLFdni9UDWmxAn9XWeAb6L5Ch1dKK3fJGXjuAE-GbJrCRAPrBiObBn-YwDkBM96SdDBSgPZQWlFJNzmehzIowGIFSzsh-Wk8TxOBwH8gZgtV3RnUi-K6opDkww27oAO7HFXzZoReqYDGhxVSBaRJCBojI5V87IgznuM_SZ3-EhtvY3dz9wDmfS52VaY8Z3Ttb9FzLE1rxjr6MkCqHpDecyDCpNoGYB_0foQGkbJ3TmGDsS_jYs-L6yLbURfEGrt5EovKn8zsUxSyc3g9xqNDEeRE-B5XmfLex3OgyXgK4jDonM6m9F1GZySDDMYkCBjSBfUjTcgg.jpg",
-    "https://cdn4.telesco.pe/file/kSEmyJ9caPIoygtnndU1yBxLk4UZVImvcstoy1j7WxdcCveRIlWrPs48RtTv77AaS1AEhsU5ZTh72-RbNj_yEpHnakLozWFR8F3jXKoDAtIFh6qRTqgBzp6fVGu6TcbwbpKQfkw1uKT-FJDPzL-5oOf2BvW1yIjIx6O291gCEjEeTJT32NwrEjlaUzjlTsjfYqfR8SUCCtiBqVAGY7CXMraMoRMKOygh93X67RiSboeD6kvXW4eP2xxqWlJtCjnb8BH5SJAoBY4I6aCcX-xZH0KgYiCayyHD4qz-Tr4N3LQYeWHxvtV2g_ysuO71vYCXvZ35tYhJDtP4XPOOmljiQA.jpg"
+    "https://cdn4.telesco.pe/file/BPSb7ShgKPVMzDvMP4aELENOtfYbrLwjdcLDxS-yy4SpzOvcnoT7MmBNTgE5uJ4KzBDQtBiqGUTvX-llWeVU9zyULvJC8ZKLPHHCHUtqVOhg_S5SAR1pTt06F7AOv3CzSpG2C65s-AiFVHwYcquGvjZq_fj1IocQcPJOx78iwGruzIqd7gYVtD4zEVdGeQQ21D5-hjNiry-4VJWX8BJEOYuXyJVPmHNgKSlwHKS73qmUUvqzC-_6S7aax4TVqUDkn2l2t2RpNqWLskkPUgBoZ4NJ1f4THfKD1XpJKfNkrGrytSXOLEmcnKKs49zzKkuKXdlq2iZz-RhgJob6i8D3hA.jpg",
+    "https://cdn4.telesco.pe/file/GO_GJbP3e1r6uK6BqP-GsoKr9-YVsirBrYE_nvZvGZvb4HFnPUFpI1qlfOnBsWHgW3K9wpoNzE4nKzNU4gIoB7ewaToPKrR33j4-kK0QimYguBGw8hPclQeaLmjeUD-QommU1PryxUjHq0iSd1bztIwFXNN4h0Rk0SEWrEBCNUlvnB7zigOtTyTFhGJUFX3oqu5MTlV0UHlWdOZfzrz1LMtDQwU_WEKtdea4MyGD11GDqWRzg4YDBGXSCdGMr0b3ARb4nc73LaW2zopFL3oKmjq_c0kLzvB4o9nyS_bUGRnGGAmnHop1Sj7C6c_uWlYYHRNGq-O52snSd4ExGOl_SA.jpg"
    ],
    "date": "2026-11-19T09:27:12+00:00",
    "url": "https://t.me/superznygky/5627",
@@ -17870,7 +17940,7 @@
    "text": "ID78653\nЦіна 9999 грн \n💥 Нова ціна 7700 грн\nЗнижка 23%\nSportop E320\nТип навантаження магнітний \nМаксимальна вага користувача 100 грн \n8 рівнів навантаження \n14 днів гарантія \nВул. Вадима Гетьмана, 1",
    "price": 7700,
    "images": [
-    "https://cdn4.telesco.pe/file/Vd53WAVIRHorMRneuQkdNEFj25K5-Dv3x1A2WyMCVS8ufOhBSTKlTyuQZE14r82H96hj2BeY9f7tBAESWbqsanEGmkRSFgvezG0wN-M7u5fSunvOGrgWRp56sryeYCEI55udSpBQ4eS4v23WBQW0rr8GXLwc6RkOCW7rvo4neATJdl5G0w2-yb2tgWtRQcQ7DA_MvbaZ90MCNxpfVCx48kJrZWyaQyqlJBoVJqRrkO6BgfH9bppoSZDnMXh7tOZQ_JJcy8Jd9JKHeNrtocZMUC0O5L1hTmmcvRfITACSGvOEF7_m2q7YvBqdgW2cw6X1OpWzGAeLgBQVdwbHvstvTA.jpg",
+    "https://cdn4.telesco.pe/file/mWeoNuAWpeNZ5YRFFooQ5ZRR5FoGDhszpW_Xwc8SY1i4Nlzno25mOb2qRRQ5frLrmVr3lXQ4nmEQVPYvPo7cc25f4iuDIo8j4PkjwjFOA2J0eXrwSO4x-x-G2__vkHHl6tJ045UBZ3z-ft3kzSVplKP8-GI-w960mncnQgTTGTMNVo265ttcyprJoc81Sd6-JoDGIYeKPxWlocaiaojj85sKONkBIBiwZ9D6LRPGLBNpCbT6WzkL0TxvDM9mxAnx8QH4pQQkEgO6CpvE4zLxkcgVoVGyzESOck5-63I9w6zTSBiAvItlJgcy2GbAJT3kTxIjGz6GqeKuQgLq_HmRPg.jpg",
     "https://cdn4.telesco.pe/file/jLLx3ApsdcRuq8y9a4BEyANc_rv0byXg-1X6dxep7xXKtfE_zpjmhtNZAbuNOfAk-c5zrujjZjOnZtTUJBvakKJEYYdvxdaZPSD34V__aLnzLHScpfSBjy8ZFbAV3Kgd5a2oX6WSuNguf1vm2sazeVF_0ifpLWMppBr8jzrHkTXSiWhIBcoirj9vILr0QcfZbm-LFPcRYzddv9cdDUJbzMVqUbFLVR1lKcUGLCnw76BvaVfxQWWjAwJhOk3um3-q342GnEOTBzXN-KAG3otlY0ncdbK2rhidQ0bo5En4bAUC9LOuFupHMGK5glQEqN74DxxSoZDm8fTmjNpWXGgJSQ.jpg"
    ],
    "date": "2026-11-19T09:27:12+00:00",
@@ -18352,8 +18422,8 @@
    "text": "ID104052\nЦіна 6200 грн\nIndesit\nКрапельна система охолодження \nВисота 100 см\nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 6200,
    "images": [
-    "https://cdn4.telesco.pe/file/jOJxoRjeTulG7abD0YbSddEY_HntfxQCVh0BD-FV9sTY0TAjI72-eDCSrmYTD76u9swYdG_IUsQMkKPu8IGa2Or1uDvSD54oguQEZYYUzVhqJ37sZPTgIGH94UuM1zV_K4mrzCBHDWRqzIzHnEMh7VqOdV63H24ZVqPssMfkpq_YGwpszkr_t-JrFD1163mbErmQhgZwuYuQMxEHH6IZOasF9nd49oGkuU7jtz2mRXU8rcCDCDYoTAHbjAfX9LfaJ2Awy-BZa_v6_rj6FivN6WwIoQAaD9c0t-ye57mTPYdUtoygKvca_DLHYSXO0ECz3TayA3ccC_zbV6icglH0Fw.jpg",
-    "https://cdn4.telesco.pe/file/vxgIhptsXDAnUiH8WobL7nTl1We3yuUQglSrOzSf-pPrwmP1zdMwCqjquJ-wQdGlNqYHlpD2frMYlUbpSi30CguPzMu7ztdg-yTIT2dBBCY62jxn4Je2my2up9-_TnkoBV-DP8E92Y0Nyv08j5l1rxhr56UDgGZhI9dvF1ivx5Syvj_sGbJp0e24oE8EJBar37SJSzzWWl0DFatn77p1-gGXs0z3f_9G0EFS-l3eS41CS5t2jk4yfbWvqhUzRKghZEXnyRxOjtAr1fiEbBZ4ajTCf95VPSsLeAp1xL82l3Ez7i3C0w4B7mD1aPXdIiI4Cbm91t95Cb7dsBftdCBW5A.jpg"
+    "https://cdn4.telesco.pe/file/fNJN4-syn3PYT9duSJeY7I30_RLgJaE3bLMoavwhwjEzu9kGZAc3bqgjN9kKNAXxCwZqeidrVxk9zf84sSQNX30NYUP_pxA7LBHfk6TbPRXUIeXbl6dFbEq_s2auTQ4v_WlMU05CMpfN6EmINheKhzX5s5BuxTvzr0hbo7335pzrzarSB9FzzJg7tQdTOKAvNifEKeg2Exo6La6Ft5SINfTB0tK_Ud-E0gRuuTKVRmb3Bzz01SnH84Z8hE532R-AfXvC3D1YEfOv69efvxmJsaq_vnjG4Rx86S7rsft0mlQF_xig1wCQUxser1RW0fwDHcGAox6-QTCurS9hUiX5XQ.jpg",
+    "https://cdn4.telesco.pe/file/tGfjNSS8T-5INPK7iV3pLJGh6k9gMJmnGQ1dCtp8wqym6fuOOuSrA16ocGNZW0YHH14jDU434KQ1r_d5fAFmJqaP4oWt3kRIFdJDqIoXIVXbWEFpT1KPDVFugt2zxhPMy04Pe8HwvpiAw-mGVRgbv6UyeqDH3LInaqiBQhphoGkwHJuXAU6YUrmumOIP05Y4oiCL_WUS0KF6P45ENuSAOy02x9BtvubJ4C93QCFqKNmaKbRSt6QZnp-Y1H-v93j4UaiQyoK644exrnktlZYdCSy261Y_JtMCZVfQDgbxGWTf8nNk9at7-H-MmHzxXfCZGpohWCn7IXaJysuSGAQ16Q.jpg"
    ],
    "date": "2026-11-19T08:31:25+00:00",
    "url": "https://t.me/morozylni_kamery/6616",
@@ -18373,8 +18443,8 @@
    "text": "ID107124\nЦіна 7999 грн\nDelfa\nКрапельна система охолодження \nВисота 141 см\nШирина 54 см \nГлибина 54 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/YLeQf-2wTXkKJWh9s07EtgUaQKtpG_9eMkJZsxP34FjaJBd7Dll0OOBZUqFPHqiAnbPJ130sdOLJtnMXw5UXd-CbiNhCaEiDD10rpIyiBvc0H7kb3ss-NuN1tAcvemH4RaR4gGAkVhXC3x72GM0tYHoUR0iQ277r3GwsAzBA7c1Izbn-E3x_ONdDPqF8mLC0BXFXSKht-2upZ4Lt8lb3IXfxNjGf0w3hPK0Q3zCpNawgYPjWNopwpvqtGbONwlTrLWzBgnH_E1fOy-zyOXiNvJsSIHgEMlgtwxnqyviplaBNK1UTHaYw6ua2LR32NwHR64F2uK7i3SMDUSXOSJKrDw.jpg",
-    "https://cdn4.telesco.pe/file/jACUxRvO71MiLvezJu0KkZfHe1fjg0V0YiEGrGI_ZCCUlll4ionU113Yz4ZyCEnkZ5cbX8FGStLx_Swi0p1NrgUMkWO24wiBBwHiqqr9KPBaucy5n5zs6cY2jbxmhgTRv8OoQYnE3kuO4MXJSRvWl1nwI0gg3EjfUFR85-xjVcosDhlGSlqVCiHEwevh1mV_wGe3Keicf6CmD8e6Ggj8Im_SFTrPY2hMHIaCSYdtiqiHKgLs0w-S31ZjIk1NYJsxwezgOK_rfehYqix_XUm3Qu8VZx4xC-1db-bD86uKpVOxn60uZwJJ2k9ljIFBGbhyQsPR76aKvb4e-i1PMtw8SQ.jpg"
+    "https://cdn4.telesco.pe/file/R13ZalKbEl4do2YQSXtmjryJJQdfuFFldeApRp7-GRmEd4vo0QInw_maDaoL0xrVbJo1DTChhNXsBrbg3HBmF0kntC7WA3CJB5MFv-5BZQfmLiUgKF54_RGJo92jeQUbLMl-VnxIVOOIMa1k3H0DB1HGWrL_BaVqZhHAc47FvAnwNP8KLL8XYDOQGZcrVLM7z9AUw7eqcij-hC2AJ45ilRgHwSBKPDyZjsv-sVJNfW6EDNHtFLRt2dCfKCJtbS2vycSeeIFK-MFz6qGklIoZBu9xdI9y1jJIAoNn8UriAuysF8kR457cDlPqkXzDjxLyKrC4CvQJ44S-twmrzp_ryQ.jpg",
+    "https://cdn4.telesco.pe/file/KRpQ7UbAfsyE8cLF85r9k0pJFteaEWqbmvhediUOajS3hLR62AWSs7I1Rs_nS4Bbbm_Rjive0_BGKUU42zsnF2py17Z7Rt7ZRMIHVmB--JaEktpcLTBIAYuhxbK9cnHJt0gR03AigVPeoM1C83oX-Cb06azoViaIa3EjQ0jtcpuI38rvaIenS3llQQlIw-vjbuorl51kLxDQyktmQUJqPyvQIbaLIxUwRjYAJRwYN2wUHPHYuWKV2QF2PqV94ByCA7OO2OZsxXS6WzCwvAbzmJkEanYVscjOeN6c9uZBPS4WlQcqBS55nwLjyUqG0_dqlqF8b9UrFlm9RY0c3Sgicg.jpg"
    ],
    "date": "2026-11-19T08:31:25+00:00",
    "url": "https://t.me/morozylni_kamery/6618",
@@ -18394,8 +18464,8 @@
    "text": "ID105466\nЦіна 8800 грн\nНова ціна 8299 грн\nSnaige\nКрапельна система охолодження \nВисота 145 см\nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8299,
    "images": [
-    "https://cdn4.telesco.pe/file/In4xTiKFyCm7vlGX5uk-SchDdNH_Uyn5ijJ0hsZdA5CCjnUAUMiDOE6Qqt6O55pZevZRlioyPxr_EJLDCqMnzXw7pyZsIao6wDlCSruWDJedtIeZkvBT23kmpQAJLd2Hbpn00C6EEI9gzt9xcLNDFIVWETQ7ztufMZ9TkAAy35XN6ZAa3brCEDN6xmJIkZ06ipRD1zRwPH7MktzAYgLitEWqEUzy14QLUJqeBi9jZ8J4y4eJDBVFyVS1_nPJDLGJfZBZL3ZR0_DvPhYpKv0miXYvzF5TWlOQrS07p6J9FvoLZlTmAAnAUMhHWo1r44UL3yxBytscC973n8oWXv8gEg.jpg",
-    "https://cdn4.telesco.pe/file/uv9ir7oaF8fOCk8qlm3XMHoU01k8r4YEJyPmMmaDE5gx2DneKbQGwxMav-o8vj_WfEup6DHBumlSSEudC5PHX2gTQSsPvohhZkP2bTMG4OEZqkVKURSpNFJ6YqbyZNJrPMa6vQydakVgoRbvM-m5UU7Nug7Tk0ImQeQ182qNcQ2B9TlhK4r3RzKscqGFy84pvWTvbp7yYpkUGg5OlISfAXKSMQpaDKjlA_y3HN7U7B_vSw1rBo2IrEAYGB9Y1coSmtt-ZFKRSYonamcKmXB7bjDarL-r9G6GWWpkzjMw4GXEjf2DUoF8T98vEDMG-0Q_eP1A8pQeTTopO5scGRdtrQ.jpg"
+    "https://cdn4.telesco.pe/file/bNVTzq4YsBUZOzDHRGvWGmkuEfctA2xXzGXm3XxCYqLdhAUHxjdWPGFoc7kQ5adWdqeQ15Sap4Shp6uRgS-LpvkjO67TNuPfI1dL_r6QLVryEqSBtXdcdmUS-hqODO5f6aZTr6-I_HXnSMTZfm-l924La9llBiosWgjzbDnMVnTls0N_DwyrPckDRBtJuIwrYnylTrrmCSX5v1KcmxywojawrdVcS8xbTqUoChNRjxHKF8yMMwxVnRcTmtwp1gWPayu2axmoJXbXadGGQC4RjO78ZNelIVjvtgRhDThyhN57djH7m2eRp0FRTSyu4cO7T-5EeLvl48A8JYvPEamgOQ.jpg",
+    "https://cdn4.telesco.pe/file/lIdQee1RggV9vWBgoHSH1y1ey8KlRB397wiRj0S4CmlJa00ltVCnjJ8mM2nNHRmNfBtJIOTrjyhmTKaXD1S3wHGe1MQspCYSpN0keAvyX-v8n5Ni3icX_CsDZcA0Pum0WkqSs98jS71KHSaHjb7G2FD-fHaimXDeZ7806ozZ2pGv0_Cyo9VN4yWBDWhQ2CAqfcJUOcbohxcHUmZCnjq11meScc9uO_UHMcPLbXPi5nVLUi1pl9vlj21FZhUUK0gRBPvy1eJrbz36Vw1YgQ3yA-ox4wK37Z6vdZuZWwALKRpxcaUf2fhqcU9AjoG6n5WNZqQrHgTC5c3oIX4-mb3j-g.jpg"
    ],
    "date": "2026-11-19T08:31:25+00:00",
    "url": "https://t.me/morozylni_kamery/6620",
@@ -18415,8 +18485,8 @@
    "text": "ID105099\n❗NEW❗\nЦіна 9999 грн\nНова ціна 7999 грн\n👉Медичний👈\nEvermed\nBLF70W\nКрапельна система охолодження \nВисота 63 см \nШирина 55 см\nГлибина 61 см \nГарантія 3 місяці\nвул. Вадима Гетьмана, 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/djbVL0z299MXoc280Vq6EoUIwVK1y_Dynca7FsezBXbfJRyxqWsr3rDSyctdvuQZgIbCwtQ5DL6EL51J6grpiYp_YBw4jawh8KMffWuB8rEljKh-kIPecRPtRh6I9ihQcDvK2_NV7mup4HRqPdRn3_6rs0YfLrY8OgJZS0PodKVQ-YITxhsRN3mo4PA3n_QLz0aw6H9l9Sc9xmvbV-8HcPozzuSp0BJYhVK4jy-gf6jeedq43DlArvw0oIxJSewiIlDVb1pIgsAWKa3qk_m25KS707KvUCO-NXYneRnwTbTL1HxdHqpAj2yHFdaFnAOrVFUtw9Eyp6fO2OKi_F_CYg.jpg",
-    "https://cdn4.telesco.pe/file/HoFpWcCH00Ir5TnFSH0ijd0k30z-r5BNYqAdu4Zsk1djF-Tm6q2zvyTGm5W-fS_jC4sXOX246hPkqsHSMN_52jlnjaO0v-BfR2PEYYGBgTBffzHK3VrFnHJhE_gik50u80fVTeLGJMY1l16vfT3Vip1ETed1kPHFMMgQcTqH7BVVzyUW9jqgbjwa1cJnACzp7JCFQr_dqkqC0lg3J__HGEBOk8WlAvTD-19hsbuyxRqJMR6nylMvVi3W38w93VaWvwkzs0ZE-BwlrGlRMdEJiN5LqhBCGf56LBvuhYwIUTpCMxR-9Ma_aMjQiygxtjpCVPYm6LC1Nv2mWT6mXr1WHA.jpg"
+    "https://cdn4.telesco.pe/file/FJJK80rVPc5nFmukRcMfZ8VLT8dky9Klsq9NWe1wMbFnBMOYUZT6PatX18Jp9m7djqMuISSLCdAyi76gJ3bkX9gAKrcehq-sXADGMrH0gvE4F2HzB0ICJneIO6F40xKC6HXjIa9qHOy2I9Wy7nxgg4aQZo75q0Rq-w3C4E2LiM5knpK6lrhtFEpjcbmGchKjBlvc5Cfz3v8R0R6dCIOjPkeNIVwNaFLeGBTTTuxGPbuCCeY-TtRWNnq-7Hm1PoU05B6utHM3Btvo28HPfjJhLEJQ-Q6V8Kyixr3XU43swHESlUjgKdGrLrHN-Ujr30ZaqY3dv3MA6Uu68RzwT-gtTw.jpg",
+    "https://cdn4.telesco.pe/file/KAPrdHwehiuUms7xt2tkTObqp56NUK8-wbCYDTb2B82G2FyBtb2XsfUdx0BojRs1IzlVvxkGd_XEXipBZgM9SC4cKlncsSU42Ca4iJdBNpKBfBZbqdaL8GLB0MGxyO4P-WhSbw00IaGO1tIFCM218A5C093ZI0utOG1IrJ0sXKLH4whKQa5mAUNpPcFHpJf6z_Inz4hGDRqkIc2OSfHmYbStT1KU07Nz228ClccxV3q6xoc6vPbIaX1_5trOIAS0VxViKfA_YAxKXcSSnIEXVk3-W4_0hGIc0_bOQ7G0KyIcgXmU6_fOUSou5F1RSu3Cr9aE6oUZCdeikvsDQ2LQog.jpg"
    ],
    "date": "2026-11-19T08:31:24+00:00",
    "url": "https://t.me/morozylni_kamery/6604",
@@ -18436,8 +18506,8 @@
    "text": "ID104772\nЦіна 13999 грн \nНова ціна 12999 грн\nLiebherr\nGNP2976\nNoFrost система охолодження \nВисота 163 см\nШирина 65 см \nГлибина 65 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nвул. Вадима Гетьмана, 1",
    "price": 12999,
    "images": [
-    "https://cdn4.telesco.pe/file/hFesKSLXcoAOPesvjlPeNsSWyaW_HEZu9lVLGTy2IpeIo0phftMZp64KkrXv4zAARaXPpmID1S9BxeyubA4KEKi3s38muXQYvOuP2h6-xVHuU5QzBoNI_CvOUbBmCkMSqzDeWIYygQF70GClCNvx2m32T1nWNEvUMalWbLuhLUNpjON5zKKRHSzbY5HJLkMkABpI9xgFf8FhloSi9xhkMz_LFTsiQ17bw4zzh3riqdTinTw9Zjz97nXhZLV8__KRS3Dhc7VAr0bJvblgM5LfArcEb0rKERcyCaHErZESaeNdrMpb3tg3o-gYv9dSKB6qWNd2wWtI9ZOw48ukdDQ8-Q.jpg",
-    "https://cdn4.telesco.pe/file/mLeK3D8Ynj57r2LwgXSTWcLKRfm5rHKcu4W0Qju5bFQ9Om9U2SKfUEqNvfRzJXgrK3cKhbCCX2EBzY2P84tRM8otByoztu_e6d-vv751Ypj1KIAGW1ALD2WG-NUAeafZNJop3QH6CqkHcypcGaCwEeP27bRDOxO5DFk7dQaRu1QYSRb5KcuUpULLR8-87WITjmCyENiq2at5ECj0OPwMvDNasJG4uIvTKwCG0qDin5hlWBIrY9StQYMvW6xZwmy0hhcF31IXEGIagRvLF1HKtLQ8fjTC229Mnl3RE87gW4pFBqYQdETvOwP4w2HxKQifJosvJQ8K5B-AT-nNY0LVtw.jpg"
+    "https://cdn4.telesco.pe/file/UQiAssyvtQpWzXy0b9MjVTscUtS2IFROW7pMmYYhn-EXkGF87IOFbgv2VCkWe79UiWHpNMFwX8ot3WYbU_8s3jCmFT3PD-UBOVsU0USNvDiHbKuiGBSiaFmocvKigwPI78BOkukOOKRmr2MxPM7sKPohcVENyLFX0ZLHdFTwlTuQcmE5lHFyt_EvHlRt_yFVtyz3ZC9dZVFNyfnPgBwUiXndcXd4l2h20jdoKUriDAgzDec_tCrk07mQm_CTfzl5oPcXb4wn5zyzboFtA1fNo04ghCp2JuYbv74sc7Zevg5_xt0Sx-kNyUGORusWbPrYU5ae6dx-gOsQj77e-JTO8w.jpg",
+    "https://cdn4.telesco.pe/file/gNjkI_2-TrnrjLa15nM0UFLFCrtHqHNYbTz1UeNWy_PlXlyx5glHbVUfJ4XaU0r--SyQ49IwHQJLh6Gb6aXXsDvCZ-aEqcfgy9eOxORpOt_IdzumvjUdOjV7AacrDPu0Pun9lFk12KPDlS54rMo7mMbQefOMTmlCQGGHXRPjx50QpXfcPW9U6PHaQMAd3fkBbqI-IJgOfGIqiREeyKo6RlH7o_DaKKNrAUUM0wCXdxhtnGOrX3AiQf-3jhZ7RUOsUAz7Hi-sKdyKVktbF9DHc6xSj1GegdbYbfDmdgnK4VrWHFEKZKzechSld66_ICgwnMN5e2L3fEUMCtDTfd1SYg.jpg"
    ],
    "date": "2026-11-19T08:31:24+00:00",
    "url": "https://t.me/morozylni_kamery/6606",
@@ -18463,7 +18533,7 @@
    "text": "ID105466\nЦіна 8800 грн\nНова ціна 8299 грн\nSnaige\nP10001\nКрапельна система охолодження \nВисота 145 см\nШирина 60 см \nГлибина 58 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8299,
    "images": [
-    "https://cdn4.telesco.pe/file/sNOV9sVbRoibIpoQuUghMXN39Xlysq6C3I0msZC_mOcRUulXdwdMcYVgMeVVPC5uTlyFnqEMu5gGXmQmiEFgATrmZUbasO77UFNsEtSKS_jaFA4t4xLUY87y59jlNYNG-WonfdyPH19H0TYUAoHyXCrT3drxGeftTNt5_uTLHwvJZOGIaVQuyZZp_iVTAIuh0LhmAh_yoP_JnYg7-D75FYsRfUrdEQpX5OGP3sML9gkF2o9glWl2dAZoV7sJuDpGMBpemjKfySyqO_jw1rGgCjQReIPa_61mzQimz_YiYGZxDiDKF2M_LC9syRI2bLHuKjjLitkwpmym82VZPyodJA.jpg",
+    "https://cdn4.telesco.pe/file/V2PvaHTSSC79he4sY68OvPCaO_ZeBV1ZTQbNwnnJAXtATYnsJ8-DaP2-yzCp3RnggduosBLYXGcKrA4_TDdOswhFLImGVumAgwL0-EMvZkGPNCUtvNnQzkNiGSneer0cdnzm8ZoZTu7SVo3ah6ZSQQ5idXxhZcbdk4y9HMH3qmCv5VYBNfPaCbd4M-prvTmRw84Vluds3jJnwDDJZcPm5-9Oe3ZY1ub8LIp-22K_E3FVPbdKcz-kMUs0b86CPDYrVuQBnikjMokMAE6D_x35xalvKCYP4oW-xc4qQE05gtKEjPoB_PAgKpRRi8SmQXhH4WG1SykHsTxE538q8uJncg.jpg",
     "https://cdn4.telesco.pe/file/jrGbCtnax3IGi4lqz1-CYzOJBxh195r-j5rYLEjqeA0b7wUIrh6ifIj2XuJgkMwEAX-3MhLpsCNE3mjIDWdancUlOC3yomRX7gmJNstSG-uiZPhpEJcUSXOrocJ3aCzNi1Ke4lmN53D9N0mSxqNjFPy09gvb0SQg8QypBVO7q8VUo24ba41sF4bzwpfnDH4Kgh1E9QLWrdLpvfPPUAg8mYi3ZWy_Po4G7aRBN0k7NTTAXGVPpVbOIp83JS8bJIXVON4R747FCJfpMnlwwnzJMru5CsEzVR6lpdSVcmngHkUBwh__LnBZswWXNoElB1JQwkdeNz88_72WF8QDzB6haQ.jpg"
    ],
    "date": "2026-11-19T08:31:24+00:00",
@@ -18723,7 +18793,7 @@
    "images": [
     "https://cdn4.telesco.pe/file/lD0nuVMlvMABRBcRRx_W8U6vBUTsa522KeAqc_ulG8W9OtDwvN3B-JC5b45qCdik4p1Tg81sjk5_juAKaUMbYnMAnr5oelXKIBFq8N24u4ecAxC3IXz87gyf7NhPqd7yyjmm6rzuS9P8LBrlx99-KbCfFSfb5m94QB860NfcAlxtBeYl5RAJGXJTL6Lp90qt5yUuzLhp7igyye6GdMGR0_zGDVXwTFlqA-mHroMfG8UzA1r1nVeMQa-Bq649_UNeuBDI4YCrWWDeQJl8a7_6DFIFOYS6oJqsfTDysf4-F_Bmraf6LkmGQUmN0YwdCsig1HC6I_iBFDJxGuCv3GrRDw.jpg",
     "https://cdn4.telesco.pe/file/k8MnARmpjSNwi_tJ6HWrjCN8lxmeCX9O7YLBjgyR0RLJya4sG7CVL72eBn35165CuC3rcaj0qLTSclg41Sr5Ughy4mFr_7bGsqxnSdk4mocjEMhRVSKaNGCvwNhTztrv03VIY_DUAC9kVnPX2DC5xiuyLOc4K0ZN2BcRqL5gAqjydZHzewaZ4pzoBc8MRYTDIBNDhOec27gaLmtX9ElGXRm_7TGfgN3B0vEyVgWmE_-G28VobO6jtzaIXIEocCp6vIt66tKhtHQL6LBNgkvLB3xIsSkeAxU2Zs2aGkGRhVJ-rzd903PJfvX9XKCX6kMrEABjGFRfXPjcSCufz0oLkA.jpg",
-    "https://cdn4.telesco.pe/file/DE3eHpdcdIVxludu-YM0hgK3WfYbi-cTbVQBoL0Dn2kS54rkzoAMvijfFjBFWPhfzi0fyX5uQD9S4WAjUkLkq4J2M0lvCXDzZ9yqMkpK5F2FDF51O_8O4Kpg3Y_POiZnIncyXL2RZD0XDQgIdhiJvItYxdTPdD5kB-ZzncJQkgeVkIS1ytVyNnipNjIDZuJwZqEFomDRyrck3EgSI36zFoyDh8nP7BeFGW0D7WM69sMWHehP9L2UE1hgRvMpIvYdPZSFzTmfAxiSkC8ACTHWGHjvHYZECVH5Rb09vcUn91UQq6KTN_s7BtBWZ-XVs7_Ei8GrMQ3mQqnwtJW4OG7XoA.jpg"
+    "https://cdn4.telesco.pe/file/vwQuHngpZh58a7_7i0iaCIyHZIZqHt8yHeiZBaiC4z75uLen8-EVYdI9DjoTLJBAo1UzjQfcMzFub7IpttIhXXJFkdiIK3xhP25Z8TdUXG-6287fpA5mFq7e3Imdq3FNefyoAQPv_Fvma3jvhZ83wNhysvSRA7IT2YdvyfVV2l7-kS4SMki-moOo3q-hSCD8NasxtdgXJmsEm0CjhMVE-e8vJ8A114jMGWSIl9AIJ9Y27kdXvSskIBdHPM8basFliexsllL4E9c21Etsg1Zk1uMQb_mv_HgrOXIwnIeBgyMZ0jGRmWIIoBKLUKjSsPzOpUJa4JckD7ZWM7NYJhJi1Q.jpg"
    ],
    "date": "2026-11-19T08:18:59+00:00",
    "url": "https://t.me/superznygky/5612",
@@ -18750,9 +18820,9 @@
    "text": "ID98297\nЦіна 8499 грн\n🔥Нова ціна 6499 грн🔥\n💫 ЗНИЖКА 24%💫\nElectrolux \nГриль є\nКонвекція є\nВисота 86 см \nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 6499,
    "images": [
-    "https://cdn4.telesco.pe/file/aCcwW3R_Xoll2Aj5YlmgKxwXbTTCkDcpTQ6skOTIwuf7LIWxO8_LPGVbwXupFd0K4drSXa7WsPW05I64MXfH4jASC0UgKgK0Ofer1r_wvTxw0_ALx461IO30Ij_u-dy5pe5Jk8Zf8K-sdo6vlg7zzcJq6KUorvD9nAGyw-UKYLDpGpleNuRT5y4Uf35dqu8jqN-Xi_xMEn8TEjzsJplGiBdRd03uL8A0-YaGo6GY-gLRNoLsVZxhuiEzvuYqbu-MMXDi7Q6Nau2cw01akQg2OFeoIVXM0NHV9r52TNltHBVI5AHNiThYndM8PHcB3tdur1aT4jMb6-MvRqeJxk0cbg.jpg",
+    "https://cdn4.telesco.pe/file/tM98la3VAPi29QWTRc-lbM38QcrRJz3_2wLeUZF7bAj_iz3sWIDHgVZYTj_ug61c7gGpANlx3GUSJviSSistP6NM1JN-NHuKYQaCr6T1zxLWlKPSheJS0VCeWxvLs5Mz__JyzfX6W8KoZMziF1U6FCxoN-6cU3e20IfbVl1Ng7FqCQSEA16GffAaJnuCXziwzf7zr45t-FJ1mE42E7rSdZONGB4RI0ROmcQs0HUW5wkBX6a04w3_8hbu-nFshNB2L_ZPcCTONKBU1WIugRFOhW8xRGMNS1j5HxDTIhYbbSci87JY-EDuou6GgolxcGkwoWsh6iM3sJEXYNBIVlKNdw.jpg",
     "https://cdn4.telesco.pe/file/vD1z3qvgp2lINhVfkBMsGYwyqgPtAhcwCJsOxS6gANtxSebCvLzToW34Jr0V4PGRWaGH19IFzmci0aSxTX8_l7zJADVAxNKAZgbY_mIXURSYb_ewVlaOoH2mgJK31BewcLCBUGzroswWgmra_EUf2sav4mQxg72dVxPbNyGZQmQzfCDA1tMJFli8_qW7jiZWTXrrM3Z2wK_Na0WhKsAM4y3qAgQ9ix2QDm0FWyXPDIunoISFJN4xINnekZQ0x8szkctExPwPX6ywBmMc0fB5tYoCGPNYU74KTi9jLTFsXJjtakKK5aKPSZ6h402_Nn1sm1Zj99zpz2xrRL3AzdosKQ.jpg",
-    "https://cdn4.telesco.pe/file/lybZ26EjPkvndt_gLq6vSiC1j-HzSFltvSwGMJv2k_2qCa8tR1fz-_jcXZ-d9ilDrSjpS1yMY8sOeeXsGmreVkScHxBjteOf6rLeJEQLuhsUA5ELWhvwD3XY2LiQKQC0ilOHo-r56Cf3vM5sknMfb24gjIaLMCbVfAxa31Cf6pUv9mhCCxOsKYuEQObHHEZBn8uEupr29hDfRVWXdyuOXexzh4PGR7C6Gs_dMPUkbOJYikV00e8dMHIgMPh4i7DJK7oKnvPVoMd_U4B6f7kYyZ_VNe9dODa-nQgtK3GJrJBqGBLAVzgTSeO3D6kHMnQ5ZsaBuOUH5woh-SFnNgO_Ig.jpg"
+    "https://cdn4.telesco.pe/file/ZdCspYLzwIFdAyADr7PMtvkE1C_czXxGKt9ZLEeIxVtY6pr9xODtz0rrnrlqLSQnWm51Jfm6OQmLMT_eQ2WCSiwNBuca9izQkdWjPvmz-RBA9E1McB067_RGSDeWW5_IzLBM9HIchOxPzhjYmQHJvIDSQkliR2rflKTeVslJTz6Q63CrbXbkR-S9DU9nWKqBk9vOt8BrN_h3Gk08t2HLWAqHfEgykW5QfuB0BOtClLN4zZvhKSzEN0Pom1E9sdhAmKR0Rb61GbnZqu-i-xYkW0yBhY0Lkift-FXjTxe5qvMT3YHyGUIUqU22HsTRDnV4ygCr_j4f289pAzq1w0cGiw.jpg"
    ],
    "date": "2026-11-19T08:17:17+00:00",
    "url": "https://t.me/superznygky/5606",
@@ -18779,7 +18849,7 @@
    "text": "ID102397\nЦіна 6999 грн\n🔥Нова ціна 5999 грн🔥\n💫 ЗНИЖКА 14%💫\nBosch HES6821/01\nСклокераміка\nГриль є \nКонвекція є \nВисота 86 см \nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 5999,
    "images": [
-    "https://cdn4.telesco.pe/file/dnDMzCqJZYjE0a5H3P1z7jtAjlHD_UlNYIFtxDVJtwB5CyGBHVsiHjya4tEJbpzm0nwyqVuEprE_DUxptxNy7zgZrVnvRQRwG9AfmMuDDtMyKnmH1yYkdAlXKFXsSngCsgsrAAtZQvKq6jlLObIrbnz6ZjrfPvahg0706XUGM6I0vLFstpc9TbFgCxTuu3V4FbcVQ1ufcCS9sXnaHs10vTVPiUSWheG63L70KmLELxCatE5epLFYGHyEQtaHLbw-Q03JcWjJ3qgj7LXjlI-9BblQrPNgmsfo-Xju5Tlg_OT4YS6bRSinc6WZa8Fa4FCV9k6P1gcgDycasEWupKMVUw.jpg",
+    "https://cdn4.telesco.pe/file/rARenNpA8Ebx0u1NsfjCodN31UTZcC-gq1_Ek3OmOENb8CXn-VakZ9qZe231RwjBi01b3SU9qx6czqZKJhqm1vw4inVSObjaQakq_2ym6Di4QOhZo8dBDdxyGhICd0UR3Av9F0rfXsLcUR0TEDI84xLb5sRWMYNmpiYFMs-Vc3BMPQKbTN9Gm1ffszqo1NMoP5u_X2R-TYJXWrOv-KmfzNTmPMMVMLdYlwqj5K6_tBsye5kLBs60L5i3ynpGT_JiBi5utTGQV2WJ2zfVPdSL9y8CnnV1JTUAY3nAHnQrrx0MqY21AB5dVIXsoLdjfUbdU4kSpNgFt3NqP99bLLYKfA.jpg",
     "https://cdn4.telesco.pe/file/a_Ey8MG1bRtfoiCzoCsRrC5DCla8hFNVLMcd1W4Rs98j2Pr7Bnf_B-8bst-X_q81LLTL16L7mkPUg31WMHSjTruML2x6L-oYaVNgncsTzhWVy89CsAx3JhQ4nu3SjbAG5ywhM4JwBOvs6_05HX7uDtsy8pp-qmESw1wMBhI7Wm0o369VMCXomX6BCVHHsFOQ8soI0QZKsyySztahJ-XPfhc_mQ_Nt4p5d874iCcArsZRaiim9PfOMyowVTQ9Ck04ljeKRuelVx8aUHzA-B0C1UpE-pkdHGkO0QNLGH1DqTK4ONJhMb-Y2YurUim9QkeMr8J7XwhjV2Xv_4Mh_NYAWw.jpg"
    ],
    "date": "2026-11-19T08:13:51+00:00",
@@ -18807,8 +18877,8 @@
    "text": "ID104996\nЦіна 9999 грн \n🔥Нова ціна 7999 грн🔥\n💫 ЗНИЖКА 20%💫\nGorenje \nГриль є\nКонвекція немає \nВисота 85 см \nШирина 60 см \nГлибина 60 см \n3 місяці гарантія \nВулиця Вадима Гетьмана 1",
    "price": 7999,
    "images": [
-    "https://cdn4.telesco.pe/file/rnR8jN9--SQcpA0NKWQrnwrYlER9Ih-nKD10gQ40sR9z46yC63Knl0lyn5QwXdPo_hzdt9N-iTCCNZspTGU28iW9kd8PcGNgcsOq39QSWwz8aX0fjI9w_G7q5NPSTRoTYzf9wFzZmjecf3HfLes0w8-vmMuX3mI_XpKjOaE4uaC0hzWDkgLvr9tLkPlZTpPsapvxPnJ9aVgGbuGOqCAaca0GgAxvvkVI4b0wZ_61G0yRl1lKrwRH1w6BSgVUZLNajYhUF1xVDtmT1ZQ4M2rbkelowYrK807S26ru8BSid5IjR0lMGhYqbc6d1Qx33ByUlwSLLHO4W85VEHJWo1we5w.jpg",
-    "https://cdn4.telesco.pe/file/WeHJnjucOpnXC6iBLWrqLTMmvxG-E0jYljJQk8bJI95hd2c6FeffdufE--4mgj5dzkqKqgcVQ0Wuw3uX5GnVKI6BJhnp4bKvr4dirubmw3mRFH9OtbeG50Jwd_jFWmhgmMIvzPnBo5Ldp-tseCi7Z0YKmjBJywWP874guskQU0tiOTSmZ9Y1QcXUZ8nx2TMi-iFQhmjzlrX8NT5VCAQ3bfpAOPW3twPsydBOWoMgSmXS5M1b318BA8j9b4xIp_yHVscxsHEEQRSCYiQ1-_xWd_KNQs-YX8c69Hb1Xd9iO11jG1pxZfEHj2mHRQ3qMZq8pxIagU2xmk1KEYZp32ab8g.jpg"
+    "https://cdn4.telesco.pe/file/COwqE5pU9Z7D6a-37gjCW-U180cLCsqYrrAxjdnbTchHm9Fc-2L_Kd5datc3TccCstv2L5d-eK2cGzcGzcqChP0L-WFFX27MLVVoUb1k0H5bTYdXYhXGRmiWbamdtBpn73n8gGvvwFjNX1JVVthvW5JJvYkEwNgOW8LsMZQ-3Khf87hpga0LxHPL863YdhkHuPly5DSv3jFvGT5h0_73Y64i1_MCHgJnloT-JLhK6YHaDM6McSIuvGbgW6SOokrQZEQBV9dhHoSLbwtGw1B1d1ioOsrrQQmOBL30dBgBsp60C88fYy-dD_-xbjmvUZPmAo0vjD7zzDKai5l-9yWYcA.jpg",
+    "https://cdn4.telesco.pe/file/aSqHZxlf6pSHYtN1YLn9u9pBbtov5_Ul77J7djozM3-C3qvKZ3arM_rhkUMqgPW-UCQ1FP3ZZ2W2_faFJ50pq174DZjUaS9Dqg9ollijx9K7HOXVO4bQp6C6sRgkiR2YbJAI9asW703YmouyOsKoPromroWC_wSH16YhSybQSBTQkQ2Q8KsrXpcVqi1ly1FSGmPxuHz5Tqtz-fDyVFVXZp-KLah5muhP4FKv21IEz-6n1cl13JfC41OjXMaKcuZKRNC3S2K1NEwzb7cGrJzPCfsdCnlV8lJqa0JX24RyomjuWGQFkwmX3sXUqWdQFl3xf8ryaJyinA3SWoRS0SSoCQ.jpg"
    ],
    "date": "2026-11-19T08:12:13+00:00",
    "url": "https://t.me/superznygky/5602",
@@ -19017,8 +19087,8 @@
    "text": "ID110334\nЦіна 5499 грн\nNord \nКапельна система охолодження \nВисота 88 см\nШирина 58 см\nГлибина 60 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 5499,
    "images": [
-    "https://cdn4.telesco.pe/file/idx-9j1ZC478bLv_F9U463FB5RQEDKbyVRYwz4Rz89QAl5ZFv0lcGuChzli3qhtfqT3RV8NSYCUHzuSdQ4K4ndBNazb3AXxnjjwwiwXbiYWC9FS4YQ_ufGrJfVr6a5y0gNhOCQ8TMm3nJBv4KYXf0dKnmHWA8nBmH0-RqMttOjLnvPQ6wvpAwHtg-C2NXC7eB_fsbUfeCIO0pzjStuhf6MgqGDVn1splYVAlWUCDfjUJqAlAOeYDwgePN71YqM4k6cI_fGNVa8q8e-9WcVEaC1qwkwRIGsYGcgvAGH-J2A8Q6Nm0sbdkax6i7n-8_VdMiN2q2JQEe0SXaad1m_3OgQ.jpg",
-    "https://cdn4.telesco.pe/file/bDuWPafltbt_7XKwmG6Iy1VwWJjDL8WUKgQ6BwwoA1cwpLcPykrzWbbuzivQ8Mxd39E4ihVJrA6TF_2apGnFT7s2EoK3servkwPbAngqZI35Rw_eH5F_JI4V_vMJcOsyUohE60DxduJRy9sWWY-nWTDNq1Ps6qQxBRZ4gZ4hZMoQVVODzaLPzFzOsddawNaXW69FzHwjKk7M7ZV-yQtKdqc1qfbXTx1KWLIG3fS5U7eiU1xIRnmNe4fkxEHhfaoj_ADWsSGH6ZFrc-6UYn9ukrmdshnS7ikjWazZITePIlOApuOMXAZdALuFS3j9rTJxK_NopnZIcb9GLBjSK4V7rA.jpg"
+    "https://cdn4.telesco.pe/file/Hf8Xrvj23Lunqp_CO_dsoxAUvZAE6gRBbvz5VVr184a94lgwKcJK6Gcbxs3k7omqHcdvBW9FC9SqL2jZejVz09rcIYSP35KUVYt85ieeSAcDpzP83PmIJlQ6X3pPHycSjpUbmgVlgxJCQ9k-P-2qN3kJHUQayi7tUq7QXD9GhvTRgWgJFoG-U8F5kllUwRAZYxg6Ypz10e4hXWEAZ2HIhqYcVjoYBW2zpB6AwtS-6y2GdUXug7qzThIFDgtwIXNckXXe1IKyFseJEvWp81TdvlJB9U8yb-TFVRTwhbslb2z_LWZ7k8HgK4jSCD8-RqhTjT1L-0tFOQ6KWQmFTlCUxg.jpg",
+    "https://cdn4.telesco.pe/file/Apgk5-8xWZwT8zZkRGhOgRkQbY-eqQZa6X4ShLd7C48lR_hsWCLfmVMBoyXhaa6EqKBbQ80gDj9A6Q5djN78XoxtDmIHeg_Kgox2Cx3c0ZaBCaE7_6fM6_WWfwSvFG8iUSLqyzwJ3_NTmncMpbor2w4_tlZ-4ecrNAMP2HhG7FKTQvqU4P-xdvgDNiFvOUaoKyfLr-LLLDJeT9bbbSg5qtqheoRgqWtwBU1No7jXcp3TEzVwPWj69WawkVneNe2JpmFrVrqLnd5_HF19jCKBiMbECsPEnFoZGppsqgG06WkNUw1uKGHpzcEjzAK1840tn-W1GjKYPY59TdBWywVvsg.jpg"
    ],
    "date": "2026-11-18T14:48:52+00:00",
    "url": "https://t.me/morozylni_kamery/6600",
@@ -19349,9 +19419,9 @@
    "text": "ID107184\nЦіна 15999 грн\n🔥Нова ціна 12499 грн🔥\n❗️❗️ЗНИЖКА 22%❗❗\nGorenje \nГриль є\nКонвекція є\nВисота 85 см \nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 12499,
    "images": [
-    "https://cdn4.telesco.pe/file/A6n-bttkbkLPWF3OEJ4z1MCQD24t5RGkOWojpHLQ9wnR2ZNpXaZS5uWhdQjECS4xLP5bxBItnxKquI8Exs4SIuFKf8kPFmCTEVEpoeAKao8O3dswdjaa7jPmlwGi_42-Jzlsj5rtIL78Cla1STHAB2XlRTdTGIgtJWnXQi6HJMCCBkkiILdX0S5FqqRb_9SrkoVe9IOUznspKiHFHVZcLdsHMTn4PGR-Usrx1AaqVBSgIf_rFHG95cQe3V8JXtF29XlpAOlrzFbk2tpZJ6q3dPkdZ_TErtcZAQE77H9WAN-tU7wXFzVLIqhM6zthp-tnoebLMQ2y9EJHO1CReh9dAQ.jpg",
+    "https://cdn4.telesco.pe/file/kWHNIqZP9RnL04EMR6iNtNax41NhpC0IOUSYcZuWXu2KiplsDzvZi3NJAtNnu0gRu0_WdCesTZAcyECWcbJ1cBaO2TfGOmXkVa40Tvb68-jXc80jZJbTAnGc3JgMaatg_O6L3I794SH4MH9Mrfx5xUiUgEqh7D8gKaQwa1SiJ-1A5vxUDL5J5Z9YAPz_6oIvfQXrIgmDdvCRBZVh_EEXmTeo5cPJYYW11_7ojsQBxM7s3pOBOfFv8pobWlzp2Q-HxE6MwjHFUIfzLHuJC0inlJLpsm5y5gpqjL6qcI1dSJuVZJly49NsI8j8twFumSSE0qNe4RWYJfbooiNqN52gQA.jpg",
     "https://cdn4.telesco.pe/file/j9GfcqwUMeTBLHnXsJtuj2F63KYmjY9VyNGqNAcMeS4skWxmr1yqAknHuK6x55j4zrdnNJHOLVXlkfG90flh4vzUOfklOoVzcLdV_w7v3Sz8J3Qo2nkO_GvSR59RzxWNCn_x-tcjWsR4Yb9S_dJi6AKmrSJmLr4OmcoQwKWOMZJivTSfLH7KaVfV-FkxCZn-LO_P4qWxjSpOBDQ1qRQuXUzztgY7mtZjuxel7x6LtHwv9oocXgunlZRCY7ouMo4aSP4Rn0KslM9wwm4r-xvAcZRn9zjvg7a68YObfq7cD_wfj5rL79OKRqoyWuQDAbDgCIbp2Chp4tRFFUliPkUOwQ.jpg",
-    "https://cdn4.telesco.pe/file/TjD-2i6InIJ0CvFwXP0cGrfHiOvGfoGpo7_acS5cE0ho2pArThjUJ5PLFbt5Eg75AItMq-mDcoC16IlYwKsaS6KK1oZocmQs9I7Nyc9PKHyqbSPUoDPRqJZpZAl3l2ODRR32owO6zL80abMy9-wxNEmEqsK0CFVeMGbgZ9hUioGoB7Df5eSlZx3noGF3Zyfd3xe76kmSLje0GYbwE1b0BYD-QRJwYi9yaDmMq7I9aDMO0VThd8IEnsGO6D9_El9s4ls5msY8Uvm5Syw5Uz6J34-MyryJ9zmFSRvajo6ANI23EekgujqRKvwbvhHReXxxRn0VuuDgptH0ttiZlUTPoQ.jpg"
+    "https://cdn4.telesco.pe/file/R7Yza72HxbONaeShypkzproo87k981tBMTL1gPy_m9SRW8AQWHyw5Zy8dKtDcE3gSUFhetHWJNLMGdATc7Lsxdp16TIP_J3piStAavgsX_kMtfxmNTZi1I84v8IiGFPf1Si9p7eXRarNbzrXMAk5ZwO1eJ71_AJtqc9J3ZIZEEBNb--m5gH88mL5v7a_y8M56deL0zCcSDidr5OHTOfqf6sSnJ0UELeb-nt4MMOLBC5bEtMx34_A_RdsO2ZCXADeVvD8M11nq3qp0iJcH6fy38-xW4b7IucYF3SB8oF-nE5zk9QGyT9RkjrO3HmWJO_SFLWL8plqFAfWUcv7_1HP5w.jpg"
    ],
    "date": "2026-11-18T09:36:25+00:00",
    "url": "https://t.me/superznygky/5592",
@@ -19458,7 +19528,7 @@
    "text": "ID108015\nЦіна 9999 грн \n🔥 Нова ціна 8800 грн 🔥\n❗️❗️ЗНИЖКА 12%❗❗\nAmica 58GE3.43EHZpTaDNAQ(Xx)\nАвтопідпал є \nГаз-контроль є\nКонвенція є\nГриль є\nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці \nВул.Вадима Гетьмана 1",
    "price": 8800,
    "images": [
-    "https://cdn4.telesco.pe/file/kKiUanOGfhDuvrUQg9d-Z-3Gs6OL_YarNxO30Q0GhvE6WjFM53Y79ETuJxNXIb8HNFFCLJ6vSJDL_FyB6CvZpHBaIBM9o5KqBEBxgLgDtkiO9gmvz5Rx94ZFGjn-cyw3qrNIlIMOX-izFfo9qxoIUjvt-L7lbBQenz88oursajnDx0MdPi5vlvVDk1ZeTK7wPVQwnkt92vT_N7G_KAAJZwAqLlYmv4lG-Epv9Kyvwln3Vh3EfKbtoklEIx8i8lFh7sd8Qa14FXqN5uawHvBPM2nnBPxQUBNi04Rw-F38G6cIyCNsm76v6LIag4dSf4W7KjfalZTKgvHlHeutF7Clmg.jpg",
+    "https://cdn4.telesco.pe/file/Dj6WNhCwa3I9_Gx96a8lTwboBniq-5X5pnU89O26VMzPJJA8fxW802sEj9gOWUespy5v8Xm1ViPSPWqAzi2JBVma3xBOZBBpQLW_zgjPXd5diPVKI8MoMdTzWwEZsDPYqglHMwRCuAKeF9WKTWT1oXgbqZuNhMZSoO3Ii_YFHPMSYlTg3RPjD6h12zLSwPqCnJLQ8bitDnP3GI7Oy4F_UT9OZTqO4XxqU7YxC4FDv3asxghBmzRp0PRe7HIhnmoIpc7QXVFS_AqRDbj7A_PudMCnrJ5QI-gM1GXbVcQW631htN-og4lTzb2M67gEJnJ4az3j-yOqJsEVWD88M3y1sw.jpg",
     "https://cdn4.telesco.pe/file/B-5aUH9o5ntG7kkKUJFQ4RyR53YW5Hnz0lCWbPQk1EU371nEVUY9QfzMQH2Wg3PnWU7ur1lmOUAfXVtUFC_XrXs6McT1My2qMfyLu8HzFM0qOvot3NAi8KLP4aURxiYN4qgx7uVscu_r7kzFW5NMUyGeBAdJAX5LyqEvUE-3XXpy7X8B7GjgpwRHo5iMoCLlp5DL5_Nhn3debq-OHQmyK2LY6TNc2Ii7xJGougmBpUHWf22otmyjwPWZcXTtAEwXBCl8b6d-Eyqp49vjf2RGA-k3ikirWQCAayBiZjkcLEuzhuC1LjP-duhdeRgzrzCEjBSKX8If8q3pgXuMZH6JEQ.jpg"
    ],
    "date": "2026-11-18T09:09:43+00:00",
@@ -19539,8 +19609,8 @@
    "text": "ID107898\nЦіна 13 999 грн\n🔥Нова ціна 9999 грн🔥\n❗️ЗНИЖКА 28%❗️\nElectrolux \nEKC96450AX\nСклокераміка\nГриль є \nКонвекція є \nВисота 85 см \nШирина 60 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 9999,
    "images": [
-    "https://cdn4.telesco.pe/file/uDy97RaeUgLEL-5-824gFNdeZoZDkmBDLKUaZ3qSs94EgfDmzE3Mv4nL3Med1xSiR7JbRYk6GPcU5sKuGqwj1jjFcS21TeBqqHWl1HocJe1fnEsbVF2wPQeLwHa2b9ORPPyKi86rP2GXMNhvivSHD8OmtEM2bPzq3RCLlic8-OsL2NwKikefs8WRdXpAww5VoUNinixpXAeyqvzVVQ8wVd0oeLPPbdd2G4S7kRkov7JNPvb5d_nAOegt7WTt5SROOMRLi52lHcCAEoGn2bDbf2ZiLBttt-rU9pUzi5JwNl03pigYP2FLrpDAjOQefhNGgNGKKrLLfw809yARHiCTxQ.jpg",
-    "https://cdn4.telesco.pe/file/NeIYq51qODRhJp4zonJP8ldqEg8a85I_L_bfjGnDM_KYq8M1GSUY9E2geAz3YVP1RpvgjESfvVpsb09Dt2GeqaOshqhjWWzas7K4DaQeDbzEK1BxVcPO2b_o-suyp2KibjexTPMe7wtPr9l49PoMWdDWtzFPQiffW9faRjAzSEiuXMiSAj9t-CkFBBvG49Ghr8wcGarSKGhGrnrFLJPHW8xNFRZ9hwXaUXZ_5v9jDXAABYZNY3m8KRlOvwQ8NqX1Xz4qo6_gXL0biIQCK3bDss2wl32PUTY_mlcEiWA_F2SzUhQ0yqa1yFikuTP22Xx0jyrP1SnZXikrafu6Puhzyw.jpg"
+    "https://cdn4.telesco.pe/file/gz6neQ08A-99dC0zMyc50QHeU73G9IrJRlg6GFhA0stSG3X2vDY6brxbkGK1H-HcqmCSVZdwmIS7gW1nIGN43HWtKcikyXO5UFfDiDiWoYY9YOVyEfbD68DJazBG8W3xyfZFZmzOSTwRB7g9_0ilGlX27SO7eqO7nSAwytT4lBybN5qjNlyQbeIigCMNWMghoQ-W2yxg9bgYYbXvuljBXAn9VNTVMqmLrFXm_UgzhunHy9LoOzFFbUeO03GpVyPa7Omt54NmNOICSgPuYlgczF1cyYlLNvi8QXy6ywnP2_HldnHslUbdQUGwSA301ioqTqR2blneoa7iP5EwjJv4AA.jpg",
+    "https://cdn4.telesco.pe/file/PbzPaHxclg1r2LFq2am8QP5M4zdBELbhhAbHtlY2Ga_V5RCTkZbAL3do01fwW9L9vydW--lGvG-szjC8tP2paX2sGeMqbERWfY4gptcfHRLpZ_rKgJuQp-oMxn-YaZ789fUOcQcl0i1Ld9eu0Her5tHcwgj7peYaC2MzoSfPWKgoaiDpoQcn0KEGpP6lrZ1qc6i1AJ5crUGkatNS9g3ysj5-MXDlMjn0CdxyQuxfzV9Bbdl8VvR1IRptZcb2Ek7IemZp_YNmao07Yce_cnw9c0GqA--5gg-vbG-jMJmY1ZT0n3y3phSIP8OyDYLZ4D5e97YgTxJAvdYGYgAZMN5yBw.jpg"
    ],
    "date": "2026-11-18T08:11:55+00:00",
    "url": "https://t.me/superznygky/5576",
@@ -19567,8 +19637,8 @@
    "text": "ID70669\nЦіна 8700 грн\n🔥Нова ціна 6499 грн🔥\n❗️❗️ЗНИЖКА 25%❗️❗️\nАmica\nCPL5642Di new\nІнфрачервоне нагрівання \nКонвекція є\nГриль є \nВисота 85 см \nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nПр-т Берестейський, 47",
    "price": 6499,
    "images": [
-    "https://cdn4.telesco.pe/file/Coalph7E8DsSHXz9BM--SnIv4jqD6qO51TzNeZ4_2N-dVvsQuhghdzs4XWOPjzSWitgmEMcTBK9FYVn9VdO63Q8KgVU1pGusKbbTDWvycNaos-KBAYtd8vSw_E08e3l9Pvljqk47zJwg0Jtc544_HUR1Uczz3MVBIJrhaW2nO65pQ2c637TSjKQNkP1hnDrJ6mg1bbVrMxn0Ep7n7sGlVoLHGP8dT7dK92wlEjAIxbkn4unlwRRNqrJ6mKmpcefcjDmVtPBW4ZUjwM925uuslTUV2cSw4R35FdzBz5O94OKP3KjU7zvJWhfzf6Sj7e0_8cG8f8_5Rbkk4FhNd5m87A.jpg",
-    "https://cdn4.telesco.pe/file/c173IfaB4zunT2gk_4zHX_JcQWp4TOw8MYPTlczMGBGN33uhZ8Cl9qo78rBRgETMH-UfFMjUCH2T0J7RT7aK5xQRMx53xBmDnJYnQ69G_7dH9qk46Y0BBUU3abSxmv98WpWzikMXW4pgwLpTjYyfWsVn7CkmU2p0GTHXHqaD-HKWz0JHLHy-ink2ZT8fBX3pY6wJ0XeaE2eDssirPNYKg1OscdJ5G8xLRwnnBet90S5pGS6Ci_HdgkJm7NePhl9NpiIwHtyJw0pc5YHlf9Nnihjn19WaQ0hR1AY82RvP0PMuw6Qq6K8S9U3vkVfxkHGpEeTyNW7mkPnYMEZpdytmhg.jpg"
+    "https://cdn4.telesco.pe/file/qBFfM694jAw19Ytt19qGfelmqtBI_zq8wT7RI5TmLxdWavEPwxgmBe9c4OCXckrpRqxIXq7CDYdmdldAi0U8AC994DM74FAPkpaMvfHk_V5HL-bAyIoqtku8Fsj-KLRTUJLk9mXS7OXQ0VvgcKRZ1ZxCKMUH_vRHLljVvUyz1XNOFDJGhB5IhuPcJhGxGR7fjO1h3IJyHhPBBSBTrr-omWiYn4iwWWrb4w-VW3b78N6kkkki7iFCxQ6EvqKi2R0k-JWxMB0oVI8gYiVtm4EcEL6viQ2GGayNu0bvF_12old5A2atdZyYd8q2-hJhuQRv1nKxMvRd7u4tqRG3xXMDpg.jpg",
+    "https://cdn4.telesco.pe/file/OtqHwvZRufT_XAgMOGM2Vz1ywhS_5UObGLEPazLjSdE5KKKBa2YJYnQp8Vl3xUEChnF2aWQ8DtVjqgZZxMPLU5aKxUp9QjGwPBkwkPRuzGVrOspRN_Yy4X7qKhx5Bfz_PW2CW2xePvakdHtFAs_I3RlsrqkrqKtLCkEniooCl4fTicQjkVZLVrs55XEJHzd-KfLZs5f0REak6CWprN1yMoifc3CQyImFTEKHAkXrxpmwHdWqterIjtCPBM0B_CZf7ymBgzbLWu0J2Z5mENejkr2yc361q2xTi_s6E6RQ6UXAdRz1M6sGwCnqQHYS5cla2ygzl3PXUDvedszG1FTgSQ.jpg"
    ],
    "date": "2026-11-18T07:58:47+00:00",
    "url": "https://t.me/superznygky/5574",
@@ -19648,8 +19718,8 @@
    "text": "ID100424\nЦіна 11999 грн\n❗️Нова ціна 7850 грн❗️\n💫💫ЗНИЖКА 35%💫💫\nGorenje EC2770Е\nГриль є\nКонвекція нема\nВисота 88 см \nШирина 59 см \nГлибина 60 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 7850,
    "images": [
-    "https://cdn4.telesco.pe/file/LqY-nq5y43R0TyXU1smkox1KGS2SRGOET0nJZS4wOb25i_5ZYjrA7Yh2fjEv0_FN9Mln4ODI625ngCOszb7-KPMQmcZ4tWYAaymlvNoKKaxb40uZTimf4WZ53WXipwksO6qbYuYFBU4yELhRCQ_lER-wT65YQDhBuOT1X3qcscS7Eh41KtboXrtfFqRL-3cVA9G5L_H5_cXvSWS6IlQYJFSmjaEVR1LySv3qm3E6vCfvnmkhC2VtTuMI1hXJrrUF8MAEM6lkLouSWbEfjlIC5NqvglDsYKWJOsFcHTNYeVKr4hRbVrriaw8YdAHXQo1jrZ3cVzkmGFIFVWt8RgMAWQ.jpg",
-    "https://cdn4.telesco.pe/file/IJHJopzlAOD15DRCdfPjELk_iSPcg6ylJrfuNLYuZPp1dckCFSzN6R4lr4oaOMP7ZuxXsrskPD-Uy51DAtmdWSGjV_dRrM7s8p_g7eHj0Hkx2zjMsg6nQnYcH1u7KMUdhADlbgRR-_dcRIHrbf6AjORIV6daMozuAcT5__AfwLV3MUx-Yepg8VnmPJGybzT7H6Cg7_o650SVnLhl7H2IuK-vEQldjwUfemXBQDk3CkDQKftTEikHpI4zZx9tHOu8eb2b2OI2JVniz289W_avpzpcnWhwhtbj7AxvUICPANoUZnIcyJQn-1GIROc8-tFTGx8NBehwRhEjPkzbHLnABQ.jpg"
+    "https://cdn4.telesco.pe/file/up6G6anY2qBnK2eCv7PXgmKrTzVV74Sy36fsiwTeBTeXVm__lzpgaIpH_SjHHguv60GCDqlvKKH55y7kqxCq44FhFozc6DMHXuCK-tpl96Fdpeh6xJvvnkhQu1yrLoRp-Fp99Q9zSoSrEyEmCYtJ-01vdEdxVe-cC-zfN9uB8uyC-m0mRdok4jK5lJp7vxyIW41ASUgPKTUbcsFPjKm_z3eMYgdRKIoxZai0OJkJvCkhNHmDuotPs4Wl29Im2BUkq_BuPmcIu9XdcgjEJWObZcCMFGbuXLioOyhZUJxI6EdcNzDw3iCZG69znxR6H1GWjgmQvJcoqudmrLw3B7H53A.jpg",
+    "https://cdn4.telesco.pe/file/q-Nq6sp5UMIUhim6mtiHE5ejuuNNvi1oVN2YViuo1UdbZffsovseYCs5jnrRICQu5SklHZaoc1SsTVJXA-LabEos36va8Ic3mq2r-46DLxCKk9oFv-bgJbxo_WLJFyq7TSC0TebkbbUrRqJwt93PxjdmZgijBy5_Pamf8XPqY4fjDvxRSc8ff_ywksLHrYL5gEqdkv3Yz1mr2AQvMpEqrO4paocFt0ugcvwNC3n7txqtaCnxPanDHz9BjGR2tXPqNrNhscUvD40CftZRAy8itNL24uSs8LKMpFNBIZkipvTB9BTtmg5eMQbtunb2XPjQbYgrh_xAh9I70TlGRt5EGA.jpg"
    ],
    "date": "2026-11-18T07:53:49+00:00",
    "url": "https://t.me/superznygky/5572",
@@ -19691,7 +19761,7 @@
    "price": 8900,
    "images": [
     "https://cdn4.telesco.pe/file/cPXvIpaTS0_JVuIpGgzwpxyaW7znMRAoITcQbclvBNRBEZzzu50qzFYc3PFpKQN9NYDHzl0uS1OxjBPzFCQKNKsKaKuSqJhXUtgT3tmACMHtKBJzIK8VJpZiTbq1zfiKa2t-JdxUnwLDFh-BpDAcIQnORUtcV5bd0NzYZvVJ3tpB-gY0I6SpzkbnUqdZrHfqrIWjB14zp6c5HmHINLwTMJm2Z2PnHPPkVNi3Ie1CQ9CRKYMvqNLyucpkaitRFyXMAVJDiqELJ85qleEcbA6yVk9fybw8SnTUZmGJvJ9hrmaVNQOgVlVY-1Aeeo5ZvPYZVfg3Fqzpv0CAiZcvGHFBxA.jpg",
-    "https://cdn4.telesco.pe/file/YqgrI9JH4jfI_Wd4I62C_DMlGbBSWXhqqXU6cA-u2niK7U_OAoKcrmtTyTC0C3Qg1GIf8IS-x57DRwQZ9926VElkURDfFKLxZQyXmtCNLR0vDjLgJNHaKJT8iNxleeA8xx1I3DLe-oUty7q7LjRzzTOa1rJ0PWkqTMJvf8ueb1rIWHGlVxoekNxcz_b_VUH7XtWLB64de9c0kZ8tq8abGW0j2Z-qlQ1xQgaO6Oy7ZTyPphH0fP_ggXm1jwoQgQ6EyYTo37r35F527KMo7OGo5lUuzaWJH5PgPcOerw83BAn1ccpR_2xNjzifCmWzCWovnq1btCf1jkSR5yai9Wgbjg.jpg"
+    "https://cdn4.telesco.pe/file/OC4q9q017ZUct5nNOXOcMrVq_7MSGyNKffFqDBbSpqETjhGjwb1r2w7HjfaVYsNsdCacPWs01wDg6NORE0wP6ppIfFcXWofFMUrslBbskGhF4UxLjvEfU_VdQZKRsfpVozuG3B0UGhJpSbRhoeAtwH7eRXiXf-icc1QwlxoK58L-rvlUjkY2AlhbjC_vOaB_ytabe7eQ8zaZN_hyf8OqeNNeR3r1xiOQPs92-nVh9u3ouxVP3zx31x34Sgz4p0Ka3QeNPs_ux6MOSFOhXCNXN6kM0UNtGiDodv9bSW6FQdaih6XU99QfGpBdK5_Su4iknuy6n0WPqlU6ZJPXuOWBvg.jpg"
    ],
    "date": "2026-11-18T07:50:45+00:00",
    "url": "https://t.me/superznygky/5570",
@@ -19750,7 +19820,7 @@
    "images": [
     "https://cdn4.telesco.pe/file/lvUeNcSRA_eM-7Y-rXzjFtsxdteVxasPM0TA3zBLcdqHcsTPXh1Zkb0rvPGHmEfLIiJw08AZ9LOW3pdyluwTO7O10JGBSTOK7fYAp5HKE2APaNKkuffI9Vgerh5-EPpt3D_dnAijhpQ7JHLehTcRfebUu__nbpmGEVi8tQbNxlCSmVl_MxknVKKyRLNtRnMBzyx8IQFS5hjz5ZQnASGplp0vitdhUqSqrNE3myfPbvxkjjadupijiF9y3smoyy5Rs0jf_BBdbsPt_D4KJdkUHcsazPRUNtBQ14bmUMZYQMaLlzQw8KAcku3qrROXTVTEvLEtJJnFf2bi_Qy0d0iCBw.jpg",
     "https://cdn4.telesco.pe/file/VoH77enqsOvLctRo368tFMkWqdA_V0DY4xXU_1yR-RfENZVPJiyj-Kblf_2kUhCZJ8LujpLSKPkv7e-1tVx7JkhUo1k_Ppe7eKydCwdQF8Cch5MsoViPCcdbD1WU1Zk0IlM9MxEXcC9GZdRfI_VKE2qeLLdgiR_5hEuX_1tE2i-rNi3ZQMWwMTMU2Lmi2YcTMv4Maf7uT8Sq2ZPD0DtohPrlcN5pVDGql9v4Zan6o6AQOFqHks_Y1UvKOxSby6-gae2dIQMGJIZDDO57jDAAXan0raxPlkq79Qy5dPhT0y1OwPF84lkNqyXw60c1oiC9IKVmTg4S7wSebJ0JkeqmHg.jpg",
-    "https://cdn4.telesco.pe/file/NzNzteXalE5qLX_639Gojxk-VD1B5kHATBRpGYVI3AOx9cZ2aVYAzYiN3u_OejoKhzcJoWiTuCAu6IjdTI_jWd7e9RHFEGJjiuslW7CJRfpFW0y56kSzcUJSIoTd1ELUyP2BnXqFW2-03JrK1-AoEo9P0LdS4G74Mtb9_cAD6A2SijvAY-DMcPLoXtxHpzBf7Ye1_0GIC_I4EDArpvX_0JJp_7bww-F46Mt9wPWSfRGfy8GpGMY3ToeVv9aMpwAHeUgiGMtpNx-8jW-bUnHQ48Ma_n2qI0PZF2e_zcPMdy91Aud8hrGlnlYVb9z2ziE9MMQDAd1jya4_Fot76FgdhQ.jpg"
+    "https://cdn4.telesco.pe/file/e9PHI9iPOskjg7Uesi4XTIRPXbAB6Uf6qh7A_prHBENyXvhzpHKu0wakvY8w83iHTuhQ68Z_QDHBwO5rlN48-Xx2B56d2S2s44UpatAJ-diqQx6yS4YV5FUvY5HhieVewZqBr9d5ZzKoDlwTyqaSL5Cn-JuXyqJp-t6i2YtGCTuGrj1Hyn40PwCAMPuqpVf8E-X6dSoVpbxtRETd2tiTJCt_tC24jUfSZLoiiUwa4ZvdrP0P7xAguLt_D6XqvXYE7yUivt4SO58twNeldBnkKoq8G7wm-Cdytt1eRUsgo-xAAKKJTJQViJQY2crvGRBcChZEJao-FuVJGz3y_0RaqA.jpg"
    ],
    "date": "2026-11-18T07:39:47+00:00",
    "url": "https://t.me/superznygky/5562",
@@ -19867,7 +19937,7 @@
    "price": 13999,
    "images": [
     "https://cdn4.telesco.pe/file/uBa8Uyc82hKiumS6ZO6eK74SkcVZoTb0T7KX-v9QDFXAXguIbRffgPGUoz_zZVD7obW7J-PLCo2TP-Y15WMh9KLMCE7qLBRf_9gycQ7eHSQvWGEN5_U0PoXrfPDw8rByieo61YQ8gV9Mu34pJRHiLTKo7a4hJiSsCJ6tFApcfoVKbvoHgzWMCxOt7oC7z2nhjE_EfMqvFmyrTZL6ge17KwNOim7bvA5UU8kqrLYxF_PYBdpY4y6OY6DayVuR_mvxuM334m0IV1zvLwdYzrtCAP7jjpYIfwLlfuDsE-Z_QDDg8eQHD5lS1mhqF_yp_lb7F1G9l-xkpvQMr_OnoL9sEg.jpg",
-    "https://cdn4.telesco.pe/file/OABLFd07RFYmUR0E3FpeHlhzohaEdHq1n75ir2ESV_PBX4qMDumrNM7Xcmrz5lP6H95hbXEAWrGRz0XxdQfZCCzhwBXhjn5YCz8cz5-a_kbrqmrd5awl9cgEfuPq5zcHB00SLnPsx6aM07L1U6sE9wZtv5Y5i3k-GTMZiBkKSr_3-_9Ye_ADrUGsMUmA1voel4_Z71xNlmB-y6686XDTC89zY8GYb53OQ6cMvI-JwqwzImL3B73gLAAvAExZORhN5D4HDQei33ldxB4n6v_fZsIYvuCjerfOd0O_toi9kluRcAcFZsghItGfwIldG14p21aGqTS8a1bFbyAUKPPCeQ.jpg"
+    "https://cdn4.telesco.pe/file/jLJYwa4f55XaWxhyKYRaSDSylbSZJhTUbN9Tzgrp8enNTL3c7VJjoJcvMnRWfMHZb3IoO59_H1qKWvHmi-1Lu3nDKpDqCdmnnzSYuB9OzEnv-XLN-8f0A2F7Who6vdFedsuvbKEPtX7UsEr7doHeU0OXKjUKn0s_kRu5NSn7F5nIyAgDE34YdhQ5YlCFLzBsWL3Y0B6lbtjiz_Kyy9XJv53YaxroZ8UJ3RG_Y4eBqlndFcOBzIqzHcGBmxwPXxsHn_eQ_j6i-aCUT9gY5cUeFhYaRR3Lt5DLifGccAyytr9QHqvzHEuq1dYiwz9dL9EjYTh7IShQMbqS46FVVtQr7g.jpg"
    ],
    "date": "2026-11-17T12:06:18+00:00",
    "url": "https://t.me/posudomyini_mashyny/4326",
@@ -19990,7 +20060,7 @@
    "price": 8999,
    "images": [
     "https://cdn4.telesco.pe/file/UuIBLR4F0rsspMfi88sK8EbjgsDu-oGH4ieG97cpYFF69BBoD0_kVEwZz2BKzYw--ketU9iVk6Myih5woE4hocRrIafunKWT4vK4DB8nv0RiQDbv7e4xjWKLYnetAVN5EW-2cxW9P1NpDUIg0i_5YLVYGqMO9Znn9hNBMhBkBsb4q6LEivhKVJe6QxCykShGdaHS4PcS-NQihPDar69mIe2hK8d-POIp6ZZJi8BL-2KFTEY3ln9kF1tgA4CH_vk_AjTo3e9qxqEeh6RTdDy2Uq_LH1U28F2qzzdBfIZA9y6q7pZTH-XTkUTBrxhV7xcpLJrob9DaaM2lzgge-5JKHQ.jpg",
-    "https://cdn4.telesco.pe/file/KGkyTR4GfEt5kR_eDwWFN1IXZRRDAU02yHsNznc-YWbYZFdK4gVp6YjX832Kae6S1x3n6jO1idGl5NGpv-Jxl9Kd4sWVocTpLxdYaezu2cuyGC7F0w3rrZbz9EGFQcNgyAegXhVhGNf_NeLJPE8eB0kpdm8Zv9pyf_onYlA7MlqUM2P2isJufhO-s86a1ZWDbUBvP-ZJeKSwH_LDNyPf8GNBigDhIYSt3ZnHYzoAc8HCky0T5EcsnKU4IRSRU32xBjJB7epZ4qOsAUYeDNP27_GOfmEE9q3sVAGU1lB_0yYVrpj_2Pm_Sa0gxwc6EYlQX0jozvvIoF9LCFUnsC3jDQ.jpg"
+    "https://cdn4.telesco.pe/file/RVj7XOKyPlC0w3MrZsFOeLS8opEBoTsI0lqaIjyPVqaz5FJxwwcO3rYNSzFWOxQ778YvfFKAtW2cDEhIXUXF0H5Z4yb8Ul5BcSz3yxw1q_UaZiQfJabN50lFxdXH0uAveDV9zkxnLjCxqR50J4HbxlzL7knbl2IbiRWwcaeHskgKTJtq3uUPkljXZu5zMdoqn0JAAvgqW-shudaBs1PhVjr5am_9fq4t8vXR-8D3NaaUtklb6W7CMNTViNGVPO-h8nZcMgYz-u9TC2W0tQxEWuCB6FCXhqZgh7xLu6gefhHylQ3d3wMAiDao5cH8e9YtxZ9K7oDu_9B3lvSXGS7IQQ.jpg"
    ],
    "date": "2026-11-16T11:02:20+00:00",
    "url": "https://t.me/posudomyini_mashyny/4320",
@@ -20072,8 +20142,8 @@
    "text": "ID107288\n❗️NEW❗️\nЦіна 19 999 грн\nAriston UH8F1CX1\nNo frost система охолодження \nВисота 186 см\nШирина 60 см\nГлибина 60 см\n3 місяці гарантія \nВул. Вадима Гетьмана 1",
    "price": 19999,
    "images": [
-    "https://cdn4.telesco.pe/file/FnLkZmOA3GjTTAVNMxogCTj2YiGkLdk9KGvmn_7wnWpMqOHkyB-RvL8pWQioTC983lAxp1F0lGB_iyvVrUqUSBAbrH1KHtcsu6MUs6xPFU8VDFuRvog2lKecviF2sfYXPga0T5mIP479iniKO2keuEDKd0rlET98vX62FJtOJFVi6vZa76Y5n0GIF_K81d3ePKKcK0Jzd_QR5NoQOUsWQX0TJLvL-qHTLbHlA4razEv53jI5E3tC_ZcQ3x9byeQjJlsG8cPCXPUL4yYsBDI8c0GgYwAkzU1ZGUMpt_VW2A49S-82ne3XhduQgohR0jZsxk6E6fJRcav3ibRSx8FohQ.jpg",
-    "https://cdn4.telesco.pe/file/IzTUChuaV7Hf8-VGI1NumGBcqAz3155RJK4GSWtbFNkORxHm9sYTtl0sUNdeEb5xVLesUTiLod0DEYzIcsuk4f34nnWcksEHDACSt9Vx1u-fk2gn45XXsRP81S-vK4ZsxAGPtoy_cv9fsLpjJxR3mJfp4Idsl2lRzhZbdXS9TY0EG8ypuLWsRPeKlvQ63-JGC_NfjywVixvDtDYKC8z0OvAxU10Vvz1YMbC-vxs7SpQ6IHGMrsDTtKR3TdEuiT3umwgJZAoX1utx8PTtUrW4fgMSGRqyCxUbJ9CpeE5HnNP43f7XeHWCIlF_hpO4M5HLKnAeVqwJVvfC-rlLQ5Hwxw.jpg"
+    "https://cdn4.telesco.pe/file/luHHAypxMa_1FVma9lwy0-qnPZQqEzUDXAcMy7i02bwnzyqaXOcvZDd3dMiM3PZlJpIsOVtmwMNrQEZYsbzXCmyR5VVIGCoY4D-KxKUsiO2V4nmNu4P0eqEOtqCoRdJ4j92dBPAvPEPGKCRku-TBY3zIO5H0M3KmLeac8DpJcUWm24pb1OrnJEbX0OsNllneJUulgG5XLGD-cbUpiMgW4U1AvRxskdv17bcE27rwv3m3oUYRj4f_ybb5JMqiIwWcGnQ6j6ZHwmiq1aB3orxzrWYxVsK8_g7cTYWIbv-URWtZrKKmKmAFvlZeTddf0u0LGFRNBSyPRdZUuQgbKKGddw.jpg",
+    "https://cdn4.telesco.pe/file/mCM3nmb3j-UHxbr0cXBrxJbqM0zol8f5lpox0samS3DEoSvFbNsCnSfDPTOHUQvV1QpMtdnxA3Hy1g8WvbmJCUMPj6gbl39gmYKX14WINAdiJhdZ989Lz6MkjRGWb43-6zC3q16t_tymdjJ8u7tKoKhUZGg4EIlw9gFLKOyftLgqIIEUnEaq-On3QYzldl3-iDkX6Ih5GD9IsmDvXyJAEtmL7yxkx28Sjwkcf2RVfa-7K4FNzeveJTttdY4ihNJRWNgXQv8YqyC06w5MvtFixJ160uOd1vnoqg-Dad9S1wRFvqmJ14aASyLdMBELq0W1UdHT02mxNXDhUqL1njV5PA.jpg"
    ],
    "date": "2026-11-15T09:05:45+00:00",
    "url": "https://t.me/morozylni_kamery/6591",
@@ -20690,7 +20760,7 @@
    "price": 16999,
    "images": [
     "https://cdn4.telesco.pe/file/PcS_24qUFqoR1MtMXijjXz-g_219rEi83gmcQLX-nobH0RRWm47USosUqZSZPy3zlPiCGfFobTPfSDYaFcISg5mROPcgGtLeCCE61cWDe-srLZ_234Ex3UCTh4GX7Flx0Yhwbr2ex8TkCMunW_5vDNRnoXcA9uRFJM3R_Y8-6Ag8yodgil23S7ue-fUwb6HZubSfatK-28Ya98GiUdbysTec8bHtw6cSriq9lj7bfr__NGSVx2R_tW0Gh47vDXLq3RJRftjCvbK_jIQ-YaKfaoKWuNg0kZipKYT-P-ZrMFYFwCc4OTBTFgbnktMYdTikDW4XdCshnVitSdfAdj82mg.jpg",
-    "https://cdn4.telesco.pe/file/HwCQx2uRk3vpAj4ubnp_UpXONYp2l_Q8Kv5vBJ-5Yn9tCroELncLK2-DJOSLsyEDcIuMfpzxqsfLwZDereu30SUfHtuoN6zLAQtArQLus8v0g9JqaJiL0jgKIrcwrb-wC60tdMwyUMQZ-sfNAFwtDrA3UamdwSZX1MgD9ZQfTjF3_00qzvFlyEFoHZjXPTMX43qOjLwTjfV4sMhKSHBKhFwuWhKr1-OVkQI3keC9bIX9NmeNFr_nB8MEPiJHEX_e2BLmW1fvx6GRxrMmUFdOyX5nXXMl_0rcOHKLri1jS-gN-GqMkv5Dch543xRfLL6H4sEMQ-QoQGgc3Lo0gWvveg.jpg"
+    "https://cdn4.telesco.pe/file/qol0fTI24bp-pFUOqzTKimdnL3X4PYbSqqINvxVWR-oHLCDFsdJXxM8KXf86nuaY6ViXfwq29xh_Qocs4V3KAUvqJVBxUY-mPYbB9VngjY7dJ_Go7XfnsiNbBs_-JUXJgD4ttm6iKBExEwItgIuTHJiqP1kKJx6P3EaTKUaJazdYnXmX2xmwaFK9eFzrF48sNpXhU7fZ_lETAc9CZ6Xz43m3735jkW9Y7nXCtygpS8ye2Dfe7o8pSULJuLCFZ_hOSLSkdjDvJuBnaGIbUSHzSkkhVYePzVF1BuOs_ayTYOat6LA8OHyiVAaCecnv-HJ3carmtSe_I5K33UXvF8pdnA.jpg"
    ],
    "date": "2026-11-01T12:47:24+00:00",
    "url": "https://t.me/posudomyini_mashyny/4308",
@@ -20776,5 +20846,5 @@
    "chips": []
   }
  ],
- "updated": "2026-12-22T08:55:01+00:00"
+ "updated": "2026-12-22T09:46:38+00:00"
 }
