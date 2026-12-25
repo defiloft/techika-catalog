@@ -55,3 +55,6 @@ h2{margin:26px 0 0;font-size:19px}
 .about p{margin:0 0 8px;color:var(--concrete)}
 .about p:last-child{margin-bottom:0}
 .nyrib{margin:0;padding:8px 12px;background:#0d4a2e;color:#fff;font-size:14px;line-height:1.35;text-align:center}.nyrib b{color:#ffd34d}.nyrib .kcode{padding:0 6px;border-radius:6px;background:#ffd34d;color:#1d1d1d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+/* 404.html: назва проданого товару; схожих — 6 на телефоні, 8 на широкому екрані (повні рядки) */
+.lost .was{margin:0 0 6px;font-size:17px;font-weight:600}.alike p{margin:14px 0 0}.lost>p:last-child{margin-top:18px}
+@media(max-width:959px){.alike .grid li:nth-child(n+7){display:none}}

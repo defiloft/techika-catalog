@@ -1,4 +1,5 @@
 // Статичні сторінки для Google: розділи (katalog/<розділ>/), товари (tovar/<ID>.html), sitemap.xml — обома мовами.
+// І 404.html — її GitHub Pages показує на будь-яку неіснуючу адресу, найчастіше на сторінку проданого товару.
 // Збирає Astro (src/pages/[...path].js), розбір дописів — той самий, що й у браузері (core.js).
 // Тексти розділів і словник RU — спільні з живим сайтом: scripts/seo-text.mjs, scripts/ru.mjs.
 import fs from 'node:fs';
@@ -13,6 +14,7 @@ const PREVIEW = import.meta.env.BASE_URL !== '/';
 const ROOT = path.resolve(process.cwd(), '..');
 // Скрипти мови, Google Ads і Telegram беремо з головної сторінки (src/pages/index.astro), щоб правити в одному місці.
 const html = fs.readFileSync(path.join(ROOT, 'astro/src/pages/index.astro'), 'utf8').replaceAll('<script is:inline', '<script');
+const LOSTJS = fs.readFileSync(path.join(ROOT, 'astro/src/client/404.js'), 'utf8').trim();
 
 export function buildPages() {
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8'));
@@ -60,15 +62,22 @@ const UK = {
   catText(c, n, min, brands) {
     const from = min ? `, від ${money(min)} грн` : '', br = brands.length ? `. ${brands.slice(0, 4).join(', ')} та інші` : '';
     if (c.id === 'sale') return {h1: `Уцінена техніка з Європи — розпродаж у Києві`, title: `Уцінена бу техніка з Європи — знижки, Київ${this.ua} | ${this.shop}`,
-      desc: `Уцінка і знижки на вживану побутову техніку з Європи: ${this.goods(n)} зі зниженою ціною${from}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr}${this.orUa}.`,
+      desc: `Уцінка і знижки на вживану побутову техніку з Європи${n ? `: ${this.goods(n)} зі зниженою ціною${from}` : ''}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr}${this.orUa}.`,
       h2: 'Розпродаж вживаної техніки', text: 'Тут уся техніка зі зниженою ціною: пральні машини, холодильники, посудомийки, плити та інше. Знижки оновлюються щодня — що бачите на сторінці, те й в наявності.'};
     const t = this.txt[c.id] || {acc: c.name.toLowerCase(), text: ''};
     return {h1: `${c.name} бу з Європи — Київ${this.ua}`, title: `${c.name} бу з Європи — купити в Києві${this.ua} | ${this.shop}`,
-      desc: `Купити ${t.acc} (бу) з Європи: ${n} в наявності${from}${br}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr} (${this.hint})${this.orUa}.`,
+      desc: `Купити ${t.acc} (бу) з Європи: ${n ? `${n} в наявності${from}${br}` : 'повідомимо, коли з’явиться'}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr} (${this.hint})${this.orUa}.`,
       h2: `Купити ${t.acc} ${this.inKyiv}`, text: t.text};
   },
-  facts: (n, min, brands, addr, hint, hours) => `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
+  facts: (n, min, brands, addr, hint, hours) => `${n ? `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} ` : ''}На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
   lead: (n, addr, hours) => `${UK.goods(n)} в наявності. Уся техніка — з Європи, перевірена перед продажем, з гарантією. Подивитися наживо: ${addr}, щодня ${hours}.`,
+  // Розділ, у якому закінчились товари: сторінка лишається, щоб не втратити місце в Google.
+  none: 'Зараз у цьому розділі немає товарів. Напишіть нам — повідомимо, щойно з’являться.', notify: 'Повідомити, коли з’явиться', others: 'Інші розділи',
+  wish: x => `Добрий день! Шукаю: ${x}. Напишіть, будь ласка, коли з’явиться.`,
+  // 404.html: sold… — сторінка проданого товару, lost… — будь-яка інша неіснуюча адреса.
+  soldH: 'Цей товар уже продано', soldText: 'Подивіться схожі товари або напишіть нам, що шукаєте, — повідомимо, коли з’явиться.',
+  lostH: 'Такої сторінки немає', lostText: 'Можливо, товар уже продано або в адресі помилка. Оберіть розділ або напишіть нам, що шукаєте.',
+  alike: 'Схожі товари в наявності', allIn: 'Усі в розділі', whole: 'Увесь каталог',
   filters: 'Відкрити з фільтрами', fromEU: 'з Європи', forPrice: 'за', warranty: 'гарантія', Warranty: 'Гарантія', look: 'Подивитися',
   // Новорічний код (SHOP.nyCode, варіант «b»): смужка над сторінкою і код у готовому повідомленні.
   nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового року</b> з кодом <span class="kcode">${c}</span> — назвіть його в Telegram, Viber або в магазині`,
@@ -88,15 +97,20 @@ const RUL = {
   catText(c, n, min, brands) {
     const from = min ? `, от ${money(min)} грн` : '', br = brands.length ? `. ${brands.slice(0, 4).join(', ')} и другие` : '';
     if (c.id === 'sale') return {h1: 'Уцененная техника из Европы — распродажа в Киеве', title: `Уцененная бу техника из Европы — скидки, Киев${this.ua} | ${this.shop}`,
-      desc: `Уценка и скидки на бу бытовую технику из Европы: ${this.goods(n)} по сниженной цене${from}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr}${this.orUa}.`,
+      desc: `Уценка и скидки на бу бытовую технику из Европы${n ? `: ${this.goods(n)} по сниженной цене${from}` : ''}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr}${this.orUa}.`,
       h2: 'Распродажа бу техники', text: 'Здесь вся техника со сниженной ценой: стиральные машины, холодильники, посудомойки, плиты и другое. Скидки обновляются ежедневно — что видите на странице, то и в наличии.'};
     const nm = this.catName(c), t = this.txt[c.id] || {acc: nm.toLowerCase(), text: ''};
     return {h1: `${nm} бу из Европы — Киев${this.ua}`, title: `${nm} бу из Европы — купить в Киеве${this.ua} | ${this.shop}`,
-      desc: `Купить ${t.acc} бу из Европы: ${n} в наличии${from}${br}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
+      desc: `Купить ${t.acc} бу из Европы: ${n ? `${n} в наличии${from}${br}` : 'сообщим, когда появится'}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr} (${this.hint})${this.orUa}.`,
       h2: `Купить ${t.acc} ${this.inKyiv}`, text: t.text};
   },
-  facts: (n, min, brands, addr, hint, hours) => `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
+  facts: (n, min, brands, addr, hint, hours) => `${n ? `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} ` : ''}На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
   lead: (n, addr, hours) => `${RUL.goods(n)} в наличии. Вся техника — из Европы, проверена перед продажей, с гарантией. Посмотреть вживую: ${addr}, ежедневно ${hours}.`,
+  none: 'Сейчас в этом разделе нет товаров. Напишите нам — сообщим, как только появятся.', notify: 'Сообщить, когда появится', others: 'Другие разделы',
+  wish: x => `Добрый день! Ищу: ${x}. Напишите, пожалуйста, когда появится.`,
+  soldH: 'Этот товар уже продан', soldText: 'Посмотрите похожие товары или напишите нам, что ищете, — сообщим, когда появится.',
+  lostH: 'Такой страницы нет', lostText: 'Возможно, товар уже продан или в адресе ошибка. Выберите раздел или напишите нам, что ищете.',
+  alike: 'Похожие товары в наличии', allIn: 'Все в разделе', whole: 'Весь каталог',
   filters: 'Открыть с фильтрами', fromEU: 'из Европы', forPrice: 'за', warranty: 'гарантия', Warranty: 'Гарантия', look: 'Посмотреть',
   nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового года</b> с кодом <span class="kcode">${c}</span> — назовите его в Telegram, Viber или в магазине`,
   codeLine: (c, pct) => `\nКод скидки с сайта: ${c} (−${pct}%)`,
@@ -126,27 +140,32 @@ const COUNT = {};
 for (const c of CATS) COUNT[c.id] = ALL.filter(p => inCat(p, c.id)).length;
 const CATLIST = CATS.filter(c => SLUG[c.id] && COUNT[c.id]);
 
-function page(L, {key, title, desc, image, up, body, json}) {
+// Плитки розділів, у яких є товари. data-… — для 404.html: за ними скрипт знаходить розділ і вид проданого товару.
+const tiles = (L, up, skip) => `<ul class="tiles">${CATLIST.filter(c => c.id !== skip).map(c => `<li><a data-cat="${c.id}" data-one="${esc(L.one[c.id])}" href="${up}${rel(L, 'cat:' + c.id)}">${esc(L.catName(c))}</a></li>`).join('')}</ul>`;
+
+// Кнопка «Повідомити, коли з’явиться»: Telegram із готовим текстом про те, що людина шукала.
+const notify = (L, what, attr = '') => `<p class="notify"${attr}><a class="btn tg" href="https://t.me/${SHOP.tg}?text=${encodeURIComponent(L.wish(what))}" target="_blank" rel="noopener" data-track="click-telegram">${L.notify}</a></p>`;
+
+// noaddr — сторінка без своєї адреси (404.html): у Google не потрібна, тож без canonical, перекладів і переходу на іншу мову.
+function page(L, {key, title, desc, image, up, body, json, noaddr, after = ''}) {
   const canon = urlOf(L, key), other = BY[L.switchTo];
-  // Перемикач мови: на українських сторінках — скромне посилання внизу, на російських — ще й «UA» вгорі.
-  const sw = `<a class="lang" href="${up}${rel(other, key)}" hreflang="${other.code}" lang="${other.code}" data-lang="${other.code}">${L.switchLabel}</a>`;
   return `<!doctype html>
 <html lang="${L.code}">
 <head>
 <meta charset="utf-8">
-${PREVIEW ? '<meta name="robots" content="noindex">\n' : ''}<meta name="viewport" content="width=device-width,initial-scale=1">
+${PREVIEW || noaddr ? '<meta name="robots" content="noindex">\n' : ''}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canon}">
+${noaddr ? '' : `<link rel="canonical" href="${canon}">
 ${alternates(key)}
 ${langjs(L.code, up + rel(other, key))}
-<meta property="og:type" content="website">
+`}<meta property="og:type" content="website">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:site_name" content="${esc(L.shop)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${canon}">
-<meta property="og:image" content="${image || SITE + 'img/og.png'}">
+${noaddr ? '' : `<meta property="og:url" content="${canon}">
+`}<meta property="og:image" content="${image || SITE + 'img/og.png'}">
 ${image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${image || SITE + 'img/og.png'}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -168,7 +187,19 @@ ${ADSJS}
 ${TGJS}
 </head>
 <body>
-${SHOP.nyStyle === 'b' ? `<p class="nyrib">${L.nyRib(esc(SHOP.code), SHOP.codePct)}</p>\n` : ''}<div class="page">
+${frame(L, {key, up, body})}${after}
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) try { window.goatcounter?.count?.({path: a.dataset.track, title: document.title, event: true}); } catch {} });</script>
+</body>
+</html>
+`;
+}
+
+// Видима частина сторінки: смужка з кодом, шапка, вміст і підвал.
+function frame(L, {key, up, body}) {
+  const other = BY[L.switchTo];
+  // Перемикач мови: на українських сторінках — скромне посилання внизу, на російських — ще й «UA» вгорі.
+  const sw = `<a class="lang" href="${up}${rel(other, key)}" hreflang="${other.code}" lang="${other.code}" data-lang="${other.code}">${L.switchLabel}</a>`;
+  return `${SHOP.nyStyle === 'b' ? `<p class="nyrib">${L.nyRib(esc(SHOP.code), SHOP.codePct)}</p>\n` : ''}<div class="page">
 <header class="header"><a class="logolink" href="${up}${L.base}" aria-label="${L.toHome}"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="24" height="31" rx="3"/><path d="M4 19h24M8 15.5h5M22 15.5h2"/><circle cx="16" cy="31" r="7"/><path d="M12.5 31.5c1.2-1 2.3-1 3.5 0s2.3 1 3.5 0"/><rect x="31" y="5" width="13" height="38" rx="2.5"/><path d="M31 18h13M34.5 9.5v4M34.5 22v6"/></svg></a><a class="shop" href="${up}${L.base}">${L.logo}</a><span class="hlang"><a href="${up}${rel(other, key)}" hreflang="${other.code}" lang="${other.code}" data-lang="${other.code}" title="${L.switchLabel}">${other.code === 'uk' ? 'UA' : 'RU'}</a></span></header>
 ${body}
 <footer class="footer">
@@ -179,11 +210,7 @@ ${body}
   <nav class="cats" aria-label="${L.sections}"><b>${L.sectionsShort}</b>${CATLIST.map(c => `<a href="${up}${L.base}katalog/${L.slug[c.id]}/">${esc(L.catName(c))}</a>`).join('')}</nav>
   <p class="langs">${sw}</p>
 </footer>
-</div>
-<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) try { window.goatcounter?.count?.({path: a.dataset.track, title: document.title, event: true}); } catch {} });</script>
-</body>
-</html>
-`;
+</div>`;
 }
 
 const state = (L, p) => p.isNew ? (L.fem.has(p.cat) ? L.newF : L.newM) : L.used;
@@ -199,7 +226,8 @@ const card = (L, p, up) => `<li><a class="card" href="${up}${L.base}tovar/${file
 const out = new Map();  // шлях → вміст
 const urls = [];        // [ключ сторінки, дата]
 
-for (const c of CATLIST) {
+// Сторінка розділу є завжди, навіть коли товарів у ньому немає: інакше Google побачив би 404 і викинув її з пошуку.
+for (const c of CATS.filter(c => SLUG[c.id])) {
   const items = ALL.filter(p => inCat(p, c.id)), key = 'cat:' + c.id, prices = items.filter(p => p.price).map(p => p.price), min = prices.length ? Math.min(...prices) : 0;
   // Бренди, яких у розділі найбільше (люди часто шукають «Bosch бу», «Miele з Німеччини»).
   const bc = {};
@@ -211,9 +239,12 @@ for (const c of CATLIST) {
     const body = `<main>
 <nav class="crumbs"><a href="${up}${L.base}">${L.home}</a> › <span>${esc(L.catName(c))}</span></nav>
 <h1>${esc(t.h1)}</h1>
-<p class="lead">${esc(L.lead(items.length, L.addr, L.hours.replace(/, без вих\S+/, '')))}</p>
+${items.length ? `<p class="lead">${esc(L.lead(items.length, L.addr, L.hours.replace(/, без вих\S+/, '')))}</p>
 <p><a class="btn primary" href="${up}${L.base}?cat=${c.id}">${L.filters}</a></p>
-<ul class="grid">${items.map(p => card(L, p, up)).join('')}</ul>
+<ul class="grid">${items.map(p => card(L, p, up)).join('')}</ul>` : `<p class="lead">${esc(L.none)}</p>
+${notify(L, L.catName(c).toLowerCase())}
+<h2>${L.others}</h2>
+${tiles(L, up, c.id)}`}
 <section class="about">
 <h2>${esc(t.h2)}</h2>
 ${t.text ? `<p>${esc(t.text)}</p>` : ''}
@@ -264,6 +295,30 @@ ${p.price ? `<p class="price big">${money(p.price)} <small>грн</small>${p.old
     out.set(rel(L, key), page(L, {key, title, desc, image: p.photos[0] && src(p.photos[0], SITE), up, body, json: [product, {'@context': 'https://schema.org', ...STORE}]}));
   }
 }
+
+// Усі товари, що були на сайті: [розділ, назва, ціна]. Товар продали — сторінки вже немає, а 404.html звідси знає, що це було.
+const namesFile = path.join(ROOT, 'tovar/names.json');
+const names = fs.existsSync(namesFile) ? JSON.parse(fs.readFileSync(namesFile, 'utf8')) : {};
+for (const p of ALL) names[file(p).slice(0, -5)] = [p.cat, name(p), p.price || 0];
+out.set('tovar/names.json', '{\n' + Object.entries(names).map(([id, x]) => `${JSON.stringify(id)}:${JSON.stringify(x)}`).join(',\n') + '\n}\n');
+
+// 404.html одна на весь сайт, тож у ній обидві мови: українська — одразу, російська — у <template>. Решту робить src/client/404.js.
+// Посилання від кореня: сторінка відкривається за будь-якою адресою.
+const lost = L => ({key: 'home', up: '/', body: `<main class="lost">
+<h1 data-sold="${esc(L.soldH)}">${L.lostH}</h1>
+<p class="lead" data-sold="${esc(L.soldText)}">${L.lostText}</p>
+${notify(L, '%', ' hidden')}
+<section class="alike" hidden>
+<h2>${L.alike}</h2>
+<ul class="grid"></ul>
+<p><a class="btn" href="/${L.base}">${L.allIn}</a></p>
+</section>
+<h2>${L.sections}</h2>
+${tiles(L, '/')}
+<p><a class="btn primary" href="/${L.base}">${L.whole}</a></p>
+</main>`});
+out.set('404.html', page(UK, {...lost(UK), noaddr: true, title: `${UK.lostH} | ${UK.shop}`, desc: UK.lostText, json: [],
+  after: `\n<template id="ru">\n${frame(RUL, lost(RUL))}\n</template>\n<script>\n${LOSTJS}\n</script>`}));
 
 // sitemap: кожна сторінка обома мовами, з посиланнями на переклад (так Google радить для багатомовних сайтів).
 const newest = urls.map(u => u[1]).filter(Boolean).sort().pop();
