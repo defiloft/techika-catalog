@@ -176,27 +176,33 @@ function homeA(list) {
 }
 // Підкатегорії, що мають товари; одну-єдину, яка збігається з усією категорією («Теплові 22» з 22 сушильних), не показуємо.
 const subsOf = id => { const xs = (SUBS[id] || []).filter(x => SUBN.get(id + '/' + x[0])); return xs.length === 1 && SUBN.get(id + '/' + xs[0][0]) === CNT.get(id) ? [] : xs; };
-// Меню категорій: плитки. Категорія без підкатегорій відкривається одразу; з підкатегоріями — розгортає їх під своїм рядком (MOPEN).
-let MOPEN = null;
-const CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>';
+// Меню категорій: дві колонки. Ліворуч категорії, праворуч вибрана (MCUR): «Дивитися всі», підкатегорії з фото, бренди. На телефоні — на весь екран.
+let MCUR = null;
 const GRIDICON = $('#catmore').innerHTML, CATLABEL = $('#catmore').title;
 function renderMenu(cc, sale) {
-  const n = id => cc.get(id) || 0, ids = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id));
-  const sub = (id, sid, nm, k, cur) => `<button type="button" class="msub${k ? '' : ' zero'}${cur ? ' cur' : ''}" data-cat="${id}"${sid ? ` data-sub="${sid}"` : ''} aria-pressed="${S.cat === id && (S.sub || '') === sid}">${esc(nm)}<span class="cnt">${k}</span></button>`;
-  const tile = id => {
-    const xs = subsOf(id), open = xs.length > 0 && MOPEN === id, base = open ? ALL.filter(p => inCat(p, id) && pass(p, S, HITS, 'cat')) : [];
-    return `<button type="button" class="mtile${n(id) ? '' : ' zero'}${S.cat === id ? ' on' : ''}" ${xs.length ? `data-mopen="${id}" aria-expanded="${open}"` : `data-cat="${id}" aria-pressed="${S.cat === id}"`}>${duo(id)}<b>${esc(CAT[id].name)}</b>${xs.length ? CHEV : ''}</button>`
-      + (open ? `<div class="mpanel" role="group" aria-label="${esc(CAT[id].name)}">${sub(id, '', 'Усі', n(id), S.cat !== id || !S.sub)}${xs.map(([sid, nm, f]) => sub(id, sid, nm, base.filter(f).length, S.cat === id && S.sub === sid)).join('')}</div>` : '');
-  };
-  $('#catmenu').innerHTML = (SALES ? `<button type="button" class="mtile msale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${duo('sale')}<b>Розпродаж</b><small>${goods(sale)} зі знижкою</small>${ARROW('r')}</button>` : '') + ids.map(tile).join('');
   menuState();
+  if (!CATMENU || !ALL.length) return;
+  const ids = [...(SALES ? ['sale'] : []), ...GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id))];
+  const cur = ids.includes(MCUR) ? MCUR : ids.find(id => id !== 'sale'), name = id => id === 'sale' ? 'Розпродаж' : CAT[id].name;
+  const list = ALL.filter(p => inCat(p, cur) && pass(p, S, HITS, 'cat')), used = new Set(), brands = new Map();
+  for (const p of list) if (p.brand) brands.set(p.brand, (brands.get(p.brand) || 0) + 1);
+  // Фото підкатегорії — перше з її товарів, без повторів між сусідніми картками.
+  const pic = l => { const p = l.find(x => x.photos[0] && !used.has(x.id)); if (!p) return duo(cur); used.add(p.id); return `<img src="${esc(p.photos[0])}" alt="" loading="lazy" decoding="async" data-cat="${cur}">`; };
+  const rail = $('#catmenu .mrail')?.scrollTop || 0;
+  $('#catmenu').innerHTML = `<div class="mhead"><h2>Категорії</h2><button type="button" class="iconbtn" data-mclose aria-label="Закрити">${X(16)}</button></div>
+    <div class="mbody"><div class="mrail">${ids.map(id => `<button type="button" class="mcat${id === 'sale' ? ' msale' : ''}${id === 'sale' ? sale ? '' : ' zero' : cc.get(id) ? '' : ' zero'}" data-mcur="${id}" aria-pressed="${id === cur}">${duo(id, 26)}<span>${esc(name(id))}</span></button>`).join('')}</div>
+    <div class="mpane"><h3>${esc(name(cur))}</h3><button type="button" class="btn primary mall" data-cat="${cur}">Дивитися всі ${list.length}</button>`
+    + (cur !== 'sale' && subsOf(cur).length ? `<div class="msubs">${subsOf(cur).map(([sid, nm, f]) => { const l = list.filter(f); return `<button type="button" class="msub${l.length ? '' : ' zero'}" data-cat="${cur}" data-sub="${sid}" aria-pressed="${S.cat === cur && S.sub === sid}"><span class="mpic">${pic(l)}</span><b>${esc(nm)}</b><span class="cnt">${l.length}</span></button>`; }).join('')}</div>` : '')
+    + (brands.size > 1 ? `<p class="mlabel">Бренди</p><div class="mbrands">${[...brands].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([b, k]) => `<button type="button" class="mbrand" data-cat="${cur}" data-brand="${esc(b)}" aria-pressed="${S.cat === cur && S.brands.includes(b)}">${esc(b)}<span class="cnt">${k}</span></button>`).join('')}</div>` : '') + '</div></div>';
+  $('#catmenu .mrail').scrollTop = rail;
 }
-// Кнопка в шапці: меню закрите — чотири квадратики, відкрите — хрестик.
+// Кнопка в шапці: меню закрите — чотири квадратики, відкрите — хрестик. Поки меню відкрите на телефоні, сторінка під ним не гортається.
 function menuState() {
-  const b = $('#catmore'), on = String(CATMENU); $('#catmenu').hidden = !CATMENU;
+  const b = $('#catmore'), on = String(CATMENU); $('#catmenu').hidden = !CATMENU; document.documentElement.classList.toggle('menu-open', CATMENU);
   if (b.getAttribute('aria-expanded') === on) return;
   b.setAttribute('aria-expanded', on); b.innerHTML = CATMENU ? X(20) : GRIDICON; b.title = CATMENU ? 'Закрити меню' : CATLABEL; b.setAttribute('aria-label', b.title);
 }
+const menuClose = () => { CATMENU = false; menuState(); $('#catmore').focus({preventScroll: true}); };
 function activeChips(s) {
   const a = [], add = (label, rm) => a.push({label, rm});
   s.cat && s.cat !== 'sale' && add(CAT[s.cat].name, x => ({...x, cat: null, sub: null}));
@@ -512,16 +518,16 @@ $('#qclear').innerHTML = X(14);
 $('#q').addEventListener('input', e => { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { qT = null; setState({...S, q: v}); }, v ? 180 : 0); });
 $('#qclear').onclick = () => { clearTimeout(qT); qT = null; setState({...S, q: ''}); $('#q').focus(); };
 $('#sort').onchange = e => setState({...S, sort: e.target.value === 'relevance' ? undefined : e.target.value});
-$('#catmore').onclick = () => { CATMENU = !CATMENU; MOPEN = S.cat; render(); };  // відкриваємо з розгорнутою поточною категорією
+$('#catmore').onclick = () => { CATMENU = !CATMENU; MCUR = S.cat; render(); };  // відкриваємо на поточній категорії
 $('#cats').onclick = e => {
   const b = e.target.closest('[data-cat]'); if (!b) return; const c = b.dataset.cat || null; setState({...S, cat: S.cat === c ? null : c, sub: null});
 };
 $('#catmenu').onclick = e => {
-  const x = e.target.closest('[data-mopen]'); if (x) { const id = x.dataset.mopen; MOPEN = MOPEN === id ? null : id; render(); return $(`[data-mopen="${id}"]`).focus({preventScroll: true}); }
-  const b = e.target.closest('[data-cat]'); if (!b) return; CATMENU = false;
-  const c = b.dataset.cat, sub = b.dataset.sub || null, on = b.getAttribute('aria-pressed') === 'true';
-  setState({...S, cat: on && !sub ? null : c, sub: on ? null : sub}); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && CATMENU) { CATMENU = false; menuState(); $('#catmore').focus(); } });
+  if (e.target.closest('[data-mclose]')) return menuClose();
+  const m = e.target.closest('[data-mcur]'); if (m) { MCUR = m.dataset.mcur; render(); return $(`[data-mcur="${MCUR}"]`).focus({preventScroll: true}); }
+  const b = e.target.closest('button[data-cat]'); if (!b) return;
+  CATMENU = false; setState({...S, cat: b.dataset.cat, sub: b.dataset.sub || null, ...(b.dataset.brand && {brands: [b.dataset.brand]})}); scrollTo({top: 0}); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && CATMENU) menuClose(); });
 $('#fopen').onclick = () => { draft = {...S}; renderFilters(); sheetOpen($('#fsheet')); };
 document.addEventListener('click', e => {
   if (e.target.closest('[data-more]')) { LIMIT += STEP; return render(); }
