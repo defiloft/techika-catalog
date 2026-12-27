@@ -1,5 +1,5 @@
 // Каталог у браузері: пошук, фільтри, шторки, кошик.
-import {SHOP, CATS, CAT, SLUG, kindOf, nameOf, TGICON, VBICON, CARTICON, SALEICON, GROUPS, SUBS, subOf, MIXED, PRESETS, WARRANTY, NARROW, ALIASES, BOX, TALL, ICONS, icon, illustration, X, ARROW, $, esc, NF, money, plural, goods, num, TR, translit, flat, toastT, toast, copyText, SKIP, CYR, bare, titleCase, brandModel, byFeatures, TOPMODEL, loadType, LOOKALIKE, BRANDFIX, MODELBRAND, fixBrand, COUNTRY, featsOf, TYPOS, tidy, DIM, parse} from '../lib/core.js';
+import {SHOP, CATS, CAT, SLUG, kindOf, nameOf, TGICON, VBICON, CARTICON, SALEICON, GROUPS, SUBS, subOf, MIXED, PRESETS, WARRANTY, NARROW, ALIASES, BOX, TALL, ICONS, icon, duo, illustration, X, ARROW, $, esc, NF, money, plural, goods, num, TR, translit, flat, toastT, toast, copyText, SKIP, CYR, bare, titleCase, brandModel, byFeatures, TOPMODEL, loadType, LOOKALIKE, BRANDFIX, MODELBRAND, fixBrand, COUNTRY, featsOf, TYPOS, tidy, DIM, parse} from '../lib/core.js';
 
 /* ---------- пошук: бренд, модель, ID, категорія, кирилиця → латиниця ---------- */
 let INDEX = [];
@@ -143,9 +143,8 @@ function render() {
   $('#cats').innerHTML = (SALES && !home ? `<button type="button" class="chip sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}Розпродаж<span class="cnt">${sale}</span></button>` : '') +
     infoChips();
   $('#cats').classList.toggle('nothome', !home);
-  $('#catmenu').innerHTML = (SALES ? `<div class="cgroup"><h3>Акції</h3><button type="button" class="citem sale" data-cat="sale" aria-pressed="${S.cat === 'sale'}">${SALEICON}<span class="nm">Розпродаж</span><span class="cnt">${sale}</span></button></div>` : '') + GROUPS.map(([g, ids]) => { const cs = ids.filter(id => CNT.get(id)); return cs.length ? `<div class="cgroup"><h3>${g}</h3>${cs.map(id => { const sm = subsMenu(id), it = `<button type="button" class="citem${cc.get(id) ? '' : ' zero'}" data-cat="${id}" aria-pressed="${S.cat === id && !S.sub}">${icon(id)}<span class="nm">${esc(CAT[id].name)}</span><span class="cnt">${cc.get(id) || 0}</span></button>`; return sm ? `<div class="cblock">${it}${sm}</div>` : it; }).join('')}</div>` : ''; }).join('');
-  $('#catmenu').hidden = !CATMENU;
-  $('#catmore').classList.toggle('on', !!pick); $('#catmore').setAttribute('aria-expanded', CATMENU);
+  renderMenu(cc, sale);
+  $('#catmore').classList.toggle('on', !!pick);
   const nf = nFilters(S);
   $('#fopen').classList.toggle('on', !!nf); $('#fopen span').textContent = `Фільтри${nf ? ` (${nf})` : ''}`;
   const act = activeChips(S);
@@ -165,26 +164,45 @@ function render() {
 /* ---------- вітрина ---------- */
 function homeA(list) {
   const cats = GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id)).sort((a, b) => CNT.get(b) - CNT.get(a)).slice(0, 8);
-  const tile = (id, nm, n, cls = '', ic = icon(id, 30)) => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${ic}<span><b>${esc(nm)}</b></span></button></li>`;
+  const tile = (id, nm, n, cls = '') => `<li><button type="button" class="tile ${cls}" data-cat="${id}">${duo(id, 30)}<span><b>${esc(nm)}</b></span></button></li>`;
   const shelf = (title, items, btn) => items.length ? `<section class="shelf"><div class="shead2"><h2>${title}</h2>${btn}</div><ul class="hrow">${items.slice(0, 10).map(p => `<li>${card(p, null, true)}</li>`).join('')}</ul></section>` : '';
   const sale = list.filter(p => p.oldPrice && p.price).sort((a, b) => pct(b) - pct(a));
-  return promo() + `<ul class="tiles">${SALES ? tile('sale', 'Розпродаж', SALES, 'sale', SALEICON) : ''}${cats.map(id => tile(id, CAT[id].short, CNT.get(id))).join('')}</ul>`
+  return promo() + `<ul class="tiles">${SALES ? tile('sale', 'Розпродаж', SALES, 'sale') : ''}${cats.map(id => tile(id, CAT[id].short, CNT.get(id))).join('')}</ul>`
     // Картку «Викуп» прибрали з головної — тепер це кнопка поруч із «Доставка і оплата».
     + shelf('Ви переглядали', SEEN.map(id => BY.get(id)).filter(Boolean), '<button type="button" class="clr" data-seenclr>Очистити</button>')
     + shelf('Найбільші знижки', sale, `<button type="button" data-cat="sale">Усі ${SALES} →</button>`)
     + shelf('Нові надходження', list, `<button type="button" data-showall>Усі →</button>`)
     + `<button type="button" class="btn primary allbtn" data-showall>Дивитися всі ${goods(list.length)}</button>`;
 }
-// Підкатегорії в меню категорій — дрібним рядком під своєю категорією.
 // Підкатегорії, що мають товари; одну-єдину, яка збігається з усією категорією («Теплові 22» з 22 сушильних), не показуємо.
 const subsOf = id => { const xs = (SUBS[id] || []).filter(x => SUBN.get(id + '/' + x[0])); return xs.length === 1 && SUBN.get(id + '/' + xs[0][0]) === CNT.get(id) ? [] : xs; };
-function subsMenu(id) {
-  const subs = subsOf(id);
-  if (!subs.length) return '';
-  const base = ALL.filter(p => inCat(p, id) && pass(p, S, HITS, 'cat'));
-  return `<div class="csubs">${subs.map(([sid, nm, f]) => { const n = base.filter(f).length;
-    return `<button type="button" class="csub${n ? '' : ' zero'}" data-cat="${id}" data-sub="${sid}" aria-pressed="${S.cat === id && S.sub === sid}">${esc(nm)}<span class="cnt">${n}</span></button>`; }).join('')}</div>`;
+// Меню категорій: дві колонки. Ліворуч категорії, праворуч вибрана (MCUR): «Дивитися всі», підкатегорії з фото, бренди. На телефоні — на весь екран.
+let MCUR = null;
+const GRIDICON = $('#catmore').innerHTML, CATLABEL = $('#catmore').title;
+function renderMenu(cc, sale) {
+  menuState();
+  if (!CATMENU || !ALL.length) return;
+  const ids = [...(SALES ? ['sale'] : []), ...GROUPS.flatMap(g => g[1]).filter(id => CNT.get(id))];
+  const cur = ids.includes(MCUR) ? MCUR : ids.find(id => id !== 'sale'), name = id => id === 'sale' ? 'Розпродаж' : CAT[id].name;
+  const list = ALL.filter(p => inCat(p, cur) && pass(p, S, HITS, 'cat')), used = new Set(), brands = new Map();
+  for (const p of list) if (p.brand) brands.set(p.brand, (brands.get(p.brand) || 0) + 1);
+  // Фото підкатегорії — перше з її товарів, без повторів між сусідніми картками.
+  const pic = l => { const p = l.find(x => x.photos[0] && !used.has(x.id)); if (!p) return duo(cur); used.add(p.id); return `<img src="${esc(p.photos[0])}" alt="" loading="lazy" decoding="async" data-cat="${cur}">`; };
+  const rail = $('#catmenu .mrail')?.scrollTop || 0;
+  $('#catmenu').innerHTML = `<div class="mhead"><h2>Категорії</h2><button type="button" class="iconbtn" data-mclose aria-label="Закрити">${X(16)}</button></div>
+    <div class="mbody"><div class="mrail">${ids.map(id => `<button type="button" class="mcat${id === 'sale' ? ' msale' : ''}${id === 'sale' ? sale ? '' : ' zero' : cc.get(id) ? '' : ' zero'}" data-mcur="${id}" aria-pressed="${id === cur}">${duo(id, 26)}<span>${esc(name(id))}</span></button>`).join('')}</div>
+    <div class="mpane"><h3>${esc(name(cur))}</h3><button type="button" class="btn primary mall" data-cat="${cur}">Дивитися всі ${list.length}</button>`
+    + (cur !== 'sale' && subsOf(cur).length ? `<div class="msubs">${subsOf(cur).map(([sid, nm, f]) => { const l = list.filter(f); return `<button type="button" class="msub${l.length ? '' : ' zero'}" data-cat="${cur}" data-sub="${sid}" aria-pressed="${S.cat === cur && S.sub === sid}"><span class="mpic">${pic(l)}</span><b>${esc(nm)}</b><span class="cnt">${l.length}</span></button>`; }).join('')}</div>` : '')
+    + (brands.size > 1 ? `<p class="mlabel">Бренди</p><div class="mbrands">${[...brands].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([b, k]) => `<button type="button" class="mbrand" data-cat="${cur}" data-brand="${esc(b)}" aria-pressed="${S.cat === cur && S.brands.includes(b)}">${esc(b)}<span class="cnt">${k}</span></button>`).join('')}</div>` : '') + '</div></div>';
+  $('#catmenu .mrail').scrollTop = rail;
 }
+// Кнопка в шапці: меню закрите — чотири квадратики, відкрите — хрестик. Поки меню відкрите на телефоні, сторінка під ним не гортається.
+function menuState() {
+  const b = $('#catmore'), on = String(CATMENU); $('#catmenu').hidden = !CATMENU; document.documentElement.classList.toggle('menu-open', CATMENU);
+  if (b.getAttribute('aria-expanded') === on) return;
+  b.setAttribute('aria-expanded', on); b.innerHTML = CATMENU ? X(20) : GRIDICON; b.title = CATMENU ? 'Закрити меню' : CATLABEL; b.setAttribute('aria-label', b.title);
+}
+const menuClose = () => { CATMENU = false; menuState(); $('#catmore').focus({preventScroll: true}); };
 function activeChips(s) {
   const a = [], add = (label, rm) => a.push({label, rm});
   s.cat && s.cat !== 'sale' && add(CAT[s.cat].name, x => ({...x, cat: null, sub: null}));
@@ -500,14 +518,16 @@ $('#qclear').innerHTML = X(14);
 $('#q').addEventListener('input', e => { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { qT = null; setState({...S, q: v}); }, v ? 180 : 0); });
 $('#qclear').onclick = () => { clearTimeout(qT); qT = null; setState({...S, q: ''}); $('#q').focus(); };
 $('#sort').onchange = e => setState({...S, sort: e.target.value === 'relevance' ? undefined : e.target.value});
-$('#catmore').onclick = () => { CATMENU = !CATMENU; $('#catmenu').hidden = !CATMENU; $('#catmore').setAttribute('aria-expanded', CATMENU); };
+$('#catmore').onclick = () => { CATMENU = !CATMENU; MCUR = S.cat; render(); };  // відкриваємо на поточній категорії
 $('#cats').onclick = e => {
   const b = e.target.closest('[data-cat]'); if (!b) return; const c = b.dataset.cat || null; setState({...S, cat: S.cat === c ? null : c, sub: null});
 };
-$('#catmenu').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; CATMENU = false;
-  const c = b.dataset.cat, sub = b.dataset.sub || null, on = b.getAttribute('aria-pressed') === 'true';
-  setState({...S, cat: on && !sub ? null : c, sub: on ? null : sub}); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && CATMENU) { CATMENU = false; $('#catmenu').hidden = true; $('#catmore').setAttribute('aria-expanded', false); $('#catmore').focus(); } });
+$('#catmenu').onclick = e => {
+  if (e.target.closest('[data-mclose]')) return menuClose();
+  const m = e.target.closest('[data-mcur]'); if (m) { MCUR = m.dataset.mcur; render(); return $(`[data-mcur="${MCUR}"]`).focus({preventScroll: true}); }
+  const b = e.target.closest('button[data-cat]'); if (!b) return;
+  CATMENU = false; setState({...S, cat: b.dataset.cat, sub: b.dataset.sub || null, ...(b.dataset.brand && {brands: [b.dataset.brand]})}); scrollTo({top: 0}); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && CATMENU) menuClose(); });
 $('#fopen').onclick = () => { draft = {...S}; renderFilters(); sheetOpen($('#fsheet')); };
 document.addEventListener('click', e => {
   if (e.target.closest('[data-more]')) { LIMIT += STEP; return render(); }
