@@ -47,7 +47,7 @@ const imp = app.match(/^import \{([^}]*)\} from '\.\.\/lib\/core\.js';/m);
 app = app.replace(imp[0], `import {${/\bTRL\b/.test(app) ? 'TRL, ' : ''}${imp[1]}} from './core.js';`);
 
 const SITE = 'https://techika.com.ua/';
-const TITLE = 'Бытовая техника из Европы бу — Киев, доставка по Украине | Техника из Европы';
+const TITLE = 'Бытовая техника из Европы и Германии бу — Киев, доставка по Украине';
 const DESC = 'Бу бытовая техника из Германии и Европы: стиральные и сушильные машины, холодильники, посудомойки, плиты, духовки, кофемашины, телевизоры, тренажеры. Проверенная, с гарантией. Киев, ул. Вадима Гетьмана, 1, доставка по Украине.';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 page = page.replace("import '../styles/site.css';", "import '../../styles/site.css';")
