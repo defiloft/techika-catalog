@@ -154,7 +154,7 @@ function render() {
   $('#count').textContent = goods(list.length);
   $('#sort').innerHTML = (S.q.trim() ? '<option value="relevance">За збігом</option>' : '') + [['new', 'Новіші'], ['cheap', 'Дешевші'], ['expensive', 'Дорожчі']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   $('#sort').value = m;
-  $('.toolbar').style.display = home ? 'none' : '';
+  $('.toolbar').style.display = home ? 'none' : ''; $('#intro').hidden = !home;
   const shown = list.slice(0, LIMIT), left = list.length - shown.length;
   const more = left ? `<div class="morebtn"><button type="button" class="btn ghost" data-more>Показати ще ${Math.min(STEP, left)}</button><small>Показано ${shown.length} з ${list.length}</small></div>` : '';
   $('#list').innerHTML = home ? homeA(list) : list.length

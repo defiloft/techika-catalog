@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as RU from '../../../scripts/ru.mjs';
 import * as TXT from '../../../scripts/seo-text.mjs';
-import {CATS, CAT, SLUG, SHOP, parse} from './core.js';
+import {CATS, CAT, SLUG, SHOP, SUBS, parse} from './core.js';
 
 const SITE = 'https://techika.com.ua/';
 // Збірка не в корінь сайту (перевірка) — сторінки не для Google.
@@ -71,7 +71,7 @@ const UK = {
       desc: `Купити ${t.acc} (бу) з Європи: ${n ? `${n} в наявності${from}` : 'повідомимо, коли з’явиться'}. Перевірені, гарантія від 3 місяців до 3 років. ${this.addr}${this.orUa}${br}.`,
       h2: `Купити ${t.acc} ${this.inKyiv}`, text: t.text};
   },
-  facts: (n, min, brands, addr, hint, hours) => `${n ? `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} ` : ''}На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні — напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
+  facts: (n, min, brands, addr, hint, hours) => `${n ? `Зараз в наявності ${UK.goods(n)}${min ? `, ціни від ${money(min)} грн` : ''}.${brands.length ? ` Бренди: ${brands.join(', ')}.` : ''} ` : ''}На кожну одиницю — гарантія від 3 місяців до 3 років. Подивитися й перевірити наживо можна в магазині: ${addr} (${hint}), щодня ${hours}.${TXT.DELIVERY ? ' Відправляємо по всій Україні: у Львів, Одесу, Дніпро, Харків, Запоріжжя та інші міста. Напишіть у Telegram чи Viber, і ми підкажемо вартість доставки.' : ''}`,
   lead: (n, addr, hours) => `${UK.goods(n)} в наявності. Уся техніка — з Європи, перевірена перед продажем, з гарантією. Подивитися наживо: ${addr}, щодня ${hours}.`,
   // Розділ, у якому закінчились товари: сторінка лишається, щоб не втратити місце в Google.
   none: 'Зараз у цьому розділі немає товарів. Напишіть нам — повідомимо, щойно з’являться.', notify: 'Повідомити, коли з’явиться', others: 'Інші розділи',
@@ -80,6 +80,7 @@ const UK = {
   soldH: 'Цей товар уже продано', soldText: 'Подивіться схожі товари або напишіть нам, що шукаєте, — повідомимо, коли з’явиться.',
   lostH: 'Такої сторінки немає', lostText: 'Можливо, товар уже продано або в адресі помилка. Оберіть розділ або напишіть нам, що шукаєте.',
   alike: 'Схожі товари в наявності', allIn: 'Усі в розділі', whole: 'Увесь каталог',
+  kinds: 'Види', byBrand: 'Бренди', from: 'від', sub: s => s,
   filters: 'Відкрити з фільтрами', fromEU: 'з Європи', forPrice: 'за', warranty: 'гарантія', Warranty: 'Гарантія', look: 'Подивитися',
   // Новорічний код (SHOP.nyCode, варіант «b»): смужка над сторінкою і код у готовому повідомленні.
   nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового року</b> з кодом <span class="kcode">${c}</span> — назвіть його в Telegram, Viber або в магазині`,
@@ -107,13 +108,14 @@ const RUL = {
       desc: `Купить ${t.acc} бу из Европы: ${n ? `${n} в наличии${from}` : 'сообщим, когда появится'}. Проверенные, гарантия от 3 месяцев до 3 лет. ${this.addr}${this.orUa}${br}.`,
       h2: `Купить ${t.acc} ${this.inKyiv}`, text: t.text};
   },
-  facts: (n, min, brands, addr, hint, hours) => `${n ? `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} ` : ''}На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине — напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
+  facts: (n, min, brands, addr, hint, hours) => `${n ? `Сейчас в наличии ${RUL.goods(n)}${min ? `, цены от ${money(min)} грн` : ''}.${brands.length ? ` Бренды: ${brands.join(', ')}.` : ''} ` : ''}На каждую единицу — гарантия от 3 месяцев до 3 лет. Посмотреть и проверить вживую можно в магазине: ${addr} (${hint}), ежедневно ${hours}.${TXT.DELIVERY ? ' Отправляем по всей Украине: во Львов, Одессу, Днепр, Харьков, Запорожье и другие города. Напишите в Telegram или Viber, и мы подскажем стоимость доставки.' : ''}`,
   lead: (n, addr, hours) => `${RUL.goods(n)} в наличии. Вся техника — из Европы, проверена перед продажей, с гарантией. Посмотреть вживую: ${addr}, ежедневно ${hours}.`,
   none: 'Сейчас в этом разделе нет товаров. Напишите нам — сообщим, как только появятся.', notify: 'Сообщить, когда появится', others: 'Другие разделы',
   wish: x => `Добрый день! Ищу: ${x}. Напишите, пожалуйста, когда появится.`,
   soldH: 'Этот товар уже продан', soldText: 'Посмотрите похожие товары или напишите нам, что ищете, — сообщим, когда появится.',
   lostH: 'Такой страницы нет', lostText: 'Возможно, товар уже продан или в адресе ошибка. Выберите раздел или напишите нам, что ищете.',
   alike: 'Похожие товары в наличии', allIn: 'Все в разделе', whole: 'Весь каталог',
+  kinds: 'Виды', byBrand: 'Бренды', from: 'от', sub: s => TXT.SUBS_RU[s] || s,
   filters: 'Открыть с фильтрами', fromEU: 'из Европы', forPrice: 'за', warranty: 'гарантия', Warranty: 'Гарантия', look: 'Посмотреть',
   nyRib: (c, pct) => `<span aria-hidden="true">🎄</span> <b>−${pct}% до Нового года</b> с кодом <span class="kcode">${c}</span> — назовите его в Telegram, Viber или в магазине`,
   codeLine: (c, pct) => `\nКод скидки с сайта: ${c} (−${pct}%)`,
@@ -237,8 +239,13 @@ for (const c of CATS.filter(c => SLUG[c.id])) {
   for (const p of items) if (p.brand && !/^\d/.test(p.brand)) bc[p.brand] = (bc[p.brand] || 0) + 1;
   const brands = Object.entries(bc).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
   urls.push([key, day(items[0]?.date)]);
+  // Скільки чого є і від якої ціни — за видами й брендами: так сторінка відповідає і на «газова плита бу», і на «холодильник Liebherr бу».
+  const tally = (label, xs) => { const pr = xs.filter(p => p.price).map(p => p.price); return {label, n: xs.length, min: pr.length ? Math.min(...pr) : 0}; };
+  const kinds = (SUBS[c.id] || []).map(([, label, f]) => tally(label, items.filter(f))).filter(x => x.n);
+  const makers = c.id === 'sale' ? [] : Object.entries(bc).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([b]) => tally(b, items.filter(p => p.brand === b)));
   for (const L of LANGS) {
     const t = L.catText(c, items.length, min, brands), up = L.base ? '../../../' : '../../', canon = urlOf(L, key);
+    const row = (title, xs, tr = s => s) => xs.length ? `<p><b>${title}:</b> ${xs.map(x => esc(`${tr(x.label)} — ${x.n}${x.min ? `, ${L.from} ${money(x.min)} грн` : ''}`)).join('; ')}.</p>\n` : '';
     const body = `<main>
 <nav class="crumbs"><a href="${up}${L.base}">${L.home}</a> › <span>${esc(L.catName(c))}</span></nav>
 <h1>${esc(t.h1)}</h1>
@@ -251,7 +258,7 @@ ${tiles(L, up, c.id)}`}
 <section class="about">
 <h2>${esc(t.h2)}</h2>
 ${t.text ? `<p>${esc(t.text)}</p>` : ''}
-<p>${esc(L.facts(items.length, min, brands, L.addr, L.hint, L.hours.replace(/, без в[иы]х\S+/, '')))}</p>
+${row(L.kinds, kinds, L.sub)}${row(L.byBrand, makers)}<p>${esc(L.facts(items.length, min, makers.length ? [] : brands, L.addr, L.hint, L.hours.replace(/, без в[иы]х\S+/, '')))}</p>
 </section>
 </main>`;
     out.set(rel(L, key) + 'index.html', page(L, {key, title: t.title, desc: t.desc, up, body, json: [
