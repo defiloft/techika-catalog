@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-31T13:21+00:00",
+ "updated": "2027-01-01T06:53+00:00",
  "yesterday": {
-  "visits": 40,
+  "visits": 18,
   "telegram": 0,
   "viber": 0,
-  "start": "2026-12-30",
-  "end": "2026-12-30"
+  "start": "2026-12-31",
+  "end": "2026-12-31"
  },
  "last7": {
-  "visits": 263,
-  "telegram": 10,
+  "visits": 254,
+  "telegram": 9,
   "viber": 3,
-  "start": "2026-12-24",
-  "end": "2026-12-30"
+  "start": "2026-12-25",
+  "end": "2026-12-31"
  },
  "last30": {
-  "visits": 846,
-  "telegram": 48,
+  "visits": 823,
+  "telegram": 45,
   "viber": 19,
-  "start": "2026-12-01",
-  "end": "2026-12-30"
+  "start": "2026-12-02",
+  "end": "2026-12-31"
  }
 }
