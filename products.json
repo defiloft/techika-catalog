@@ -59,6 +59,29 @@
  ],
  "products": [
   {
+   "title": "ID112782",
+   "text": "ID112782\nЦіна 7800 грн\nAmica \nАвтопідпал немає\nГаз-контроль є \nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
+   "price": 7800,
+   "brand": "Amica",
+   "model": "",
+   "pid": "112782",
+   "chips": [
+    "85×50×60 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5382.jpg",
+    "img/tg/1738430878/5383.jpg",
+    "img/tg/1738430878/5384.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5382",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2027-01-02T08:26:56+00:00",
+   "url": "https://t.me/c/1738430878/5382",
+   "from": "",
+   "private": true
+  },
+  {
    "title": "ID112749",
    "text": "ID112749\nЦіна 10999 грн \nElectrolux EW6T4062U\n6 кг завантаження \n1000 обертів \nВисота 85 см \nШирина 40 см \nГлибина 60 см\nГарантія 3 місяці \nВул. Вадима Гетьмана, 1",
    "price": 10999,
@@ -2729,24 +2752,6 @@
    "url": "https://t.me/c/1662490463/28918",
    "from": "",
    "private": true
-  },
-  {
-   "id": "superznygky/5902",
-   "channel": "superznygky",
-   "title": "ID75441",
-   "text": "ID75441\nЦіна 6499 грн\n🔥Нова ціна 2999 грн🔥\n😱ЗНИЖКА 50%😱\n❗️Без жирових фільтрів❗️\nElica \nSTRIPE BL/A/90/LX\nМаксимальна потужність 757 м³/год\nВисота 145.5 см\nШирина 90 см\nГлибина 32 см\n3 місяці гарантія \nВул. Вадима Гетьмана, 1",
-   "price": 2999,
-   "images": [
-    "https://cdn4.telesco.pe/file/cscNGc5ohreG7ICil5KQ-qO6P8EZer-tUdJ9BJs8ndbYKHCf_gbfEzcO3l4j6CaSJD_Yp1MvMYbCkFHr-9sSJ-nfJVC8rBAT4_mc43Ezrlw8qx8-PRt0r1cnwvbtCNi99GpQaaqdzNNH7Evn6uysE4nt3UYfHEXMmhRph0L4YHuDgM3cmrZ6cSOBzMo0pMMiqPInnUcmX4MOM5Lj0FJIXIqHkqz4TTBiA8uOD_3jeIgfez2WhAqSFmWndV06vaZAIlb50w9NP_-NOSgEwYYf5yyHkrrj76EMLQnlSo9umsHcJCn3tkJPfAwwc_K_idgY-_ngRrzdEPfdvFGGQ3YtHQ.jpg",
-    "https://cdn4.telesco.pe/file/QeEZUJD2oqxHPLqR83N4lHsFvxIcL3yj5uCW4ycnAA-lCxZ7F64_sC-AapoJSIChx_-SPsydTol2lXBBBWWwmHb_4UKiEmnjYtfQh5fR5zzwvhu3eQB-BbImWF7UU-SCbb3pP9HxccoYhaxVHsnTmwBrbWppZGC4DkfV1zqBwF0ov2_IXPYBWoRtVuHzJOdQ25zTSn2VL_famCwGuIPgJwiSYlXE7QLcKQCsg0sppIMpEU6YbgHxW88IY90FsBDpc-zNUAz4gmgwyLRJRUgG037h22bEcf_2iLL19ML5RR5_LL8qnQLIBhBJ6SxMN7XkFxsRqEAxCX5o6pPfPsMd_A.jpg"
-   ],
-   "date": "2026-12-23T17:04:41+00:00",
-   "url": "https://t.me/superznygky/5902",
-   "from": "",
-   "brand": "",
-   "model": "",
-   "pid": "75441",
-   "chips": []
   },
   {
    "title": "ID112348",
@@ -17419,7 +17424,7 @@
    "text": "ID105175\nЦіна 10999 грн\n🔥Нова ціна 8600 грн🔥\n❗️ЗНИЖКА 20%❗️ \nGrundig\nNoFrost система охолодження \nВисота 182 см  \nШирина 60 см\nГлибина 63 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8600,
    "images": [
-    "https://cdn4.telesco.pe/file/jnpu8CSxfZefL0LPVv93YMjxKOMZHwxNXP4e1M_dTJTcGFD2AtA9GoN0zq1n3J_oyojUo6MPwbROtV4PVVZJlPwzgBhoB0Rzg7CeYGwZieM23VHVteSMYDyDe0PoB70ojYia_cJn8rPtqQ3kYM1OPHr8XqHuPSF4hL5de7novnF4cnAPT7FF-ELjfuxgjw9KXhD_y6wAEKDmkiC07VjWvRq_eq19W5d79q4RsJ47-jtKKLd3EunelDgT_nxzImSamU8Wo_ab-VPAGCW7YO6tzJHGyI22gz1WhAFNZTj2NGyf9G_2hkvqbuxv3o-NxizLNZwXtayEg8df6mi3rICvGQ.jpg",
+    "https://cdn4.telesco.pe/file/TvnbYFv4fqmd2erAYwZgc-8Mcnn-tsb9akTPWW4dtWaUH0d_5tcNYXadJmVaHdXa5llTHJGaYVw5NtVgJhodPMNQMyKR3dHljEQ2memb-6N8aZ_nWfXxkKYkf045VKnBjWNwbPyWYiHcw88v1yLDzd9M2TcVlu-1Q2byh8sYXG-DvmGOmJwtpDdXqWQE_mPCqh-Y7IqGJ1zFG193D0SCxC1h1OcetOrv4tNa2byQkgYDjd7acd47ak4rFJELl4mrxLX5i2TRDl3CFdoeFOKxa8VwLuSqfsN4apVY4TDkalVSFMT8UKhv1bdYbItuOz6NifI30tLiwir3vgBMX6qwqg.jpg",
     "https://cdn4.telesco.pe/file/QMq_tBZpkQ_kPyHIJNFEwcZmU1geW0-Gd7KF0OCXkWyd5VjQ6E8yZ9en6E6gobUBoVZ6JollE2UFHI7Qv5G0hG4sPPTLDvIc5koSxLmBnoqkTRuEp-mrjBSYWPiRWRcsNS6WteljSxjjWbjBFppnT5Kg77uHLTNPOwTh-oqDNiaDsAyNmQlKKNfE4KszmUph1_zhKyRro2F-EsWMSkp_7L3kzcLvfy6NkizRfVdVOt4AKf352t0WQXqq-W8jXzU8b16ubpAD0_5WjoMyTjxl7IJw1qefujl-eKmFbwzrK54CxuEmMDhEaUHDjm8sNTAqc7SEY_KQYlIBb8KHVauEIQ.jpg"
    ],
    "date": "2026-11-23T15:37:26+00:00",
@@ -21287,5 +21292,5 @@
    "chips": []
   }
  ],
- "updated": "2027-01-02T00:59:02+00:00"
+ "updated": "2027-01-02T08:30:51+00:00"
 }
