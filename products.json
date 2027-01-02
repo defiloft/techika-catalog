@@ -59,6 +59,52 @@
  ],
  "products": [
   {
+   "title": "ID112783",
+   "text": "ID112783\nЦіна 8800 грн\nAmica 57GGH4.23ZPF\nАвтопідпал є\nГаз-контроль є\nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
+   "price": 8800,
+   "brand": "Amica",
+   "model": "57GGH4.23ZPF",
+   "pid": "112783",
+   "chips": [
+    "85×50×60 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5397.jpg",
+    "img/tg/1738430878/5398.jpg",
+    "img/tg/1738430878/5399.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5397",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2027-01-02T09:56:59+00:00",
+   "url": "https://t.me/c/1738430878/5397",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID112770",
+   "text": "ID112770\nЦіна 9499 грн\nMastercook KG1319ZX Plus\nАвтопідпал є\nГаз-контроль є\nГриль є\nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
+   "price": 9499,
+   "brand": "Mastercook",
+   "model": "KG1319ZX Plus",
+   "pid": "112770",
+   "chips": [
+    "85×50×60 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5391.jpg",
+    "img/tg/1738430878/5392.jpg",
+    "img/tg/1738430878/5393.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5391",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2027-01-02T09:35:15+00:00",
+   "url": "https://t.me/c/1738430878/5391",
+   "from": "",
+   "private": true
+  },
+  {
    "title": "ID112729",
    "text": "ID112729\nЦіна 4999 грн\nIndesit\nАвтопідпал немає\nГаз-контроль немає \nВисота 85 см\nШирина 50 см \nГлибина 50 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 4999,
@@ -8780,7 +8826,7 @@
    "text": "№8423\nID73440\nЦіна 19999 грн\n💫 Нова ціна 15999 грн\nLaCimbali\nМ1 Program \nЗернова кава\nРегулювання помолу є\nВисота 80 см\nШирина 35 см\nГлибина 62 см\nГарантія 3 місяці \nВул. Вадима Гетьмана, 1",
    "price": 15999,
    "images": [
-    "https://cdn4.telesco.pe/file/Q1fkzNvZOgVwMruPoHCQ1tC8B-pbGshrP94T43ip4yHNXNBW-N69jBzLsjbx7qQJVqvkehMwvxuhXFqKSGRae7v1_Dr_b_5iLu_qbsVgdOF5YBvCi2Mx2pR5fxcVptfd1Fq0F06zzkkv4-bIZaSkaDFqxHSNKnA3xGDFWBs9Q5M_Jo--2Q90HQotJmwKhDWKSoFOTDzjff_L-yRiVZ2YOeuqAzR9UhJse9wosbZFlxH_8rDvyXOFwGmP9zeSOQ6CDBus3Qc1FyXAgBwMmvCOosMPlknxJhE2xf-5ZjVka1VErHCGXq7-7qKkXrVvpPbeNJ6Jd96AQi2IqlSBi0fogA.jpg"
+    "https://cdn4.telesco.pe/file/O8P92e9AWB6FRL9Y_vLKTGA6pNrfsZMyP3tyLyLkf3bfALLd2RPAj-zuJ4VSl5tC-DNn7gClgkhR_nVjtSXIp5ljVtp5BmdDfrvWJWwbfarw6e7HzrwR7OhG7J4SoRJC_hnXJN9ZoEwTKY6z6W-yd853R7SLTYF31DBTwzel1Cpy1dyD3coKAshN77CN5TqdyAqWydsNnU-3D2NQ8RCXuBL_Njqe3guhCb9ERDSqJX4w8mNY1DowjrNNyMuGFb2KE9SHNtDeYkleT9fXIMyEYwcz3JPbC_LRVgn9Broy8xpUf7Ike5FKtpqKKmCavSeRu5nYS1BPsaSAs3TVRUMr6w.jpg"
    ],
    "date": "2026-12-11T10:01:21+00:00",
    "url": "https://t.me/kavomashyny/761",
@@ -21383,5 +21429,5 @@
    "chips": []
   }
  ],
- "updated": "2027-01-02T09:27:15+00:00"
+ "updated": "2027-01-02T10:01:14+00:00"
 }
