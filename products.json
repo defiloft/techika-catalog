@@ -59,6 +59,97 @@
  ],
  "products": [
   {
+   "title": "ID112729",
+   "text": "ID112729\nЦіна 4999 грн\nIndesit\nАвтопідпал немає\nГаз-контроль немає \nВисота 85 см\nШирина 50 см \nГлибина 50 см \nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
+   "price": 4999,
+   "brand": "Indesit",
+   "model": "",
+   "pid": "112729",
+   "chips": [
+    "85×50×50 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5388.jpg",
+    "img/tg/1738430878/5389.jpg",
+    "img/tg/1738430878/5390.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5388",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2027-01-02T09:20:46+00:00",
+   "url": "https://t.me/c/1738430878/5388",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID112846",
+   "text": "ID112846\nЦіна 5999 грн \nAriston HBM1181.2F\nNoFrost система охолодження\nВисота 185 см\nШирина 60 см \nГлибина 60 см\nГарантія 3 місяці  \nВул. Вадима Гетьмана, 1",
+   "price": 5999,
+   "brand": "Ariston",
+   "model": "HBM1181.2F",
+   "pid": "112846",
+   "chips": [
+    "185×60×60 см"
+   ],
+   "images": [
+    "img/tg/1676787863/18721.jpg",
+    "img/tg/1676787863/18722.jpg"
+   ],
+   "id": "holodylnyky_ta_morozylni_kamery/c1676787863_18721",
+   "channel": "holodylnyky_ta_morozylni_kamery",
+   "chat": 1676787863,
+   "date": "2027-01-02T09:12:13+00:00",
+   "url": "https://t.me/c/1676787863/18721",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID112579",
+   "text": "ID112579\nЦіна 9200 грн \nIndesit NBS18AA\nКрапельна система охолодження \nВисота 185 см\nШирина 60 см \nГлибина 60 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
+   "price": 9200,
+   "brand": "Indesit",
+   "model": "NBS18AA",
+   "pid": "112579",
+   "chips": [
+    "Крапельна",
+    "185×60×60 см"
+   ],
+   "images": [
+    "img/tg/1662490463/28998.jpg",
+    "img/tg/1662490463/28999.jpg"
+   ],
+   "id": "holodylnyky_ta_morozylni_kamery/c1662490463_28998",
+   "channel": "holodylnyky_ta_morozylni_kamery",
+   "chat": 1662490463,
+   "date": "2027-01-02T09:01:52+00:00",
+   "url": "https://t.me/c/1662490463/28998",
+   "from": "",
+   "private": true
+  },
+  {
+   "title": "ID112799",
+   "text": "ID112799\nЦіна 9200 грн\nIndesit\nАвтопідпал є\nГаз-контроль є \nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
+   "price": 9200,
+   "brand": "Indesit",
+   "model": "",
+   "pid": "112799",
+   "chips": [
+    "85×50×60 см"
+   ],
+   "images": [
+    "img/tg/1738430878/5385.jpg",
+    "img/tg/1738430878/5386.jpg",
+    "img/tg/1738430878/5387.jpg"
+   ],
+   "id": "plyty_gas_electro/c1738430878_5385",
+   "channel": "plyty_gas_electro",
+   "chat": 1738430878,
+   "date": "2027-01-02T08:50:57+00:00",
+   "url": "https://t.me/c/1738430878/5385",
+   "from": "",
+   "private": true
+  },
+  {
    "title": "ID112782",
    "text": "ID112782\nЦіна 7800 грн\nAmica \nАвтопідпал немає\nГаз-контроль є \nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці\nТовар з 🇪🇺🇪🇺🇪🇺\nВул. Вадима Гетьмана, 1",
    "price": 7800,
@@ -5945,7 +6036,7 @@
    "text": "ID105524\nЦіна 11999 грн\n🔥 Ціна 8200 грн \nЗнижка 31%\nGorenje RK6201FW\nNoFrost система охолодження\nВисота 180 см\nШирина 60 см\nГлибина 60 см \nГарантія 3 місяцi\nВул. Вадима Гетьмана, 1",
    "price": 11999,
    "images": [
-    "https://cdn4.telesco.pe/file/JwmabmMyhHLqrHPxRE7VIG0GnnNhgl-ExvgBRIoJE1XfKGO-aYfDC5rL0mR-YL4v7JuDg4iKEXAUYwoyidnnvadJVZJa_UZxrJNmnaxgScQHqSuCX9cl4OPnrsO3Drwy6K-VZw28ke3anD5w6t1ZpDynL4seTM0bb0M2S8GvA5VBQdaYg56zMBrFjT24qTwHBr96ssWViv7OMByPqB2_GI6YKqW6LhApeen2zPBVjE6ZafU-71qH9MHdPWGtVD1SITBukOqTfOwU019Cr0OuXuiGeUxcdxxiFR5fIswqK5T3531zcyKuDcb69RqmxqJgom5r0u5l75-L8XiDMZGp_Q.jpg",
+    "https://cdn4.telesco.pe/file/J_br51sfB3rppskrziGG1YtQkLw7Xk3clHEdtRk2vWWfx__RlYfvLcwGEjC6TYa7BHxVQDzHGeVSfNi8aAWfoR4tlYpmMLFgCPXcK6aJilOTVKTmxLz-EXm66JcRFzKr7QEOoQoatvqMRR8K6Migoneq2NGUUFEM5MXCqihESzq6aIBn8jEFuPp2EKQmljtcKvet5BunJWLk9czlbEmj2P_wgyu4qCen9TNn_GOp3k6mQWg8qTtkucGu20bRdQ7sSeMD5yyYWR9B8tCUNbXoYZVn2b3_rEQC10lVx4c98sgT4EJlT-kz4fdisP9FqV4NCXm1vpCZx8E_-U2fh-S6TQ.jpg",
     "https://cdn4.telesco.pe/file/ilIW178LWGl0atonNkKZzjQNgOtSoHc12m-EYMRbTheJlWJtnRZ23jlpkAN28XRz5aOE9tOXbdMXWusTqRVn75fR3vd6G4I5wENfWi2wRGkudUatmUv6DH80cB8QQdgb6uoV3Uo369_H6NdYHh5kTdsaXShShExMjOJseN3TQInu0Stiaxkdtow8F453iacg5TtDF2S3Yf84WuN_hFc9VLku4VXgao4gULNIEGgKotYYOsF3uYUox01DLCa7gGUo2V0qrf_aKCy2AVzzEssfvS7J4WxCXrD8EQ7RIqL_77Z1wmF8HBR2IgPmLxjd_nyMudu3quqZ_Pt7DdQeN0zx4w.jpg"
    ],
    "date": "2026-12-23T11:48:03+00:00",
@@ -17424,7 +17515,7 @@
    "text": "ID105175\nЦіна 10999 грн\n🔥Нова ціна 8600 грн🔥\n❗️ЗНИЖКА 20%❗️ \nGrundig\nNoFrost система охолодження \nВисота 182 см  \nШирина 60 см\nГлибина 63 см\nГарантія 3 місяці\nВул. Вадима Гетьмана, 1",
    "price": 8600,
    "images": [
-    "https://cdn4.telesco.pe/file/TvnbYFv4fqmd2erAYwZgc-8Mcnn-tsb9akTPWW4dtWaUH0d_5tcNYXadJmVaHdXa5llTHJGaYVw5NtVgJhodPMNQMyKR3dHljEQ2memb-6N8aZ_nWfXxkKYkf045VKnBjWNwbPyWYiHcw88v1yLDzd9M2TcVlu-1Q2byh8sYXG-DvmGOmJwtpDdXqWQE_mPCqh-Y7IqGJ1zFG193D0SCxC1h1OcetOrv4tNa2byQkgYDjd7acd47ak4rFJELl4mrxLX5i2TRDl3CFdoeFOKxa8VwLuSqfsN4apVY4TDkalVSFMT8UKhv1bdYbItuOz6NifI30tLiwir3vgBMX6qwqg.jpg",
+    "https://cdn4.telesco.pe/file/hGxB03FqKgkFS6K73avZg8K1nYLZLrYsMZZUQeMTAfwlTkbhPWjTqLGzw6h8g4_aFh0KoC4aOk5ErwAB7B9ITYXcyJ38YTo6B9uujdVZGtk5tE9i4JCjtKynKJREzCfOupScg2AVDDnQOOs-5wr_ha__RNwudOG_iDEOxFveIhm6spBY7XATi49qAusF1fXOFUdjYmrkYzV1LjJKyCoH2Dl4fAZ40PyedrGaupmteSZ100XF_mNiOULoT8M0RweZhTL9FTqf2ZxYZjTWuC7Gh_1ZKFKpyIHDjk0rryCU160TlcK4kz-q-inOwyJhrCPpGtnaTk-FoO1L0czzx6Prng.jpg",
     "https://cdn4.telesco.pe/file/QMq_tBZpkQ_kPyHIJNFEwcZmU1geW0-Gd7KF0OCXkWyd5VjQ6E8yZ9en6E6gobUBoVZ6JollE2UFHI7Qv5G0hG4sPPTLDvIc5koSxLmBnoqkTRuEp-mrjBSYWPiRWRcsNS6WteljSxjjWbjBFppnT5Kg77uHLTNPOwTh-oqDNiaDsAyNmQlKKNfE4KszmUph1_zhKyRro2F-EsWMSkp_7L3kzcLvfy6NkizRfVdVOt4AKf352t0WQXqq-W8jXzU8b16ubpAD0_5WjoMyTjxl7IJw1qefujl-eKmFbwzrK54CxuEmMDhEaUHDjm8sNTAqc7SEY_KQYlIBb8KHVauEIQ.jpg"
    ],
    "date": "2026-11-23T15:37:26+00:00",
@@ -20143,7 +20234,7 @@
    "text": "ID108015\nЦіна 9999 грн \n🔥 Нова ціна 8800 грн 🔥\n❗️❗️ЗНИЖКА 12%❗❗\nAmica 58GE3.43EHZpTaDNAQ(Xx)\nАвтопідпал є \nГаз-контроль є\nКонвенція є\nГриль є\nВисота 85 см\nШирина 50 см \nГлибина 60 см \nГарантія 3 місяці \nВул.Вадима Гетьмана 1",
    "price": 8800,
    "images": [
-    "https://cdn4.telesco.pe/file/EZIWj0rpC98qwyg-f1hXg8ZCeWBBzud6Urm8-lwQylT46y7i0L5rw72OBn3y8pNLe17IXQiRU2tucEtVV9UKT0w_51JkPRcj78yctwB0SNc8MP87bk9GGE8KZWfknGqn3p9txac6YinJdOg_017biNiipUt0wPiUZi4iT-lT6RtPB4zqT6a4HJ-RqadyQl8_D_TfOYYZQi7wHzgGW3urwPNJ6MnlL5mTQFGqal8rs_B2XwmFN37smHNuhXEXIVdRILiAxKZvW4hP5rpN2J9QyO7whc1CxtceFeA-NSMrcYs5ycxPEqrBgPxh6Vl_RtzFy_mCWBuKmfGT69sfr3b0Aw.jpg",
+    "https://cdn4.telesco.pe/file/u6MgP4NwvWg2kOBineEfjS_F1LagupEArnmsi1AEM38ezcNdWVyDE_8oMP7Jxxx2FaalcNWRzMqKv9Fu73aWuJ4F4y0cY0qOnu-SkdGZokED0k-D258VbgSYWiaZvyepPlOtIzNbGa8YVYUWDWahsQvbSwSgEDra2TiEesDisMbK7pDB4Shtu8JJj2cypZdxY4eAS46KpoYP5bn7BpJ8FjNjWwHnTarRgUcQ5CgTyWV81bED6PM5ps0jJuS-5xueRHuZDRziCf0zQO1-HIPkaFoP8cjyKDSt6YunkGlxwDGvOhlAD_kCkX8YMyrCcStaXUVg2oSUfswbO_ilQkpBEQ.jpg",
     "https://cdn4.telesco.pe/file/UsYBvPWfCpZgeuRg0u97cr_acYQ7EjNH-cwO84PScp-Tey6GaeEh02sxGXZ_dK0V6HUt0hkl0IKmChZO5c9YW1YH2atQdPJJr5_yX6akXjCgzQc9k5LuC3v5-qVglRa9qWzoo4YaKCLtsXUHp4oxovcJWegFHLdL2IfgDAGR95c9MYG6FdFHBPiffTumAWtsjzON7G9nFm9Ju4c2Pr_iULRc4XJLTEa3ib0ARaaMM_gzQl53WKhuj6r3lpzS5Jo0aXrNA7SkZDT9m8ZEv6cFD2AvlW8cwAKH5DsDv7fS2paWd5CS1PKF3OedH4jnZFkJcfD-FJJMgqLp1HkZj3dUQQ.jpg"
    ],
    "date": "2026-11-18T09:09:43+00:00",
@@ -21292,5 +21383,5 @@
    "chips": []
   }
  ],
- "updated": "2027-01-02T08:30:51+00:00"
+ "updated": "2027-01-02T09:27:15+00:00"
 }
